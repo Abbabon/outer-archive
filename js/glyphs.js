@@ -65,3 +65,18 @@ export function glyph(id, color, cls = 'glyph') {
   const draw = G[id] || G.elsewhere;
   return `<svg class="${cls}" viewBox="0 0 48 48" aria-hidden="true"${color ? ` style="color:${color}"` : ''}><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${draw()}</g></svg>`;
 }
+
+/**
+ * Centre every symbol under `root` on what was actually drawn, and scale it to fill
+ * its box. Without this a symbol whose shapes sit to one side looks off-centre in its ring.
+ */
+export function fitGlyphs(root = document) {
+  root.querySelectorAll('svg.glyph:not([data-fit])').forEach((svg) => {
+    let b;
+    try { b = svg.firstElementChild.getBBox(); } catch (e) { return; }
+    if (!b.width || !b.height) return; // not on screen yet
+    const size = Math.max(b.width, b.height) + 7;
+    svg.setAttribute('viewBox', `${(b.x + b.width / 2 - size / 2).toFixed(2)} ${(b.y + b.height / 2 - size / 2).toFixed(2)} ${size.toFixed(2)} ${size.toFixed(2)}`);
+    svg.dataset.fit = '1';
+  });
+}

@@ -1,6 +1,6 @@
 import { buildTimeline, markTimeline, markEvents } from './timeline.js';
 import { drawWall } from './spiral.js';
-import { glyph } from './glyphs.js';
+import { glyph, fitGlyphs } from './glyphs.js';
 import { renderAdmin } from './admin.js';
 import { startSky, startLoop, startGate, store } from './fx.js';
 
@@ -82,6 +82,7 @@ function renderDossier() {
       ? `<h3>Walls · ${ws.length}</h3><ul class="tlist">${shown.map((w) => `<li><button type="button" data-w="${w.id}" class="${wallRead(w) ? 'read' : ''}${w === wall ? ' sel' : ''}">${esc(w.title)}<small>${e.type === 'place' ? '' : esc(E[w.places[0]]?.name || '') + ' · '}<b>${have(w)}/${w.blocks.length}</b></small></button></li>`).join('')}</ul>` +
         (ws.length > cap && !showAll ? `<button class="more" type="button" id="more">Show all ${ws.length} walls</button>` : '')
       : `<h3>Walls</h3><p class="blurb">${e.type === 'nomai' ? `${esc(e.name)} never writes anything in the game. Other Nomai mention them.` : 'Nothing here yet.'}</p>`);
+  fitGlyphs($('#dossier'));
 }
 
 /* ---------- wall (right) ---------- */
@@ -204,6 +205,7 @@ function buildAtlas() {
     if (!ps.length) return '';
     return `<div class="world">${worldGlyph(code)}<div><h3>${pip(code)}${esc(b.name)}</h3><ul>${ps.map((p) => `<li><a href="#${p.id}">${esc(p.name)}</a></li>`).join('')}</ul></div></div>`;
   }).join('');
+  fitGlyphs($('.atlas'));
 }
 
 /* ---------- search ---------- */

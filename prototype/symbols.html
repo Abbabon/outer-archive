@@ -45,7 +45,7 @@
   <div id="out"></div>
 </main>
 <script type="module">
-import { glyph } from '../js/glyphs.js';
+import { glyph, fitGlyphs } from '../js/glyphs.js';
 const atlas = await (await fetch('../data/atlas.json')).json();
 const pc = Object.fromEntries(atlas.endeavours.map((e) => [e.id, e.color]));
 const worlds = [['dark-bramble','db','Dark Bramble'],['brittle-hollow','bh','Brittle Hollow'],['ember-twin','et','Ember Twin'],['ash-twin','at','Ash Twin'],['sun-station','ss','Sun Station'],['timber-hearth','th','Timber Hearth'],['giants-deep','gd',"Giant's Deep"],['white-hole','wh','White Hole'],['interloper','in','Interloper'],['quantum-moon','qm','Quantum Moon']];
@@ -64,6 +64,7 @@ document.getElementById('out').innerHTML = styles.map(([cls, letter, name, note]
     .map(([id, c, label]) => `<span class="chip2" style="color:${c ? `var(--c-${c})` : pc[id]}">${cls === 'd' ? (c ? '<span class="orb"></span>' : '') : wrap(cls, glyph(id))}<span style="color:var(--ink)">${label}</span></span>`).join('');
   return `<section class="${cls}"><h2><b>${letter}</b>${name}</h2><p>${note}</p><div class="row">${w}</div>${p ? `<div class="row" style="margin-top:18px">${p}</div>` : ''}<div class="chips">${chips}</div></section>`;
 }).join('');
+fitGlyphs();
 </script>
 </body>
 </html>

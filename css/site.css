@@ -249,3 +249,10 @@ footer button{background:none;border:0;padding:0;color:var(--ember);border-botto
 .card .frame .glyph{width:68%}
 .world .frame{width:54px}
 .world .frame .glyph{width:68%}
+
+/* symbols are re-centred in code, so keep the line the same thickness at every size */
+.glyph g *{vector-effect:non-scaling-stroke}
+.frame .glyph g{stroke-width:1.7px}
+.emblem .glyph g{stroke-width:2.2px}
+/* the card's text rule (.card span) was overriding the ring's layout and pushing symbols upward */
+.card span.frame{display:grid;place-items:center;padding:0}
