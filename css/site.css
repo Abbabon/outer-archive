@@ -292,6 +292,7 @@ footer button{background:none;border:0;padding:0;color:var(--ember);border-botto
 .entry.entering .dossier>*,.wall.entering>*{animation:rise .5s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--k,0)*55ms)}
 .entry.entering .wall>*{animation:rise .5s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(140ms + var(--k,0)*55ms)}
 .entry.entering .tlist li{animation:rise .4s both;animation-delay:calc(320ms + var(--i,0)*28ms)}
+.tlist li.added,.entry.entering .tlist li.added{animation:rise .35s both;animation-delay:calc(var(--i,0)*24ms)}
 .dossier .emblem,.entry.entering .dossier>.emblem{animation:rise .5s cubic-bezier(.2,.7,.2,1) both,glow 4.5s .5s ease-in-out infinite alternate}
 
 /* a line of writing tunes in, the way the translator resolves it */

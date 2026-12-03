@@ -51,6 +51,11 @@ const wallRead = (w) => w.blocks.some((b) => seen.has(key(w, b)));
 const progress = () => ($('#prog').textContent = `${seen.size} of ${totalLines} lines read`);
 
 /* ---------- dossier (left) ---------- */
+const CAP = 12; // walls listed before "Show all"
+const wallRow = (w, i, cls = '') =>
+  `<li class="${cls}" style="--i:${Math.min(i, 14)}"><button type="button" data-w="${w.id}" class="${wallRead(w) ? 'read' : ''}${w === wall ? ' sel' : ''}">${esc(w.title)}` +
+  `<small>${cur.type === 'place' ? '' : esc(E[w.places[0]]?.name || '') + ' · '}<b>${have(w)}/${w.blocks.length}</b></small></button></li>`;
+
 function renderDossier() {
   const e = cur, ws = curWalls;
   const ppl = peopleOf(ws).filter((i) => i !== e.id);
@@ -78,11 +83,11 @@ function renderDossier() {
     rows += row('Who was involved', list(ppl));
     rows += row('Where', list(uniq(ws.flatMap((w) => w.places)).filter((p) => p !== 'unknown')));
   }
-  const cap = 12, shown = showAll ? ws : ws.slice(0, cap);
+  const cap = CAP, shown = showAll ? ws : ws.slice(0, cap);
   $('#dossier').innerHTML = `${picture}<p class="eyebrow">${eyebrow}</p><h2>${esc(e.name)}</h2>` +
     (e.role ? `<p class="role">${esc(e.role)}</p>` : '') + `<p class="blurb">${esc(e.blurb)}</p><dl>${rows}</dl>` +
     (ws.length
-      ? `<h3>Walls · ${ws.length}</h3><ul class="tlist">${shown.map((w, i) => `<li style="--i:${Math.min(i, 14)}"><button type="button" data-w="${w.id}" class="${wallRead(w) ? 'read' : ''}${w === wall ? ' sel' : ''}">${esc(w.title)}<small>${e.type === 'place' ? '' : esc(E[w.places[0]]?.name || '') + ' · '}<b>${have(w)}/${w.blocks.length}</b></small></button></li>`).join('')}</ul>` +
+      ? `<h3>Walls · ${ws.length}</h3><ul class="tlist">${shown.map((w, i) => wallRow(w, i)).join('')}</ul>` +
         (ws.length > cap && !showAll ? `<button class="more" type="button" id="more">Show all ${ws.length} walls</button>` : '')
       : `<h3>Walls</h3><p class="blurb">${e.type === 'nomai' ? `${esc(e.name)} never writes anything in the game. Other Nomai mention them.` : 'Nothing here yet.'}</p>`);
   fitGlyphs($('#dossier'));
@@ -199,7 +204,12 @@ addEventListener('hashchange', () => route(false));
 $('#dossier').addEventListener('click', (ev) => {
   const b = ev.target.closest('button[data-w]');
   if (b) return pickWall(W[b.dataset.w], true);
-  if (ev.target.id === 'more') { showAll = true; renderDossier(); }
+  if (ev.target.id === 'more') {
+    // Add the rest under the ones already showing. Nothing above them moves or redraws.
+    showAll = true;
+    $('#dossier .tlist').insertAdjacentHTML('beforeend', curWalls.slice(CAP).map((w, i) => wallRow(w, i, 'added')).join(''));
+    ev.target.remove();
+  }
 });
 $('#wall').addEventListener('click', (ev) => {
   const g = ev.target.closest('.bl');
