@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Outer Lore</title>
+<title>Outer Archive</title>
 <meta name="description" content="A fan site about the Nomai from Outer Wilds: who they were, how they're connected, and what they wrote. Full spoilers.">
 <meta name="color-scheme" content="dark">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -17,7 +17,12 @@
 
 <div id="page">
   <header class="wrap top">
-    <a class="brand" href="#top">Outer Lore<small>a fan site about the Nomai</small></a>
+    <a class="brand" href="#top">Outer Archive</a>
+    <nav class="modes" aria-label="Which part of the game">
+      <a href="#top" data-mode="base" aria-current="page">Base game</a>
+      <a href="#eote" data-mode="eote">Echoes of the Eye</a>
+      <a href="#all" data-mode="all">Unified</a>
+    </nav>
     <div class="find">
       <input id="q" type="search" placeholder="Search names, places, walls" autocomplete="off" aria-label="Search the site">
       <ul id="hits" hidden></ul>
@@ -29,10 +34,20 @@
   </header>
 
   <main class="wrap">
+    <div id="all-top" hidden>
+      <section class="intro">
+        <h1>The whole story</h1>
+      </section>
+      <div class="tabs" role="tablist" aria-label="Ways to browse everything">
+        <button type="button" role="tab" data-pair="timeline" aria-selected="true">Timeline</button>
+        <button type="button" role="tab" data-pair="lists" aria-selected="false" tabindex="-1">Projects, reels and visions</button>
+        <button type="button" role="tab" data-pair="places" aria-selected="false" tabindex="-1">Places</button>
+      </div>
+    </div>
+
     <div id="view-main">
       <section class="intro">
         <h1>The Nomai</h1>
-        <p>This is a fan site for people who've finished Outer Wilds and still think about it. Every Nomai who left writing in the solar system is on the timeline below, roughly in the order they lived. Click a name to see who they were and read what they wrote. You can also browse by project or by place.</p>
       </section>
 
       <div class="tabs" role="tablist" aria-label="Ways to browse">
@@ -42,16 +57,19 @@
       </div>
 
       <section class="panel chart" id="p-timeline" role="tabpanel" aria-labelledby="t-timeline">
+        <h2 class="part">The Nomai</h2>
         <p class="hint">Scroll sideways to see the rest of the timeline →</p>
         <div class="scroll"><svg id="tl" role="group" aria-label="Nomai timeline"></svg></div>
-        <p class="legend"><span><i class="dot-full"></i>left writing</span><span><i class="dot-hollow"></i>only mentioned by others</span><span><i class="arc-key"></i>family, partner or mentor</span><span><i class="ev-key"></i>key events, in order (click one)</span><span><i class="trip-key"></i>flew to the Interloper</span></p>
+        <p class="legend"><span><i class="dot-full"></i>left writing</span><span><i class="dot-hollow"></i>only mentioned by others</span><span><i class="arc-key"></i>family, partner or mentor</span><span><i class="ev-key"></i>key events, in order (click one)</span><span class="trip-legend" hidden><i class="trip-key"></i>flew to the Interloper</span></p>
       </section>
 
       <section class="panel atlas" id="p-projects" role="tabpanel" aria-labelledby="t-projects" hidden>
+        <h2 class="part">Nomai projects</h2>
         <div class="cards" id="projects"></div>
       </section>
 
       <section class="panel atlas" id="p-places" role="tabpanel" aria-labelledby="t-places" hidden>
+        <h2 class="part">Planets and places</h2>
         <div class="worlds" id="places"></div>
       </section>
 
@@ -61,11 +79,42 @@
       </section>
     </div>
 
+    <div id="view-eote" hidden>
+      <section class="intro">
+        <h1>The Stranger</h1>
+      </section>
+
+      <div class="tabs" role="tablist" aria-label="Ways to browse Echoes of the Eye">
+        <button type="button" role="tab" id="t-e-story" aria-controls="p-e-story" aria-selected="true">Story</button>
+        <button type="button" role="tab" id="t-e-reels" aria-controls="p-e-reels" aria-selected="false" tabindex="-1">Reels and visions</button>
+        <button type="button" role="tab" id="t-e-places" aria-controls="p-e-places" aria-selected="false" tabindex="-1">Places</button>
+      </div>
+
+      <section class="panel chart" id="p-e-story" role="tabpanel" aria-labelledby="t-e-story">
+        <h2 class="part">The Stranger</h2>
+        <p class="hint">Scroll sideways to see the rest of the story →</p>
+        <div class="scroll"><svg id="es" role="group" aria-label="The story of the Stranger, in order"></svg></div>
+        <p class="legend"><span><i class="flame-key"></i>one part of the story, in order (click one)</span></p>
+      </section>
+
+      <section class="panel atlas" id="p-e-reels" role="tabpanel" aria-labelledby="t-e-reels" hidden></section>
+      <section class="panel atlas" id="p-e-places" role="tabpanel" aria-labelledby="t-e-places" hidden></section>
+
+      <section class="entry" id="e-entry" hidden>
+        <article class="dossier" id="e-dossier"></article>
+        <div class="wall" id="e-shots"></div>
+      </section>
+      <p class="all-link" id="all-link" hidden>The Prisoner lets the Eye's signal out for a moment. A very long way off, the Nomai's Vessel hears it.</p>
+    </div>
+
     <div id="view-admin" hidden></div>
   </main>
 
   <footer class="wrap">
-    <p>Outer Lore is a fan project. It isn't affiliated with Mobius Digital or Annapurna Interactive, who made and own Outer Wilds.</p>
+    <h2>About</h2>
+    <p>Outer Archive is for people who've finished Outer Wilds and can't quite put it down. It lists every Nomai who left writing in the solar system, roughly in the order they lived, with what they wrote, where they wrote it and who they knew. Pick a name on the timeline to start, or go in by project or by place.</p>
+    <p>Echoes of the Eye has its own side, because it's a separate story and there's no writing in it to translate. That side collects the slide reels and visions instead. Unified puts both on one page in the order things happened.</p>
+    <p>It's a fan project. It isn't affiliated with Mobius Digital or Annapurna Interactive, who made and own Outer Wilds.</p>
     <p>The summaries were written for this site. The original lines are shown as screenshots taken in the game.</p>
     <p>Thanks to the people who wrote these Steam guides, which this site leaned on:
       <a class="lk" href="https://steamcommunity.com/sharedfiles/filedetails/?id=2904939346" rel="noopener">A Comprehensive Guide to the Nomai (Like, Interpersonally)</a> by jerryduck211,
@@ -93,6 +142,16 @@
       <p>Nothing was shown. Enjoy the game.</p>
       <div class="gate-btns"><button id="gate-back" type="button">Actually, I have finished it</button></div>
     </div>
+  </div>
+</div>
+
+<div id="gate-eote" class="gate" role="dialog" aria-modal="true" aria-labelledby="ge-h" hidden>
+  <div class="gate-card">
+    <svg class="gate-eye" viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="33"/><circle cx="36" cy="36" r="20"/><circle cx="36" cy="36" r="5"/></svg>
+    <p class="eyebrow">Another spoiler warning</p>
+    <h2 id="ge-h">This part spoils Echoes of the Eye</h2>
+    <p>It's a separate story from the base game, and it's just as easy to ruin. If you haven't finished the expansion, stay on the base game side for now.</p>
+    <div class="gate-btns"><button class="go" id="ge-yes" type="button">I've finished Echoes of the Eye</button><button id="ge-no" type="button">Take me back</button></div>
   </div>
 </div>
 

@@ -2,6 +2,7 @@ import { buildTimeline, markTimeline, markEvents, clearTimeline } from './timeli
 import { drawWall } from './spiral.js';
 import { glyph, fitGlyphs } from './glyphs.js';
 import { renderAdmin } from './admin.js';
+import { initEote, routeEote, eoteIndex, eoteCaptures } from './eote.js';
 import { startSky, startLoop, startGate, store } from './fx.js';
 
 const $ = (s, r = document) => r.querySelector(s);
@@ -141,6 +142,45 @@ function pickWall(w, scroll) {
 
 let turn = 0; // so a slow fade-out can't finish on top of a newer click
 
+// The site has two sides, the base game and Echoes of the Eye. `view` says which is on
+// screen: one of them, or 'all' for both together. The logbook page sits outside that.
+const isEote = (id) => id === 'eote' || id.startsWith('eote-');
+let view = 'base';
+function setMode(m) {
+  const admin = m === 'admin';
+  // Following a link to the other side switches sides, unless both are already showing.
+  if (!admin && view !== 'all') view = m;
+  const was = document.body.dataset.mode;
+  document.body.dataset.mode = view;
+  $('#view-main').hidden = admin || view === 'eote';
+  $('#view-eote').hidden = admin || view === 'base';
+  $('#all-top').hidden = admin || view !== 'all';
+  $('#view-admin').hidden = !admin;
+  $$('.modes a').forEach((a) => a.setAttribute('aria-current', a.dataset.mode === view ? 'page' : 'false'));
+  if (!admin && was !== view) syncTabs();
+}
+// Each side has its own tabs and the unified page has a third set, all sharing the same
+// six panels. When the side changes, show the panels that side's selected tab expects.
+function syncTabs() {
+  if (view === 'all') return showAllTab($('#all-top [aria-selected=true]'));
+  $('#all-link').hidden = true;
+  showTab($(`#view-${view === 'base' ? 'main' : 'eote'} .tabs [aria-selected=true]`));
+}
+function clearBase(first, quiet) {
+  const entry = $('#entry'), mine = ++turn;
+  cur = null; wall = null; curWalls = [];
+  setMode('base');
+  if (!entry.hidden && !first && !calm()) {
+    entry.classList.add('leaving');
+    wait(180).then(() => { if (mine === turn) { entry.hidden = true; entry.classList.remove('leaving'); } });
+  } else entry.hidden = true;
+  clearTimeline($('#tl'));
+  $$('.atlas a').forEach((a) => a.classList.remove('on'));
+  if (quiet) return;
+  document.title = 'Outer Archive';
+  if (!first) scrollTo({ top: 0 });
+}
+
 async function select(id, opts = {}) {
   let w = null, e = E[id];
   if (W[id]) {
@@ -149,7 +189,7 @@ async function select(id, opts = {}) {
   }
   if (!e) return;
   const entry = $('#entry'), mine = ++turn;
-  $('#view-admin').hidden = true; $('#view-main').hidden = false;
+  setMode('base');
   // Same page, different wall: only the wall changes. Otherwise the old page drops away first.
   const samePage = e === cur && !entry.hidden;
   if (!entry.hidden && !samePage && !calm()) {
@@ -167,7 +207,7 @@ async function select(id, opts = {}) {
   renderDossier(); renderWall();
   replay(samePage ? $('#wall') : entry, 'entering');
   $$('.atlas a').forEach((a) => a.classList.toggle('on', a.getAttribute('href') === '#' + e.id));
-  document.title = `${e.name} · Outer Lore`;
+  document.title = `${e.name} · Outer Archive`;
   if (opts.scroll) {
     const r = $('#entry').getBoundingClientRect();
     if (r.top > innerHeight * 0.6 || r.top < 0) scrollTo({ top: scrollY + r.top - innerHeight * 0.28, behavior: calm() ? 'auto' : 'smooth' });
@@ -178,27 +218,34 @@ function route(first) {
   const id = location.hash.slice(1);
   if (id === 'admin') {
     turn++;
-    $('#view-main').hidden = true; $('#view-admin').hidden = false;
-    renderAdmin($('#view-admin'), lore, { E, body, pip, esc, whoName });
-    document.title = 'Logbook progress · Outer Lore';
+    setMode('admin');
+    // The expansion's list names its reels, so it only shows once that warning has been accepted.
+    renderAdmin($('#view-admin'), lore, { E, body, pip, esc, whoName }, store.get('ol-gate-eote', 0) === 1 ? eoteCaptures(lore) : null);
+    document.title = 'Logbook progress · Outer Archive';
     scrollTo(0, 0);
-  } else if (E[id] || W[id]) select(id, { scroll: !first });
-  else {
-    // Nothing picked yet: show the timeline and the atlas, and keep the detail panel out of the way.
-    const entry = $('#entry'), mine = ++turn;
-    cur = null; wall = null; curWalls = [];
-    $('#view-admin').hidden = true; $('#view-main').hidden = false;
-    if (!entry.hidden && !first && !calm()) {
-      entry.classList.add('leaving');
-      wait(180).then(() => { if (mine === turn) { entry.hidden = true; entry.classList.remove('leaving'); } });
-    } else entry.hidden = true;
-    clearTimeline($('#tl'));
-    $$('.atlas a').forEach((a) => a.classList.remove('on'));
-    document.title = 'Outer Lore';
+  } else if (id === 'all') {
+    // Both sides together, nothing picked on either.
+    view = 'all';
+    clearBase(first, true);
+    routeEote('eote', first);
+    document.title = 'The whole story · Outer Archive';
     if (!first) scrollTo({ top: 0 });
+  } else if (isEote(id)) {
+    if (id === 'eote') view = 'eote';
+    if (view === 'all') clearBase(true, true); // one detail panel at a time
+    turn++;
+    setMode('eote');
+    routeEote(id, first);
+  } else if (E[id] || W[id]) {
+    if (view === 'all') routeEote('eote', true);
+    select(id, { scroll: !first });
+  } else {
+    // Nothing picked yet: show the timeline and keep the detail panel out of the way.
+    view = 'base';
+    clearBase(first);
   }
 }
-const go = (id) => { if (location.hash === '#' + id) select(id, { scroll: true }); else location.hash = id; };
+const go = (id) => { if (location.hash === '#' + id) route(false); else location.hash = id; };
 addEventListener('hashchange', () => route(false));
 
 $('#dossier').addEventListener('click', (ev) => {
@@ -247,24 +294,41 @@ function buildAtlas() {
 }
 
 /* ---------- tabs: three ways in, all opening the same detail panel below ---------- */
-function showTab(name) {
-  $$('.tabs [role=tab]').forEach((t) => {
-    const on = t.dataset.tab === name;
+function showTab(tab) {
+  if (typeof tab === 'string') tab = $('#t-' + tab);
+  $$('[role=tab]', tab.parentElement).forEach((t) => {
+    const on = t === tab;
     t.setAttribute('aria-selected', on);
     t.tabIndex = on ? 0 : -1;
     $('#' + t.getAttribute('aria-controls')).hidden = !on;
   });
-  const panel = $('#p-' + name);
+  const panel = $('#' + tab.getAttribute('aria-controls'));
   fitGlyphs(panel); // symbols can only be measured once their panel is on screen
   replay(panel, 'entering');
 }
-$('.tabs').addEventListener('click', (ev) => { const t = ev.target.closest('[role=tab]'); if (t) showTab(t.dataset.tab); });
-$('.tabs').addEventListener('keydown', (ev) => {
-  if (ev.key !== 'ArrowRight' && ev.key !== 'ArrowLeft') return;
-  const tabs = $$('.tabs [role=tab]'), i = tabs.indexOf(document.activeElement);
-  const next = tabs[(i + (ev.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length];
+// On the unified page each tab shows two panels, the expansion's above the base game's.
+const PAIRS = { timeline: ['p-e-story', 'p-timeline'], lists: ['p-e-reels', 'p-projects'], places: ['p-e-places', 'p-places'] };
+function showAllTab(tab) {
+  $$('[role=tab]', tab.parentElement).forEach((t) => { const on = t === tab; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; });
+  for (const [name, ids] of Object.entries(PAIRS)) {
+    for (const id of ids) {
+      const p = $('#' + id);
+      p.hidden = name !== tab.dataset.pair;
+      if (!p.hidden) { fitGlyphs(p); replay(p, 'entering'); }
+    }
+  }
+  $('#all-link').hidden = tab.dataset.pair !== 'timeline';
+}
+const pickTab = (t) => (t.dataset.pair ? showAllTab(t) : showTab(t));
+// Every row of tabs on the site is handled here.
+document.addEventListener('click', (ev) => { const t = ev.target.closest('.tabs [role=tab]'); if (t) pickTab(t); });
+document.addEventListener('keydown', (ev) => {
+  const at = ev.target.closest?.('.tabs [role=tab]');
+  if (!at || (ev.key !== 'ArrowRight' && ev.key !== 'ArrowLeft')) return;
+  const tabs = $$('[role=tab]', at.parentElement);
+  const next = tabs[(tabs.indexOf(at) + (ev.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length];
   next.focus();
-  showTab(next.dataset.tab);
+  pickTab(next);
 });
 
 /* ---------- search ---------- */
@@ -276,7 +340,9 @@ const index = [
 q.addEventListener('input', () => {
   const v = q.value.trim().toLowerCase();
   if (!v) { hits.hidden = true; return; }
-  const m = index.filter((x) => x.name.toLowerCase().includes(v)).slice(0, 9);
+  // Each side only searches itself, so base game visitors never see expansion names.
+  const pool = view === 'eote' ? eoteIndex() : view === 'all' ? [...index, ...eoteIndex()] : index;
+  const m = pool.filter((x) => x.name.toLowerCase().includes(v)).slice(0, 9);
   hits.innerHTML = m.length ? m.map((x) => `<li><a href="#${x.id}">${esc(x.name)}<small>${esc(x.kind)}</small></a></li>`).join('') : '<li><a>Nothing found</a></li>';
   hits.hidden = false;
 });
@@ -295,11 +361,14 @@ startSky($('#sky'));
 // When the loop ends you wake up back at the start. What you've read stays read.
 startLoop($('#loop'), $('#nova'), () => {
   box.hidden = true;
-  showTab('timeline');
-  if (location.hash && location.hash !== '#top') location.hash = 'top';
+  const home = view === 'all' ? 'all' : view === 'eote' ? 'eote' : 'top';
+  if (view === 'all') showAllTab($('#all-top [data-pair=timeline]'));
+  else showTab(home === 'eote' ? 'e-story' : 'timeline');
+  if (location.hash.slice(1) !== home && !(home === 'top' && !location.hash)) location.hash = home;
   else route(false);
   scrollTo(0, 0);
 });
+initEote(lore, { go, openShot, replay, showTab });
 startGate();
 route(true);
 // A direct link to a place or a project opens on its own tab.

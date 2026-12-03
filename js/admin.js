@@ -1,7 +1,15 @@
 // "Logbook progress": which lines of Nomai writing still need a screenshot.
 import { readingOrder } from './spiral.js';
 
-export function renderAdmin(root, lore, { E, body, pip, esc, whoName }) {
+export function renderAdmin(root, lore, { E, body, pip, esc, whoName }, eote) {
+  // Echoes of the Eye has no text to read, so its list is screenshots sorted into folders by hand.
+  const eoteHtml = eote
+    ? `<h2>Echoes of the Eye captures</h2>
+    <p class="lede">The expansion tells its story in slide reels and visions, with nothing to translate, so these can't be matched automatically. You have captures for ${eote.filter((c) => c.have).length} of ${eote.length} items. To add some, run the first command once to make the folders, drop screenshots into the folder named in the last column, then run both.</p>
+    <pre>powershell -ExecutionPolicy Bypass -File tools\\add-captures.ps1
+python tools\\build_data.py</pre>
+    <div class="todo"><div><table>${eote.map((c) => `<tr class="${c.have ? 'done' : ''}"><td><a class="lk" href="#eote-${c.id}">${esc(c.what)}</a><br><span class="where">${esc(c.where)}</span></td><td>${c.have || 'none'}</td><td>${esc(c.want)}</td><td><code>captures\\eote\\${esc(c.id)}</code></td></tr>`).join('')}</table></div></div>`
+    : `<h2>Echoes of the Eye captures</h2><p class="lede">There's a second list for the expansion. It names things from that story, so it stays hidden until you've opened the <a class="lk" href="#eote">Echoes of the Eye</a> side and accepted its spoiler warning.</p>`;
   // Two texts in the game files are developer jokes with no place in the world. Leave them out of the count.
   const real = lore.walls.filter((w) => w.places[0] !== 'unknown');
   const extra = lore.walls.length - real.length;
@@ -38,7 +46,8 @@ export function renderAdmin(root, lore, { E, body, pip, esc, whoName }) {
     <h2>Screenshots that didn't match a Nomai line</h2>
     <p class="lede">${lore.unmatched.length} screenshots aren't Nomai writing, or the text couldn't be read. Most are scenery, Hearthian dialogue or signs. They aren't published with the site, so the thumbnails only show up when you run it on your own machine.</p>
     <div class="strays">${lore.unmatched.map((f) => `<button type="button" data-full="img/unused/${f}.jpg"><img src="img/unused/${f}.jpg" alt="Unmatched screenshot" loading="lazy"></button>`).join('')}</div>
-    <h2>After you take more screenshots</h2>
+    ${eoteHtml}
+    <h2>After you take more base game screenshots</h2>
     <p class="lede">Run these three from the project folder. They read the new screenshots, match them to lines and rebuild the site's data.</p>
     <pre>powershell -ExecutionPolicy Bypass -File tools\\ocr-screenshots.ps1
 python tools\\match_shots.py

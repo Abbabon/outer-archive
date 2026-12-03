@@ -74,7 +74,8 @@ export function buildTimeline(svg, lore, onPick) {
 /** Light up the selected entry, the people it shares walls with, and draw its bonds. */
 export function markTimeline(svg, lore, entity, people) {
   svg.classList.add('has-sel');
-  svg.querySelectorAll('.node,.mark').forEach((n) => n.classList.remove('on', 'rel', 'co'));
+  svg.querySelectorAll('.node,.mark,.ev,.trip').forEach((n) => n.classList.remove('on', 'rel', 'co'));
+  tripLegend(svg);
   const node = (id) => svg.querySelector(`.node[data-id="${id}"]`);
   let arcs = '';
   if (entity.type === 'nomai') {
@@ -102,6 +103,7 @@ export function markEvents(svg, ids) {
   svg.querySelectorAll('.ev').forEach((g) => g.classList.toggle('on', ids.includes(g.dataset.id)));
   const all = ids.includes('interloper') || ids.includes('interloper-trip');
   svg.querySelectorAll('.trip').forEach((t) => t.classList.toggle('on', all || ids.includes(t.dataset.who)));
+  tripLegend(svg);
 }
 
 /** Back to the resting chart: nothing selected, nothing dimmed. */
@@ -109,4 +111,12 @@ export function clearTimeline(svg) {
   svg.classList.remove('has-sel');
   svg.querySelectorAll('.node,.mark,.ev,.trip').forEach((n) => n.classList.remove('on', 'rel', 'co'));
   svg.querySelector('#arcs').innerHTML = '';
+  tripLegend(svg);
+}
+
+// The Interloper lines only show for the three who went, or the comet itself,
+// and their legend entry comes and goes with them.
+function tripLegend(svg) {
+  const legend = svg.closest('.chart')?.querySelector('.trip-legend');
+  if (legend) legend.hidden = !svg.querySelector('.trip.on');
 }

@@ -316,3 +316,79 @@ footer button{background:none;border:0;padding:0;color:var(--ember);border-botto
 #lightbox img{animation:zoom .28s cubic-bezier(.2,.7,.2,1) both}
 #gate.closing{animation:fadeout .42s ease forwards}
 #gate.closing .gate-card{animation:sink .42s ease forwards}
+
+/* ---------- base game / Echoes of the Eye switch ---------- */
+.modes{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px}
+.modes a{padding:6px 14px;border-radius:999px;text-decoration:none;font-size:14px;color:var(--mute);white-space:nowrap;transition:background .25s,color .25s}
+.modes a:hover{color:var(--ink)}
+.modes a[aria-current="page"]{background:var(--panel);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+
+/* Interloper lines stay hidden until one of the three, or the comet, is selected */
+.trip,#tl.has-sel .trip:not(.on){opacity:0;pointer-events:none}
+.trip.on{opacity:1}
+
+footer h2{font:700 11px var(--f-body);letter-spacing:.16em;text-transform:uppercase;color:var(--dim);margin:0 0 2px}
+.intro{padding-block:14px 0}
+.intro h1{margin:0}
+
+/* Unified: both sides on one page. The two views dissolve into one column so their
+   panels can be put in story order: the Stranger first, then the Nomai, then the detail. */
+.part{display:none}
+.all-link{display:none}
+body[data-mode="all"] main{display:flex;flex-direction:column}
+body[data-mode="all"] #view-main:not([hidden]),body[data-mode="all"] #view-eote:not([hidden]){display:contents}
+body[data-mode="all"] #view-main>.intro,body[data-mode="all"] #view-eote>.intro,body[data-mode="all"] #view-main>.tabs,body[data-mode="all"] #view-eote>.tabs{display:none}
+body[data-mode="all"] #all-top{order:0}
+body[data-mode="all"] #view-eote>.panel{order:1}
+body[data-mode="all"] .all-link{order:2}
+body[data-mode="all"] #view-main>.panel{order:3}
+body[data-mode="all"] .entry{order:5}
+body[data-mode="all"] .part{display:block;font:300 28px/1.1 var(--f-display);letter-spacing:-.02em;margin:14px 0 12px;color:var(--ink)}
+body[data-mode="all"] .all-link:not([hidden]){display:block;margin:6px auto 4px;padding:26px 0 0;max-width:46ch;text-align:center;font:italic 400 13px/1.5 var(--f-mono);color:var(--mute);background:linear-gradient(var(--c-bh),var(--c-bh)) top center/1px 20px no-repeat}
+body[data-mode="all"] .panel.atlas{padding-block:10px 6px}
+
+/* The expansion side is the same site lit by a green lantern instead of Nomai violet. */
+body[data-mode="eote"],body[data-mode="all"] #view-eote{--nomai:#6fe3b1;--beam:#a6f3d6;--ember:#ffb85c;--neb1:#0f4a3a59;--neb2:#3a2a0a47;--line:#24403a;--panel:#0f201e;--deep:#0a1716;--mute:#9cc4b8;--dim:#5f8a7f}
+.gate{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:24px max(20px,env(safe-area-inset-right,0px)) 24px max(20px,env(safe-area-inset-left,0px));background:color-mix(in srgb,var(--void) 88%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);overflow:auto;animation:fadein .3s both}
+.gate .gate-eye circle{stroke:#6fe3b1}
+.gate .gate-eye circle:nth-child(2){stroke:#ffb85c}
+
+/* the story as a river with a lantern at each stop */
+#es{display:block;width:100%;min-width:1080px;height:auto}
+.river{fill:none;stroke:var(--nomai);stroke-width:1.6;opacity:.85;stroke-dasharray:1;stroke-dashoffset:1;animation:draw 2.4s .1s ease-out forwards}
+.river.glow{stroke-width:11;opacity:.09;stroke-dasharray:none;stroke-dashoffset:0;animation:none}
+.beat{cursor:pointer;outline:none;animation:pop .7s var(--d,0s) backwards}
+.beat .hit{fill:transparent}
+.beat .flame{fill:var(--ember);transition:r .2s}
+.beat .halo{fill:var(--ember);opacity:.16;transform-box:fill-box;transform-origin:center;animation:flicker 2.6s ease-in-out infinite alternate}
+.beat .stem{stroke:var(--line)}
+.beat text{font:500 13px var(--f-body);fill:var(--ink);text-anchor:middle;paint-order:stroke;stroke:var(--void);stroke-width:4px;stroke-linejoin:round;transition:fill .2s}
+.beat .num{font:400 10.5px var(--f-mono);fill:var(--dim)}
+.beat:hover .flame,.beat:focus-visible .flame{r:7}
+.beat:hover text,.beat:focus-visible text,.beat.on text{fill:var(--ember)}
+.beat.on .halo{opacity:.42}
+@keyframes flicker{from{transform:scale(.8)}to{transform:scale(1.3)}}
+.cross{cursor:pointer;outline:none}
+.cross line{stroke:var(--c-bh);stroke-dasharray:2 5}
+.cross text{font:italic 400 12px var(--f-mono);fill:var(--mute);text-anchor:middle;transition:fill .2s}
+.cross:hover text,.cross:focus-visible text{fill:var(--ember)}
+.flame-key{width:9px;height:9px;border-radius:50%;background:var(--ember);box-shadow:0 0 8px var(--ember)}
+
+/* reels, visions and places */
+.egroup{margin-bottom:26px}
+.egroup>h3{font:700 11px var(--f-body);letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin:0 0 10px}
+.ecard{display:block;text-decoration:none;border:1px solid var(--line);border-radius:14px;background:var(--deep);padding:12px 16px 14px;transition:border-color .2s,transform .2s}
+.ecard:hover{border-color:var(--ember);transform:translateY(-2px)}
+.ecard.on{border-color:var(--beam)}
+.ecard small{display:block;font:400 11px var(--f-mono);color:var(--dim);letter-spacing:.06em;text-transform:uppercase;margin-bottom:5px}
+.ecard b{display:block;font:400 17px/1.25 var(--f-display)}
+.ecard i{display:block;font-style:normal;font-size:13px;color:var(--mute);margin-top:5px}
+.panel.entering .ecard{animation:rise .45s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0)*28ms)}
+.shots2{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px;margin-bottom:16px}
+.shots2 button{border:0;padding:0;background:none;border-radius:8px;overflow:hidden;cursor:zoom-in}
+.shots2 img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;transition:transform .3s}
+.shots2 button:hover img{transform:scale(1.04)}
+.nocap{border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--mute);font-size:15px}
+.nocap b{display:block;color:var(--ink);font-weight:500;margin-bottom:6px}
+.todo .where{color:var(--dim);font-size:13px}
+.todo code{font:400 12px var(--f-mono);color:var(--mute)}

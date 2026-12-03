@@ -1,4 +1,4 @@
-# Outer Lore
+# Outer Archive
 
 A fan site about the Nomai from Outer Wilds. It has a timeline of every named Nomai, who they're related to, the places and projects they're tied to, and every wall of writing in the game with a short summary and screenshots of the actual lines.
 
@@ -38,6 +38,20 @@ python tools\build_data.py
 The first one reads the Steam screenshot folder with Windows' built-in text recognition. The second matches each screenshot to a line. The third rebuilds `data/lore.json`. The "Logbook progress" page (link in the footer) then shows what's still missing.
 
 If the game is installed somewhere else, or it gets patched, re-run `python tools/extract_walls.py <path to OuterWilds_Data>` first.
+
+## Echoes of the Eye
+
+The expansion is a second side of the site, behind its own spoiler warning. Switch with the control in the header.
+
+It has no Nomai writing, so it's organised differently: the story in order, the slide reels and visions, and the places. All of it is hand-written in `data/eote.json`. The list of places and reels follows the game's own ship log, which `tools/extract_shiplog.py` reads from a local install into the git-ignored cache.
+
+Screenshots for this side can't be matched automatically, because there's no text in them. Run
+
+```
+powershell -ExecutionPolicy Bypass -File tools\add-captures.ps1
+```
+
+once to make a folder per reel and place under `captures/eote/`. Drop screenshots into the right folders, run it again, then run `python tools\build_data.py`. The logbook page lists what's wanted and which folder it goes in. `captures/` is git-ignored. The resized copies in `img/eote/` are what the site uses.
 
 ## About the game's text
 

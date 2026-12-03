@@ -156,6 +156,16 @@ def main():
         "interloperCrew": atlas.get("interloperCrew", []),
         "nomai": nomai, "bonds": good_bonds, "walls": out_walls, "unmatched": shots["unmatched"],
     }
+    # Echoes of the Eye: hand-written content plus whatever captures have been added.
+    eote = load("eote.json")
+    if eote:
+        eote = {k: v for k, v in eote.items() if k != "_"}
+        for group in ("places", "reels"):
+            for item in eote[group]:
+                folder = os.path.join(ROOT, "img", "eote", item["id"])
+                item["shots"] = sorted(f for f in os.listdir(folder) if f.lower().endswith(".jpg")) if os.path.isdir(folder) else []
+        lore["eote"] = eote
+
     with open(os.path.join(DATA, "lore.json"), "w", encoding="utf-8") as f:
         json.dump(lore, f, ensure_ascii=False, separators=(",", ":"))
 
