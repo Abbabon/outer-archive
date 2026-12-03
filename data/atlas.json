@@ -49,18 +49,18 @@
     { "id": "unknown", "name": "Other texts", "body": "XX", "blurb": "Texts in the game files that don't belong to a specific place." }
   ],
   "endeavours": [
-    { "id": "the-eye", "name": "The Eye of the Universe", "blurb": "The source of the signal the Nomai followed here. It's older than the universe, and finding it was the reason for almost everything they built." },
-    { "id": "the-crash", "name": "The crash", "blurb": "The Vessel warped into Dark Bramble and got stuck. Three escape pods left it, and two made it to a planet." },
-    { "id": "settling", "name": "Settling in", "blurb": "How the survivors on Brittle Hollow and Ember Twin built their cities and found each other again." },
-    { "id": "eye-locators", "name": "Eye signal locators", "blurb": "Two devices built to pick up the Eye's signal, one on the Attlerock and one at the Southern Observatory. Neither could find it." },
-    { "id": "quantum-moon-pilgrimage", "name": "The Quantum Moon pilgrimage", "blurb": "Nomai studied the quantum rules and then travelled to the Quantum Moon, hoping to reach its sixth location near the Eye." },
-    { "id": "warp", "name": "Warp technology", "blurb": "The Nomai had to rebuild warp travel from scratch. While testing it they found that things arrive a tiny bit before they leave." },
-    { "id": "ash-twin-project", "name": "The Ash Twin Project", "blurb": "The plan to use a supernova's energy to send probe data 22 minutes into the past, over and over, until a probe found the Eye." },
-    { "id": "sun-station-plan", "name": "The Sun Station", "blurb": "The attempt to make the sun explode on demand to power the Ash Twin Project. A lot of Nomai were against it." },
-    { "id": "probe-cannon", "name": "The Orbital Probe Cannon", "blurb": "A cannon that fires a probe in a random direction to look for the Eye." },
-    { "id": "memory-statues", "name": "The memory statues", "blurb": "Statues that record a person's memories and send them back in time along with the probe data." },
-    { "id": "interloper-trip", "name": "The trip to the Interloper", "blurb": "Pye, Poke and Clary flew to the comet to see what it was. What they found there ended up killing the Nomai." },
-    { "id": "anglerfish-game", "name": "The anglerfish game", "blurb": "A game the kids in the Sunless City played around the anglerfish fossil." }
+    { "id": "the-eye", "color": "#b093ff", "name": "The Eye of the Universe", "blurb": "The source of the signal the Nomai followed here. It's older than the universe, and finding it was the reason for almost everything they built." },
+    { "id": "the-crash", "color": "#e8b54a", "name": "The crash", "blurb": "The Vessel warped into Dark Bramble and got stuck. Three escape pods left it, and two made it to a planet." },
+    { "id": "settling", "color": "#f2c48a", "name": "Settling in", "blurb": "How the survivors on Brittle Hollow and Ember Twin built their cities and found each other again." },
+    { "id": "eye-locators", "color": "#9db7e8", "name": "Eye signal locators", "blurb": "Two devices built to pick up the Eye's signal, one on the Attlerock and one at the Southern Observatory. Neither could find it." },
+    { "id": "quantum-moon-pilgrimage", "color": "#c7c4e6", "name": "The Quantum Moon pilgrimage", "blurb": "Nomai studied the quantum rules and then travelled to the Quantum Moon, hoping to reach its sixth location near the Eye." },
+    { "id": "warp", "color": "#7fe0ff", "name": "Warp technology", "blurb": "The Nomai had to rebuild warp travel from scratch. While testing it they found that things arrive a tiny bit before they leave." },
+    { "id": "ash-twin-project", "color": "#e9a15a", "name": "The Ash Twin Project", "blurb": "The plan to use a supernova's energy to send probe data 22 minutes into the past, over and over, until a probe found the Eye." },
+    { "id": "sun-station-plan", "color": "#ff7847", "name": "The Sun Station", "blurb": "The attempt to make the sun explode on demand to power the Ash Twin Project. A lot of Nomai were against it." },
+    { "id": "probe-cannon", "color": "#3fd3a2", "name": "The Orbital Probe Cannon", "blurb": "A cannon that fires a probe in a random direction to look for the Eye." },
+    { "id": "memory-statues", "color": "#c59bff", "name": "The memory statues", "blurb": "Statues that record a person's memories and send them back in time along with the probe data." },
+    { "id": "interloper-trip", "color": "#9eeaff", "name": "The trip to the Interloper", "blurb": "Pye, Poke and Clary flew to the comet to see what it was. What they found there ended up killing the Nomai." },
+    { "id": "anglerfish-game", "color": "#ff9a76", "name": "The anglerfish game", "blurb": "A game the kids in the Sunless City played around the anglerfish fossil." }
   ],
   "events": [
     { "label": "Eye signal heard", "to": "w-unnamed-2", "note": "The Vessel picked up a signal older than the universe and warped toward it." },
@@ -77,5 +77,6 @@
     { "label": "Comet arrives", "to": "w-tt-timeloop-timeline-7", "note": "Work stopped while the Nomai went to look at the Interloper." },
     { "label": "The loop begins", "to": "ash-twin", "note": "When the sun finally died on its own, the Ash Twin Project switched on." }
   ],
+  "interloperCrew": ["poke", "clary", "pye"],
   "generations": ["on the Vessel", "crash survivor", "second generation", "third generation", "another clan"]
 }

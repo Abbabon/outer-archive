@@ -234,3 +234,18 @@ footer button{background:none;border:0;padding:0;color:var(--ember);border-botto
 .cards{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
 .world{grid-template-columns:54px minmax(0,1fr)}
 .world .glyph{width:54px}
+
+/* who flew to the Interloper */
+.trip{fill:none;stroke:var(--c-in);stroke-width:1.3;stroke-linecap:round;stroke-dasharray:1 5;opacity:.5;transition:opacity .3s}
+.trip.on{opacity:1;stroke-width:1.6}
+#tl.has-sel .trip:not(.on){opacity:.3}
+.trip-key{width:22px;height:0;border-top:2px dotted var(--c-in)}
+
+/* symbols sit in a glowing ring, coloured per world or project */
+.frame{display:grid;place-items:center;aspect-ratio:1;border-radius:50%;border:1.5px solid currentColor;box-shadow:0 0 12px -2px currentColor,inset 0 0 10px -4px currentColor;flex:none}
+.frame .glyph{width:68%}
+.frame .glyph g{stroke-width:2.6}
+.card .frame{width:46px}
+.card .frame .glyph{width:68%}
+.world .frame{width:54px}
+.world .frame .glyph{width:68%}

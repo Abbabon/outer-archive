@@ -37,6 +37,15 @@ export function buildTimeline(svg, lore, onPick) {
   h += `<text class="cap" x="190" y="130">Escape Pod 1 · Brittle Hollow</text><text class="cap" x="190" y="524">Escape Pod 2 · Ember Twin</text><text class="cap" x="346" y="579">Escape Pod 3 · lost in Dark Bramble</text>`;
   h += `<path d="M470,313 l7,7 -7,7 -7,-7z" fill="var(--ink)"/>`;
   h += `<text class="cap" x="1213" y="340" text-anchor="middle">other clans</text>`;
+  // Dotted lines from the three who flew to the Interloper. They run in the gaps
+  // between the rows of names so they don't cross anyone.
+  let up = 0, down = 0;
+  for (const id of lore.interloperCrew || []) {
+    const n = lore.nomai.find((x) => x.id === id);
+    if (!n) continue;
+    const above = n.y < 320, lane = above ? 268 + 9 * up++ : 372 + 9 * down++;
+    h += `<path class="trip" data-who="${id}" d="M${n.x},${n.y} C${n.x + 32},${n.y} ${n.x + 28},${lane} ${n.x + 70},${lane} L1000,${lane} C1045,${lane} 1052,${above ? 312 : 328} 1095,320"><title>${esc(n.name)} flew to the Interloper</title></path>`;
+  }
   h += '<g id="arcs"></g>';
 
   let rays = '';
@@ -91,4 +100,6 @@ export function markTimeline(svg, lore, entity, people) {
 /** Highlight the event whose page or wall is open. */
 export function markEvents(svg, ids) {
   svg.querySelectorAll('.ev').forEach((g) => g.classList.toggle('on', ids.includes(g.dataset.id)));
+  const all = ids.includes('interloper') || ids.includes('interloper-trip');
+  svg.querySelectorAll('.trip').forEach((t) => t.classList.toggle('on', all || ids.includes(t.dataset.who)));
 }

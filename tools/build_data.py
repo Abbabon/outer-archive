@@ -153,6 +153,7 @@ def main():
         "bodies": atlas["bodies"], "generations": atlas["generations"],
         "places": atlas["places"], "endeavours": atlas["endeavours"],
         "events": atlas.get("events", []),
+        "interloperCrew": atlas.get("interloperCrew", []),
         "nomai": nomai, "bonds": good_bonds, "walls": out_walls, "unmatched": shots["unmatched"],
     }
     with open(os.path.join(DATA, "lore.json"), "w", encoding="utf-8") as f:

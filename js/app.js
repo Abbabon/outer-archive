@@ -22,8 +22,10 @@ const placeRank = Object.fromEntries(lore.places.map((p, i) => [p.id, i]));
 const body = (code) => lore.bodies[code] || lore.bodies.XX;
 const pip = (code) => `<i class="pip" style="background:var(--c-${code.toLowerCase()})"></i>`;
 const link = (id, label) => `<a class="lk" href="#${id}">${esc(label || E[id]?.name || W[id]?.title)}</a>`;
-const worldGlyph = (code, cls) => glyph(body(code).art || 'elsewhere', `var(--c-${code.toLowerCase()})`, cls);
-const projectGlyph = (id, cls) => glyph(id, 'var(--nomai)', cls);
+// A symbol in a glowing ring, in the colour of its world or project.
+const framed = (id, color, cls = '') => `<span class="frame ${cls}" style="color:${color}">${glyph(id)}</span>`;
+const worldGlyph = (code, cls) => framed(body(code).art || 'elsewhere', `var(--c-${code.toLowerCase()})`, cls);
+const projectGlyph = (id, cls) => framed(id, E[id]?.color || 'var(--nomai)', cls);
 const speakers = (w) => uniq(w.blocks.map((b) => b.who).filter(Boolean));
 const peopleOf = (ws) => uniq(ws.flatMap(speakers));
 const have = (w) => w.blocks.filter((b) => b.shots).length;
@@ -54,7 +56,7 @@ function renderDossier() {
   let eyebrow, picture = '', rows = '';
   if (e.type === 'nomai') {
     eyebrow = `${pip(e.body)}Nomai · ${e.speaks ? lore.generations[e.gen] : 'only mentioned by others'} · ${esc(body(e.body).name)}`;
-    picture = worldGlyph(e.body, 'glyph emblem');
+    picture = worldGlyph(e.body, 'emblem');
     const bonds = lore.bonds.filter((b) => b.a === e.id || b.b === e.id).map((b) => (b.a === e.id ? `${esc(b.aLabel)} ${link(b.b)}` : `${esc(b.bLabel)} ${link(b.a)}`));
     rows += row('Related to', bonds.join(' · '));
     rows += row('Wrote at', list(uniq(ws.flatMap((w) => w.places)).filter((p) => p !== 'unknown')));
@@ -64,12 +66,12 @@ function renderDossier() {
     rows += row('Mentioned in', named.map((w) => link(w.id, w.title)).join(' · '));
   } else if (e.type === 'place') {
     eyebrow = `${pip(e.body)}Place · ${esc(body(e.body).name)}`;
-    picture = worldGlyph(e.body, 'glyph emblem');
+    picture = worldGlyph(e.body, 'emblem');
     rows += row('Who wrote here', list(ppl));
     rows += row('Projects', list(uniq(ws.flatMap((w) => w.endeavours))));
   } else {
     eyebrow = 'Project';
-    picture = projectGlyph(e.id, 'glyph emblem');
+    picture = projectGlyph(e.id, 'emblem');
     rows += row('Who was involved', list(ppl));
     rows += row('Where', list(uniq(ws.flatMap((w) => w.places)).filter((p) => p !== 'unknown')));
   }
