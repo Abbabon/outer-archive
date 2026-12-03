@@ -103,3 +103,10 @@ export function markEvents(svg, ids) {
   const all = ids.includes('interloper') || ids.includes('interloper-trip');
   svg.querySelectorAll('.trip').forEach((t) => t.classList.toggle('on', all || ids.includes(t.dataset.who)));
 }
+
+/** Back to the resting chart: nothing selected, nothing dimmed. */
+export function clearTimeline(svg) {
+  svg.classList.remove('has-sel');
+  svg.querySelectorAll('.node,.mark,.ev,.trip').forEach((n) => n.classList.remove('on', 'rel', 'co'));
+  svg.querySelector('#arcs').innerHTML = '';
+}

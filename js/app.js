@@ -1,4 +1,4 @@
-import { buildTimeline, markTimeline, markEvents } from './timeline.js';
+import { buildTimeline, markTimeline, markEvents, clearTimeline } from './timeline.js';
 import { drawWall } from './spiral.js';
 import { glyph, fitGlyphs } from './glyphs.js';
 import { renderAdmin } from './admin.js';
@@ -137,6 +137,7 @@ function select(id, opts = {}) {
   }
   if (!e) return;
   $('#view-admin').hidden = true; $('#view-main').hidden = false;
+  $('#entry').hidden = false;
   if (e !== cur) showAll = false;
   cur = e; curWalls = wallsOf(e);
   if (w && curWalls.indexOf(w) >= 12) showAll = true;
@@ -160,8 +161,13 @@ function route(first) {
     scrollTo(0, 0);
   } else if (E[id] || W[id]) select(id, { scroll: !first });
   else {
-    select('coleus');
-    if (W['w-thm-signaldish-1']) pickWall(W['w-thm-signaldish-1']);
+    // Nothing picked yet: show the timeline and the atlas, and keep the detail panel out of the way.
+    cur = null; wall = null; curWalls = [];
+    $('#view-admin').hidden = true; $('#view-main').hidden = false;
+    $('#entry').hidden = true;
+    clearTimeline($('#tl'));
+    $$('.atlas a').forEach((a) => a.classList.remove('on'));
+    document.title = 'Outer Lore';
     if (!first) scrollTo({ top: 0 });
   }
 }
