@@ -5,8 +5,8 @@ __pycache__/
 .DS_Store
 Thumbs.db
 
-# full-size generated art; the site uses the .jpg copies
-img/art/*.png
+# generated pictures from an earlier version; the site uses line symbols now
+img/art/
 
 # screenshots the site does not show
 img/unused/

@@ -224,3 +224,13 @@ footer button{background:none;border:0;padding:0;color:var(--ember);border-botto
 .ev:hover path,.ev:focus-visible path,.ev.on path{fill:var(--ember)}
 .ev:hover text,.ev:focus-visible text,.ev.on text{fill:var(--ember)}
 .ev-key{width:8px;height:8px;background:var(--mute);transform:rotate(45deg)}
+
+/* line symbols for worlds and projects (replace the earlier painted art) */
+.glyph{display:block}
+.dossier .emblem{float:right;width:clamp(76px,17%,112px);margin:2px 0 10px 18px}
+.card{display:flex;align-items:center;gap:14px;padding:14px 16px}
+.card .glyph{width:42px;flex:none}
+.card span{padding:0;font-size:17px}
+.cards{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+.world{grid-template-columns:54px minmax(0,1fr)}
+.world .glyph{width:54px}

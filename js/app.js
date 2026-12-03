@@ -1,5 +1,6 @@
 import { buildTimeline, markTimeline, markEvents } from './timeline.js';
 import { drawWall } from './spiral.js';
+import { glyph } from './glyphs.js';
 import { renderAdmin } from './admin.js';
 import { startSky, startLoop, startGate, store } from './fx.js';
 
@@ -21,7 +22,8 @@ const placeRank = Object.fromEntries(lore.places.map((p, i) => [p.id, i]));
 const body = (code) => lore.bodies[code] || lore.bodies.XX;
 const pip = (code) => `<i class="pip" style="background:var(--c-${code.toLowerCase()})"></i>`;
 const link = (id, label) => `<a class="lk" href="#${id}">${esc(label || E[id]?.name || W[id]?.title)}</a>`;
-const art = (name, cls = 'art') => (name ? `<img class="${cls}" src="img/art/${name}.jpg" alt="" loading="lazy">` : `<span class="noart ${cls}"></span>`);
+const worldGlyph = (code, cls) => glyph(body(code).art || 'elsewhere', `var(--c-${code.toLowerCase()})`, cls);
+const projectGlyph = (id, cls) => glyph(id, 'var(--nomai)', cls);
 const speakers = (w) => uniq(w.blocks.map((b) => b.who).filter(Boolean));
 const peopleOf = (ws) => uniq(ws.flatMap(speakers));
 const have = (w) => w.blocks.filter((b) => b.shots).length;
@@ -52,7 +54,7 @@ function renderDossier() {
   let eyebrow, picture = '', rows = '';
   if (e.type === 'nomai') {
     eyebrow = `${pip(e.body)}Nomai · ${e.speaks ? lore.generations[e.gen] : 'only mentioned by others'} · ${esc(body(e.body).name)}`;
-    picture = art(body(e.body).art);
+    picture = worldGlyph(e.body, 'glyph emblem');
     const bonds = lore.bonds.filter((b) => b.a === e.id || b.b === e.id).map((b) => (b.a === e.id ? `${esc(b.aLabel)} ${link(b.b)}` : `${esc(b.bLabel)} ${link(b.a)}`));
     rows += row('Related to', bonds.join(' · '));
     rows += row('Wrote at', list(uniq(ws.flatMap((w) => w.places)).filter((p) => p !== 'unknown')));
@@ -62,12 +64,12 @@ function renderDossier() {
     rows += row('Mentioned in', named.map((w) => link(w.id, w.title)).join(' · '));
   } else if (e.type === 'place') {
     eyebrow = `${pip(e.body)}Place · ${esc(body(e.body).name)}`;
-    picture = art(body(e.body).art);
+    picture = worldGlyph(e.body, 'glyph emblem');
     rows += row('Who wrote here', list(ppl));
     rows += row('Projects', list(uniq(ws.flatMap((w) => w.endeavours))));
   } else {
     eyebrow = 'Project';
-    picture = art(e.id);
+    picture = projectGlyph(e.id, 'glyph emblem');
     rows += row('Who was involved', list(ppl));
     rows += row('Where', list(uniq(ws.flatMap((w) => w.places)).filter((p) => p !== 'unknown')));
   }
@@ -78,7 +80,6 @@ function renderDossier() {
       ? `<h3>Walls · ${ws.length}</h3><ul class="tlist">${shown.map((w) => `<li><button type="button" data-w="${w.id}" class="${wallRead(w) ? 'read' : ''}${w === wall ? ' sel' : ''}">${esc(w.title)}<small>${e.type === 'place' ? '' : esc(E[w.places[0]]?.name || '') + ' · '}<b>${have(w)}/${w.blocks.length}</b></small></button></li>`).join('')}</ul>` +
         (ws.length > cap && !showAll ? `<button class="more" type="button" id="more">Show all ${ws.length} walls</button>` : '')
       : `<h3>Walls</h3><p class="blurb">${e.type === 'nomai' ? `${esc(e.name)} never writes anything in the game. Other Nomai mention them.` : 'Nothing here yet.'}</p>`);
-  $$('#dossier img').forEach((img) => img.addEventListener('error', () => img.remove()));
 }
 
 /* ---------- wall (right) ---------- */
@@ -195,13 +196,12 @@ $('#view-admin').addEventListener('click', (ev) => { const s = ev.target.closest
 
 /* ---------- atlas ---------- */
 function buildAtlas() {
-  $('#projects').innerHTML = lore.endeavours.map((p) => `<a class="card" href="#${p.id}">${art(p.id, '')}<span>${esc(p.name)}</span></a>`).join('');
+  $('#projects').innerHTML = lore.endeavours.map((p) => `<a class="card" href="#${p.id}">${projectGlyph(p.id)}<span>${esc(p.name)}</span></a>`).join('');
   $('#places').innerHTML = Object.entries(lore.bodies).map(([code, b]) => {
     const ps = lore.places.filter((p) => p.body === code);
     if (!ps.length) return '';
-    return `<div class="world">${art(b.art, '')}<div><h3>${pip(code)}${esc(b.name)}</h3><ul>${ps.map((p) => `<li><a href="#${p.id}">${esc(p.name)}</a></li>`).join('')}</ul></div></div>`;
+    return `<div class="world">${worldGlyph(code)}<div><h3>${pip(code)}${esc(b.name)}</h3><ul>${ps.map((p) => `<li><a href="#${p.id}">${esc(p.name)}</a></li>`).join('')}</ul></div></div>`;
   }).join('');
-  $$('.atlas img').forEach((img) => img.addEventListener('error', () => img.replaceWith(Object.assign(document.createElement('span'), { className: 'noart' }))));
 }
 
 /* ---------- search ---------- */

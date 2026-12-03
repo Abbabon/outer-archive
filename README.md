@@ -24,7 +24,7 @@ Then open http://localhost:4321.
 - `data/bios.json`, `data/bonds.json` and `data/summaries/` hold the written content: bios, relationships and one summary per wall.
 - `data/walls.json` is the structure of every wall (which line replies to which, and who wrote it). It comes from the game files.
 - `data/shots.json` says which screenshot shows which line.
-- `img/shots/` holds small copies of the screenshots the site shows, one per line. Screenshots that didn't match a line, and spare duplicates, get moved to `img/unused/`, which is git-ignored. `img/art/` is the artwork.
+- `img/shots/` holds small copies of the screenshots the site shows, one per line. Screenshots that didn't match a line, and spare duplicates, get moved to `img/unused/`, which is git-ignored. 
 - `prototype/` is the first single-file mock-up.
 
 ## Updating after you take more screenshots
@@ -53,6 +53,6 @@ Three Steam guides were the starting point for who's who and how the story fits 
 
 The bios and relationships were then checked against the game's own text, and a few things from the first guide were corrected.
 
-## Artwork
+## Symbols
 
-The pictures in `img/art/` were generated with Codex from the prompts in `tools/art-prompt.md`, then shrunk with `tools/shrink-art.ps1`. The full-size PNGs are git-ignored.
+The symbols for worlds and projects are small line drawings made in code, in `js/glyphs.js`. Each one is a function that returns a few SVG shapes, so they're easy to tweak.
