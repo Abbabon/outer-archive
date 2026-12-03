@@ -256,3 +256,62 @@ footer button{background:none;border:0;padding:0;color:var(--ember);border-botto
 .emblem .glyph g{stroke-width:2.2px}
 /* the card's text rule (.card span) was overriding the ring's layout and pushing symbols upward */
 .card span.frame{display:grid;place-items:center;padding:0}
+
+/* three tabs: timeline, projects, worlds and places. Each one opens the detail panel below. */
+.tabs{display:flex;flex-wrap:wrap;gap:4px 26px;margin:18px 0 6px;border-bottom:1px solid var(--line)}
+.tabs button{background:none;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;padding:8px 2px 10px;font:400 clamp(19px,2.2vw,24px)/1.2 var(--f-display);color:var(--mute);transition:color .25s,border-color .25s}
+.tabs button:hover{color:var(--ink)}
+.tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--ember)}
+.panel.atlas{display:block;border-top:0;padding-block:22px 10px}
+.entry{margin-top:22px}
+
+/* ---------- motion ---------- */
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+@keyframes sink{to{opacity:0;transform:translateY(10px)}}
+@keyframes fadeout{to{opacity:0}}
+@keyframes fadein{from{opacity:0}}
+@keyframes zoom{from{opacity:0;transform:scale(.94)}}
+@keyframes march{to{stroke-dashoffset:-12}}
+@keyframes glow{from{box-shadow:0 0 8px -3px currentColor,inset 0 0 8px -5px currentColor}to{box-shadow:0 0 24px -2px currentColor,inset 0 0 14px -4px currentColor}}
+@keyframes tune{from{opacity:.15;clip-path:inset(0 100% 0 0);filter:brightness(1.9)}to{opacity:1;clip-path:inset(0 0 0 0);filter:none}}
+
+/* page load */
+.intro h1{animation:rise .7s cubic-bezier(.2,.7,.2,1) both}
+.intro p{animation:rise .7s .1s cubic-bezier(.2,.7,.2,1) both}
+.tabs{animation:rise .7s .2s cubic-bezier(.2,.7,.2,1) both}
+.ev{animation:pop .7s var(--d,0s) backwards}
+
+/* the detail panel: the old page drops away, the new one rises in piece by piece */
+.entry.leaving{animation:sink .15s ease-in forwards}
+.dossier>*:nth-child(2),.wall>*:nth-child(2){--k:1}
+.dossier>*:nth-child(3),.wall>*:nth-child(3){--k:2}
+.dossier>*:nth-child(4),.wall>*:nth-child(4){--k:3}
+.dossier>*:nth-child(5),.wall>*:nth-child(5){--k:4}
+.dossier>*:nth-child(6),.wall>*:nth-child(6){--k:5}
+.dossier>*:nth-child(n+7),.wall>*:nth-child(n+7){--k:6}
+.entry.entering .dossier>*,.wall.entering>*{animation:rise .5s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--k,0)*55ms)}
+.entry.entering .wall>*{animation:rise .5s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(140ms + var(--k,0)*55ms)}
+.entry.entering .tlist li{animation:rise .4s both;animation-delay:calc(320ms + var(--i,0)*28ms)}
+.dossier .emblem,.entry.entering .dossier>.emblem{animation:rise .5s cubic-bezier(.2,.7,.2,1) both,glow 4.5s .5s ease-in-out infinite alternate}
+
+/* a line of writing tunes in, the way the translator resolves it */
+#lbody.tune>*{animation:tune .45s ease-out both}
+
+/* switching tabs */
+.panel.entering{animation:rise .4s cubic-bezier(.2,.7,.2,1) both}
+.panel.entering .card,.panel.entering .world{animation:rise .45s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0)*35ms)}
+
+/* small things */
+.trip.on{animation:march 1s linear infinite}
+.node:hover text{fill:var(--beam)}
+.frame{transition:transform .3s,box-shadow .3s}
+.card:hover .frame,.world:hover .frame{transform:scale(1.1) rotate(-5deg);box-shadow:0 0 18px -2px currentColor,inset 0 0 12px -4px currentColor}
+.tlist button{transition:color .2s,padding-left .2s}
+.tlist button:hover{padding-left:8px}
+.world li a{transition:color .2s,padding-left .2s}
+.world li a:hover{padding-left:4px}
+#hits{animation:rise .2s both}
+#lightbox{animation:fadein .2s both}
+#lightbox img{animation:zoom .28s cubic-bezier(.2,.7,.2,1) both}
+#gate.closing{animation:fadeout .42s ease forwards}
+#gate.closing .gate-card{animation:sink .42s ease forwards}

@@ -31,30 +31,33 @@
   <main class="wrap">
     <div id="view-main">
       <section class="intro">
-        <h1>Nomai timeline</h1>
-        <p>This is a fan site for people who've finished Outer Wilds and still think about it. Every Nomai who left writing in the solar system is on the chart below, roughly in the order they lived. Click a name to see who they were and read what they wrote.</p>
+        <h1>The Nomai</h1>
+        <p>This is a fan site for people who've finished Outer Wilds and still think about it. Every Nomai who left writing in the solar system is on the timeline below, roughly in the order they lived. Click a name to see who they were and read what they wrote. You can also browse by project or by place.</p>
       </section>
 
-      <section class="chart" aria-label="Timeline of the Nomai">
+      <div class="tabs" role="tablist" aria-label="Ways to browse">
+        <button type="button" role="tab" id="t-timeline" data-tab="timeline" aria-controls="p-timeline" aria-selected="true">Timeline</button>
+        <button type="button" role="tab" id="t-projects" data-tab="projects" aria-controls="p-projects" aria-selected="false" tabindex="-1">Projects</button>
+        <button type="button" role="tab" id="t-places" data-tab="places" aria-controls="p-places" aria-selected="false" tabindex="-1">Worlds and places</button>
+      </div>
+
+      <section class="panel chart" id="p-timeline" role="tabpanel" aria-labelledby="t-timeline">
         <p class="hint">Scroll sideways to see the rest of the timeline →</p>
         <div class="scroll"><svg id="tl" role="group" aria-label="Nomai timeline"></svg></div>
         <p class="legend"><span><i class="dot-full"></i>left writing</span><span><i class="dot-hollow"></i>only mentioned by others</span><span><i class="arc-key"></i>family, partner or mentor</span><span><i class="ev-key"></i>key events, in order (click one)</span><span><i class="trip-key"></i>flew to the Interloper</span></p>
       </section>
 
-      <section class="entry" id="entry">
-        <article class="dossier" id="dossier"></article>
-        <div class="wall" id="wall"></div>
+      <section class="panel atlas" id="p-projects" role="tabpanel" aria-labelledby="t-projects" hidden>
+        <div class="cards" id="projects"></div>
       </section>
 
-      <section class="atlas">
-        <div>
-          <h2>Projects</h2>
-          <div class="cards" id="projects"></div>
-        </div>
-        <div>
-          <h2>Worlds and places</h2>
-          <div class="worlds" id="places"></div>
-        </div>
+      <section class="panel atlas" id="p-places" role="tabpanel" aria-labelledby="t-places" hidden>
+        <div class="worlds" id="places"></div>
+      </section>
+
+      <section class="entry" id="entry" hidden>
+        <article class="dossier" id="dossier"></article>
+        <div class="wall" id="wall"></div>
       </section>
     </div>
 

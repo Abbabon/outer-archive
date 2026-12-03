@@ -32,15 +32,16 @@ export function startSky(canvas) {
   size();
 }
 
-export function startLoop(button, nova) {
+export function startLoop(button, nova, onReset = () => {}) {
   let n = 1, left = 22 * 60, busy = false;
   const show = () => (button.textContent = `Loop ${n} · ${String((left / 60) | 0).padStart(2, '0')}:${String(left % 60).padStart(2, '0')}`);
   function end() {
     if (busy) return;
     busy = true;
     const done = () => { nova.classList.remove('go'); n++; left = 22 * 60; busy = false; show(); };
-    if (calm()) return done();
+    if (calm()) { onReset(); return done(); }
     nova.classList.add('go');
+    setTimeout(onReset, 2200); // put everything back while the flash covers the page
     nova.addEventListener('animationend', done, { once: true });
   }
   setInterval(() => { if (busy) return; left--; if (left <= 0) end(); else show(); }, 1000);
@@ -53,7 +54,12 @@ export function startGate() {
   const gate = $('#gate'), page = $('#page');
   const open = () => { gate.hidden = false; $('#gate-ask').hidden = false; $('#gate-wait').hidden = true; page.inert = true; document.documentElement.classList.add('gated'); $('#gate-yes').focus(); };
   const close = () => { gate.hidden = true; page.inert = false; document.documentElement.classList.remove('gated'); };
-  $('#gate-yes').onclick = () => { store.set('ol-gate', 1); close(); };
+  $('#gate-yes').onclick = () => {
+    store.set('ol-gate', 1);
+    if (calm()) return close();
+    gate.classList.add('closing');
+    setTimeout(() => { gate.classList.remove('closing'); close(); }, 420);
+  };
   $('#gate-no').onclick = () => { $('#gate-ask').hidden = true; $('#gate-wait').hidden = false; $('#gate-back').focus(); };
   $('#gate-back').onclick = open;
   $('#regate').onclick = () => { store.set('ol-gate', 0); open(); };

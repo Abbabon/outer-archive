@@ -9,6 +9,9 @@ const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const uniq = (a) => [...new Set(a)];
 const calm = () => matchMedia('(prefers-reduced-motion:reduce)').matches;
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+// Restart a CSS animation that hangs off a class.
+const replay = (el, cls) => { if (!el) return; el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); };
 
 const lore = await (await fetch('data/lore.json')).json();
 
@@ -79,7 +82,7 @@ function renderDossier() {
   $('#dossier').innerHTML = `${picture}<p class="eyebrow">${eyebrow}</p><h2>${esc(e.name)}</h2>` +
     (e.role ? `<p class="role">${esc(e.role)}</p>` : '') + `<p class="blurb">${esc(e.blurb)}</p><dl>${rows}</dl>` +
     (ws.length
-      ? `<h3>Walls · ${ws.length}</h3><ul class="tlist">${shown.map((w) => `<li><button type="button" data-w="${w.id}" class="${wallRead(w) ? 'read' : ''}${w === wall ? ' sel' : ''}">${esc(w.title)}<small>${e.type === 'place' ? '' : esc(E[w.places[0]]?.name || '') + ' · '}<b>${have(w)}/${w.blocks.length}</b></small></button></li>`).join('')}</ul>` +
+      ? `<h3>Walls · ${ws.length}</h3><ul class="tlist">${shown.map((w, i) => `<li style="--i:${Math.min(i, 14)}"><button type="button" data-w="${w.id}" class="${wallRead(w) ? 'read' : ''}${w === wall ? ' sel' : ''}">${esc(w.title)}<small>${e.type === 'place' ? '' : esc(E[w.places[0]]?.name || '') + ' · '}<b>${have(w)}/${w.blocks.length}</b></small></button></li>`).join('')}</ul>` +
         (ws.length > cap && !showAll ? `<button class="more" type="button" id="more">Show all ${ws.length} walls</button>` : '')
       : `<h3>Walls</h3><p class="blurb">${e.type === 'nomai' ? `${esc(e.name)} never writes anything in the game. Other Nomai mention them.` : 'Nothing here yet.'}</p>`);
   fitGlyphs($('#dossier'));
@@ -118,6 +121,7 @@ function showLine(i) {
     $('#lbody').innerHTML = `<div class="nocrop">No screenshot of this line yet.</div>`;
     $('#lfoot').innerHTML = `It's on the list in <a class="lk" href="#admin">logbook progress</a>.`;
   }
+  replay($('#lbody'), 'tune');
   $$('.tlist button').forEach((btn) => { if (btn.dataset.w === wall.id) btn.classList.add('read'); });
 }
 
@@ -126,24 +130,37 @@ function pickWall(w, scroll) {
   wall = w;
   $$('.tlist button').forEach((b) => b.classList.toggle('sel', b.dataset.w === w.id));
   renderWall();
+  replay($('#wall'), 'entering');
   if (scroll && matchMedia('(max-width:900px)').matches) $('#wall').scrollIntoView({ behavior: calm() ? 'auto' : 'smooth', block: 'start' });
 }
 
-function select(id, opts = {}) {
+let turn = 0; // so a slow fade-out can't finish on top of a newer click
+
+async function select(id, opts = {}) {
   let w = null, e = E[id];
   if (W[id]) {
     w = W[id];
     e = cur && wallsOf(cur).includes(w) ? cur : E[speakers(w)[0]] || E[w.places[0]];
   }
   if (!e) return;
+  const entry = $('#entry'), mine = ++turn;
   $('#view-admin').hidden = true; $('#view-main').hidden = false;
-  $('#entry').hidden = false;
+  // Same page, different wall: only the wall changes. Otherwise the old page drops away first.
+  const samePage = e === cur && !entry.hidden;
+  if (!entry.hidden && !samePage && !calm()) {
+    entry.classList.add('leaving');
+    await wait(150);
+    if (mine !== turn) return;
+  }
+  entry.classList.remove('leaving');
+  entry.hidden = false;
   if (e !== cur) showAll = false;
   cur = e; curWalls = wallsOf(e);
   if (w && curWalls.indexOf(w) >= 12) showAll = true;
   wall = w || curWalls.find((x) => x.blocks.length > 1 && !wallRead(x)) || curWalls[0] || null;
   markTimeline($('#tl'), lore, e, peopleOf(curWalls));
   renderDossier(); renderWall();
+  replay(samePage ? $('#wall') : entry, 'entering');
   $$('.atlas a').forEach((a) => a.classList.toggle('on', a.getAttribute('href') === '#' + e.id));
   document.title = `${e.name} · Outer Lore`;
   if (opts.scroll) {
@@ -155,6 +172,7 @@ function select(id, opts = {}) {
 function route(first) {
   const id = location.hash.slice(1);
   if (id === 'admin') {
+    turn++;
     $('#view-main').hidden = true; $('#view-admin').hidden = false;
     renderAdmin($('#view-admin'), lore, { E, body, pip, esc, whoName });
     document.title = 'Logbook progress · Outer Lore';
@@ -162,9 +180,13 @@ function route(first) {
   } else if (E[id] || W[id]) select(id, { scroll: !first });
   else {
     // Nothing picked yet: show the timeline and the atlas, and keep the detail panel out of the way.
+    const entry = $('#entry'), mine = ++turn;
     cur = null; wall = null; curWalls = [];
     $('#view-admin').hidden = true; $('#view-main').hidden = false;
-    $('#entry').hidden = true;
+    if (!entry.hidden && !first && !calm()) {
+      entry.classList.add('leaving');
+      wait(180).then(() => { if (mine === turn) { entry.hidden = true; entry.classList.remove('leaving'); } });
+    } else entry.hidden = true;
     clearTimeline($('#tl'));
     $$('.atlas a').forEach((a) => a.classList.remove('on'));
     document.title = 'Outer Lore';
@@ -205,14 +227,35 @@ $('#view-admin').addEventListener('click', (ev) => { const s = ev.target.closest
 
 /* ---------- atlas ---------- */
 function buildAtlas() {
-  $('#projects').innerHTML = lore.endeavours.map((p) => `<a class="card" href="#${p.id}">${projectGlyph(p.id)}<span>${esc(p.name)}</span></a>`).join('');
+  $('#projects').innerHTML = lore.endeavours.map((p, i) => `<a class="card" href="#${p.id}" style="--i:${i}">${projectGlyph(p.id)}<span>${esc(p.name)}</span></a>`).join('');
+  let n = 0;
   $('#places').innerHTML = Object.entries(lore.bodies).map(([code, b]) => {
     const ps = lore.places.filter((p) => p.body === code);
     if (!ps.length) return '';
-    return `<div class="world">${worldGlyph(code)}<div><h3>${pip(code)}${esc(b.name)}</h3><ul>${ps.map((p) => `<li><a href="#${p.id}">${esc(p.name)}</a></li>`).join('')}</ul></div></div>`;
+    return `<div class="world" style="--i:${n++}">${worldGlyph(code)}<div><h3>${pip(code)}${esc(b.name)}</h3><ul>${ps.map((p) => `<li><a href="#${p.id}">${esc(p.name)}</a></li>`).join('')}</ul></div></div>`;
   }).join('');
-  fitGlyphs($('.atlas'));
 }
+
+/* ---------- tabs: three ways in, all opening the same detail panel below ---------- */
+function showTab(name) {
+  $$('.tabs [role=tab]').forEach((t) => {
+    const on = t.dataset.tab === name;
+    t.setAttribute('aria-selected', on);
+    t.tabIndex = on ? 0 : -1;
+    $('#' + t.getAttribute('aria-controls')).hidden = !on;
+  });
+  const panel = $('#p-' + name);
+  fitGlyphs(panel); // symbols can only be measured once their panel is on screen
+  replay(panel, 'entering');
+}
+$('.tabs').addEventListener('click', (ev) => { const t = ev.target.closest('[role=tab]'); if (t) showTab(t.dataset.tab); });
+$('.tabs').addEventListener('keydown', (ev) => {
+  if (ev.key !== 'ArrowRight' && ev.key !== 'ArrowLeft') return;
+  const tabs = $$('.tabs [role=tab]'), i = tabs.indexOf(document.activeElement);
+  const next = tabs[(i + (ev.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length];
+  next.focus();
+  showTab(next.dataset.tab);
+});
 
 /* ---------- search ---------- */
 const q = $('#q'), hits = $('#hits');
@@ -239,6 +282,16 @@ buildTimeline($('#tl'), lore, go);
 buildAtlas();
 progress();
 startSky($('#sky'));
-startLoop($('#loop'), $('#nova'));
+// When the loop ends you wake up back at the start. What you've read stays read.
+startLoop($('#loop'), $('#nova'), () => {
+  box.hidden = true;
+  showTab('timeline');
+  if (location.hash && location.hash !== '#top') location.hash = 'top';
+  else route(false);
+  scrollTo(0, 0);
+});
 startGate();
 route(true);
+// A direct link to a place or a project opens on its own tab.
+if (cur?.type === 'place') showTab('places');
+else if (cur?.type === 'project') showTab('projects');

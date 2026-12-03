@@ -15,7 +15,7 @@ export function buildTimeline(svg, lore, onPick) {
     h += `<line class="rail" x1="${x0 - 22}" y1="${y}" x2="${x1 + 22}" y2="${y}"/>`;
     evs.forEach((ev, i) => {
       const x = (x0 + ((x1 - x0) * i) / Math.max(1, evs.length - 1)).toFixed(1);
-      h += `<g class="ev" data-id="${ev.to}" tabindex="0" role="link" aria-label="${esc(ev.label)}. ${esc(ev.note)}" transform="translate(${x},${y})"><title>${esc(ev.note)}</title>` +
+      h += `<g class="ev" data-id="${ev.to}" style="--d:${(0.5 + i * 0.07).toFixed(2)}s" tabindex="0" role="link" aria-label="${esc(ev.label)}. ${esc(ev.note)}" transform="translate(${x},${y})"><title>${esc(ev.note)}</title>` +
         `<rect class="hit" x="-44" y="-26" width="88" height="52"/><path d="M0,-5 l5,5 -5,5 -5,-5z"/><text y="${i % 2 ? 22 : -13}">${esc(ev.label)}</text></g>`;
     });
   }
