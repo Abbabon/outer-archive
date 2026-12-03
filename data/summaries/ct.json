@@ -1,0 +1,655 @@
+[
+  {
+    "name": "CT_Cannon_LaunchShuttle",
+    "title": "Gravity cannon launch control",
+    "summary": "Label on the control that fires the gravity cannon.",
+    "kind": "sign",
+    "places": [
+      "et-gravity-cannon"
+    ],
+    "endeavours": [],
+    "mentions": []
+  },
+  {
+    "name": "CT_Cannon_RetrieveShuttle",
+    "title": "Gravity cannon shuttle recall control",
+    "summary": "Label on the control that brings the shuttle back.",
+    "kind": "sign",
+    "places": [
+      "et-gravity-cannon"
+    ],
+    "endeavours": [],
+    "mentions": []
+  },
+  {
+    "name": "CT_Cannon_ShuttleLocation",
+    "title": "Shuttle location readout",
+    "summary": "The cannon's readout reported that its shuttle was parked at the Interloper.",
+    "kind": "log",
+    "places": [
+      "et-gravity-cannon"
+    ],
+    "endeavours": [
+      "interloper-trip"
+    ],
+    "mentions": []
+  },
+  {
+    "name": "CT_City_EyeShrine_1",
+    "title": "Why the Eye is hard to find",
+    "summary": "Unnamed shrine visitors asked why the Eye was so hard to find after its signal drew them here. One wondered if the signal had stopped, and another suggested the Eye had no way to tell them more.",
+    "kind": "conversation",
+    "places": [
+      "sunless-city"
+    ],
+    "endeavours": [
+      "the-eye"
+    ],
+    "mentions": []
+  },
+  {
+    "name": "CT_City_EyeShrine_2",
+    "title": "Whether the Eye meant to call them",
+    "summary": "Shrine visitors debated whether the Eye sent its signal on purpose or the Nomai just happened to pick it up. One reply pointed out the Eye could matter either way. Others wondered if the Eye was aware and needed something, though not necessarily from the Nomai.",
+    "kind": "conversation",
+    "places": [
+      "sunless-city"
+    ],
+    "endeavours": [
+      "the-eye"
+    ],
+    "mentions": []
+  },
+  {
+    "name": "CT_City_EyeShrine_3",
+    "title": "Whether the Eye is natural or built",
+    "summary": "Shrine visitors asked whether the Eye was natural or built. Neither answer explained how it could predate the universe.",
+    "kind": "conversation",
+    "places": [
+      "sunless-city"
+    ],
+    "endeavours": [
+      "the-eye"
+    ],
+    "mentions": []
+  },
+  {
+    "name": "CT_City_EyeShrine_Entrance",
+    "title": "Welcome text at the Eye Shrine",
+    "summary": "The entrance text welcomed visitors and explained that the shrine was for thinking about the Eye's signal, which the Nomai had followed to this star system. It said the one thing they knew for sure was that the signal's source predates the universe.",
+    "kind": "sign",
+    "places": [
+      "sunless-city"
+    ],
+    "endeavours": [
+      "the-eye"
+    ],
+    "mentions": []
+  },
+  {
+    "name": "CT_City_Journal_ChildIlex",
+    "title": "Young Solanum's doubts about the Eye",
+    "summary": "As a child, Solanum wrote that she didn't get why the Eye mattered so much. Her dad had told her many Nomai died when the clan arrived, and she wondered if the Eye had wanted that.",
+    "kind": "journal",
+    "places": [
+      "sunless-city"
+    ],
+    "endeavours": [
+      "the-eye"
+    ],
+    "mentions": []
+  },
+  {
+    "name": "CT_City_KidDirectionToFossil_1",
+    "title": "Kids' directions to the Fossil Fish Cave",
+    "summary": "Laevi said the game was on in the Fossil Fish Cave, and anyone too big for the Anglerfish Overlook hole should go around through Stepping Stone Cave. Taget couldn't find that entrance, so Ilex told him to toss a light into the fossil's mouth first. Lami pointed out Taget had outgrown the hole.",
+    "kind": "conversation",
+    "places": [
+      "sunless-city"
+    ],
+    "endeavours": [
+      "anglerfish-game"
+    ],
+    "mentions": []
+  },
+  {
+    "name": "CT_City_KidDirectionToFossil_2",
+    "title": "Kids planning the fossil fish game",
+    "summary": "Taget asked if the game was on that night. Solanum said she'd put a fresh lantern in the fossil, so the cave entrance was easy to spot from Stepping Stone Cave. Laevi thanked her and warned Lami, who bragged about still fitting through the overlook hole, that their tall parents meant it wouldn't last.",
+    "kind": "conversation",
+    "places": [
+      "sunless-city"
+    ],
+    "endeavours": [
+      "anglerfish-game"
+    ],
+    "mentions": []
+  },
+  {
+    "name": "CT_City_LightSwitch_1",
+    "title": "Light switch for the lab trailhead",
+    "summary": "Numbered label marking switch 1 as the High Energy Lab trailhead.",
+    "kind": "sign",
+    "places": [
+      "sunless-city"
+    ],
+    "endeavours": [],
+    "mentions": []
+  },
+  {
+    "name": "CT_City_LightSwitch_2",
+    "title": "Light switch for Stepping Stone District",
+    "summary": "Numbered label marking switch 2 as the Stepping Stone District.",
+    "kind": "sign",
+    "places": [
+      "sunless-city"
+    ],
+    "endeavours": [],
+    "mentions": []
+  },
+  {
+    "name": "CT_City_LightSwitch_3",
+    "title": "Light switch for Anglerfish Overlook District",
+    "summary": "Numbered label marking switch 3 as the Anglerfish Overlook District.",
+    "kind": "sign",
+    "places": [
+      "sunless-city"
+    ],
+    "endeavours": [],
+    "mentions": []
+  },
+  {
+    "name": "CT_City_LightSwitch_4",
+    "title": "Light switch for Eye Shrine District",
+    "summary": "Numbered label marking switch 4 as the Eye Shrine District.",
+    "kind": "sign",
+    "places": [
+      "sunless-city"
+    ],
+    "endeavours": [],
+    "mentions": []
+  },
+  {
+    "name": "CT_City_SunStationHint",
+    "title": "Pye's shuttle routes to the Sun Station",
+    "summary": "Yarrow asked who had been working out shuttle routes to the Sun Station, since a safer way to get there from Ash Twin had already been built. Idaea said it was Pye, and Pye said she was only doing the maths for fun. Idaea was glad getting back to Ash Twin would be easy.",
+    "kind": "conversation",
+    "places": [
+      "sunless-city"
+    ],
+    "endeavours": [
+      "sun-station-plan"
+    ],
+    "mentions": [
+      "Yarrow"
+    ]
+  },
+  {
+    "name": "CT_EscapePod_CrashSiteRecording",
+    "title": "Recording from the Escape Pod 2 crash",
+    "summary": "Right after the crash, Annona asked if anyone was hurt. Rhus reported that the passengers were scared but all alive. Bur had picked up the other two pods' distress signals and thought neither had come down on this planet.",
+    "kind": "recording",
+    "places": [
+      "pod2"
+    ],
+    "endeavours": [
+      "the-crash"
+    ],
+    "mentions": []
+  },
+  {
+    "name": "CT_EscapePod_CrashSiteRecording_2",
+    "title": "Recording about sheltering in the caves",
+    "summary": "Melorae reported that the pod had broken through into a much cooler cave system and suggested building a shelter down there, though the tunnels were a maze. Annona sent teams down to search and told them to mark the walls so nobody got lost. Rhus warned that the sand was slowly rising.",
+    "kind": "recording",
+    "places": [
+      "pod2"
+    ],
+    "endeavours": [
+      "the-crash",
+      "settling"
+    ],
+    "mentions": []
+  },
+  {
+    "name": "CT_EscapePod_FlightLog",
+    "title": "Escape Pod 2 flight log",
+    "summary": "The pod's computer logged the Vessel being fatally damaged, Escape Pod 3 launching, then Pod 2 launching and crashing. Its scan found the surface far too hot and advised against sheltering there.",
+    "kind": "log",
+    "places": [
+      "pod2"
+    ],
+    "endeavours": [
+      "the-crash"
+    ],
+    "mentions": []
+  },
+  {
+    "name": "CT_EscapePod_FossilDiscovery",
+    "title": "Finding the anglerfish fossil",
+    "summary": "Melorae and Coleus spotted a very old specimen through a hole into a cave and wanted to study it. They doubted it came from this dry planet, given what they'd seen while fleeing the Vessel. Coleus also found children playing on it, so the two set out to find another way in.",
+    "kind": "conversation",
+    "places": [
+      "pod2"
+    ],
+    "endeavours": [],
+    "mentions": []
+  },
+  {
+    "name": "CT_EscapePod_PathToCity_1",
+    "title": "Start of the path to the shelter",
+    "summary": "Melorae reported a huge cavern at the end of the passage that looked good for a long-term shelter, and Annona approved it. Coleus marked this spot as the start of the route. Melorae warned everyone to hurry because the way was filling with sand.",
+    "kind": "conversation",
+    "places": [
+      "pod2"
+    ],
+    "endeavours": [
+      "settling"
+    ],
+    "mentions": []
+  },
+  {
+    "name": "CT_EscapePod_PathToCity_1b",
+    "title": "Coleus's note to follow his directions",
+    "summary": "Coleus warned that the route was twisty and to follow his directions.",
+    "kind": "sign",
+    "places": [
+      "pod2"
+    ],
+    "endeavours": [
+      "settling"
+    ],
+    "mentions": []
+  },
+  {
+    "name": "CT_EscapePod_PathToCity_2",
+    "title": "Coleus's directions past the sandfall",
+    "summary": "Coleus's directions said to go straight to the sandfall at the pit, turn left, and climb out above the rock columns. He warned that the sand was rising.",
+    "kind": "sign",
+    "places": [
+      "pod2"
+    ],
+    "endeavours": [
+      "settling"
+    ],
+    "mentions": []
+  },
+  {
+    "name": "CT_EscapePod_PathToCity_3",
+    "title": "Coleus's directions across the chasm",
+    "summary": "Coleus warned that the bridge he and Melorae had built over the chasm was weak. Past it, the tunnel to the shelter was behind a sandfall.",
+    "kind": "sign",
+    "places": [
+      "pod2"
+    ],
+    "endeavours": [
+      "settling"
+    ],
+    "mentions": [
+      "Melorae"
+    ]
+  },
+  {
+    "name": "CT_EscapePod_PathToCity_4",
+    "title": "Coleus's last marker before the shelter",
+    "summary": "Coleus told people they were nearly at the shelter and to hurry.",
+    "kind": "sign",
+    "places": [
+      "pod2"
+    ],
+    "endeavours": [
+      "settling"
+    ],
+    "mentions": []
+  },
+  {
+    "name": "CT_EscapePod_PathToFossil",
+    "title": "Melorae's warning about the fossil tunnel",
+    "summary": "Melorae warned people away from the tunnel that led to the fossil.",
+    "kind": "sign",
+    "places": [
+      "pod2"
+    ],
+    "endeavours": [
+      "settling"
+    ],
+    "mentions": [
+      "Coleus"
+    ]
+  },
+  {
+    "name": "CT_EscapePod_PathToOxygen_1",
+    "title": "Annona's sign to the air supply",
+    "summary": "Annona marked a passage to fresh air but warned about the heat.",
+    "kind": "sign",
+    "places": [
+      "pod2"
+    ],
+    "endeavours": [
+      "settling"
+    ],
+    "mentions": []
+  },
+  {
+    "name": "CT_EscapePod_PathToOxygen_2",
+    "title": "Annona's reminder to refill and return",
+    "summary": "Annona's reminder to refill air and hurry back.",
+    "kind": "sign",
+    "places": [
+      "pod2"
+    ],
+    "endeavours": [
+      "settling"
+    ],
+    "mentions": []
+  },
+  {
+    "name": "CT_EscapePod_PathToRocks",
+    "title": "Rhus's sign at a dead end",
+    "summary": "Rhus said this passage only led to rocks, which could wait.",
+    "kind": "sign",
+    "places": [
+      "pod2"
+    ],
+    "endeavours": [
+      "settling"
+    ],
+    "mentions": []
+  },
+  {
+    "name": "CT_Fossil_AnglerfishResearch",
+    "title": "Melorae and Coleus's anglerfish study",
+    "summary": "Melorae and Coleus noted that the fossil matched the anglerfish of Dark Bramble and had likely starved. Melorae guessed its glowing head stalk was for attracting prey. Coleus also saw the children add a rule to their game based on the research, which pleased Melorae.",
+    "kind": "conversation",
+    "places": [
+      "anglerfish-fossil"
+    ],
+    "endeavours": [
+      "anglerfish-game"
+    ],
+    "mentions": []
+  },
+  {
+    "name": "CT_Fossil_ExitHint",
+    "title": "Solanum's rhyme about the sand",
+    "summary": "Solanum's rhyme said to head upward if the sand reverses while you're inside.",
+    "kind": "lesson",
+    "places": [
+      "anglerfish-fossil"
+    ],
+    "endeavours": [],
+    "mentions": []
+  },
+  {
+    "name": "CT_Fossil_GameRules",
+    "title": "Rules of the anglerfish game",
+    "summary": "Laevi wrote down the rules, where one kid played the anglerfish and tried to catch the others sneaking across the cave, with the last one caught taking over. Laevi added a blindfold because Aunt Pye had said anglerfish can't see. Lami complained, so Ilex let the younger kids skip it.",
+    "kind": "conversation",
+    "places": [
+      "anglerfish-fossil"
+    ],
+    "endeavours": [
+      "anglerfish-game"
+    ],
+    "mentions": [
+      "Pye"
+    ]
+  },
+  {
+    "name": "CT_QuantumMoonObservation_2",
+    "title": "Adding Dark Bramble to the moon locator",
+    "summary": "Annona reported that the Quantum Moon locator worked, with a marker for each place the moon visits. Melorae then saw the moon orbiting Dark Bramble, so Bur added a fifth marker. The locator still lost track of the moon sometimes, and Melorae suspected a sixth location.",
+    "kind": "conversation",
+    "places": [
+      "qm-locator"
+    ],
+    "endeavours": [],
+    "mentions": []
+  },
+  {
+    "name": "CT_Quantum_ColeusTrapped",
+    "title": "Coleus's notes from the sealed cave",
+    "summary": "Coleus wrote that a rock had carried him into a cave with no way out and then vanished. When it came back, he worked out that he could ride it out by standing on it in total darkness. He and Melorae concluded that someone touching a quantum object who stops observing moves with it.",
+    "kind": "journal",
+    "places": [
+      "quantum-caves"
+    ],
+    "endeavours": [],
+    "mentions": []
+  },
+  {
+    "name": "CT_Quantum_EntanglementHint",
+    "title": "Where Coleus vanished",
+    "summary": "Melorae marked the spot where Coleus had disappeared two days earlier, and Annona noted the wandering rock was back without him. Melorae told Bur that Coleus had been standing on that rock when her lantern went out, and both were gone once she relit it.",
+    "kind": "conversation",
+    "places": [
+      "quantum-caves"
+    ],
+    "endeavours": [],
+    "mentions": [
+      "Coleus"
+    ]
+  },
+  {
+    "name": "CT_Quantum_WanderingRock_1a",
+    "title": "Melorae and Coleus notice the wandering rock",
+    "summary": "Melorae recognised a rock here as one she'd seen in the cave under the dry lakebed at the north pole. Coleus reported that back at the Lakebed Cave the rock was only there some of the time, and Melorae compared it to the Quantum Moon.",
+    "kind": "conversation",
+    "places": [
+      "quantum-caves"
+    ],
+    "endeavours": [],
+    "mentions": []
+  },
+  {
+    "name": "CT_Quantum_WanderingRock_1b",
+    "title": "Melorae's plea to help find Coleus",
+    "summary": "Melorae wrote that Coleus had vanished from the Lakebed Cave days earlier and begged readers to help find him.",
+    "kind": "sign",
+    "places": [
+      "quantum-caves"
+    ],
+    "endeavours": [],
+    "mentions": [
+      "Coleus"
+    ]
+  },
+  {
+    "name": "CT_Quantum_WanderingRock_2",
+    "title": "Organising the search for Coleus",
+    "summary": "Melorae asked for any news of Coleus, and Bur arrived with helpers from the Sunless City. She explained that the pair had been studying a rock that moves between caves when Coleus vanished in the north pole lakebed cave while her back was turned. Annona sent everyone there to search.",
+    "kind": "conversation",
+    "places": [
+      "quantum-caves"
+    ],
+    "endeavours": [],
+    "mentions": [
+      "Coleus"
+    ]
+  },
+  {
+    "name": "CT_SunStationDebate",
+    "title": "The argument over the Sun Station",
+    "summary": "Idaea and Coleus opposed building the Sun Station, arguing that a failure would wipe out the whole star system. Pye, Ramie and Poke backed it as the only practical way to power the Ash Twin Project. Pye promised not to support switching it on unless they were nearly certain it was safe.",
+    "kind": "conversation",
+    "places": [
+      "sunless-city"
+    ],
+    "endeavours": [
+      "sun-station-plan",
+      "ash-twin-project"
+    ],
+    "mentions": []
+  },
+  {
+    "name": "CT_TLE_CityToExperimentHint",
+    "title": "Notice that the lab door stays shut",
+    "summary": "Ramie and Pye posted that this door had to stay closed during their experiment on the White Hole Station findings, because sand getting in would wreck the setup. Visitors had to use the path from the Sunless City. Ramie later added that the lab was now being used to design the Ash Twin Project.",
+    "kind": "conversation",
+    "places": [
+      "high-energy-lab"
+    ],
+    "endeavours": [
+      "warp",
+      "ash-twin-project"
+    ],
+    "mentions": []
+  },
+  {
+    "name": "CT_TLE_Entrance",
+    "title": "High Energy Lab entrance sign",
+    "summary": "Name sign for the High Energy Lab.",
+    "kind": "sign",
+    "places": [
+      "high-energy-lab"
+    ],
+    "endeavours": [],
+    "mentions": []
+  },
+  {
+    "name": "CT_TLE_TimeLoopEnergyRequirements1",
+    "title": "Whether a 22-minute interval is possible",
+    "summary": "The Southern Observatory asked if something could arrive 22 minutes before it was sent. Ramie explained that the gap grows with more energy in the warp core, but the cost rises exponentially. Pye thought it would take a new energy source and better warp technology, with Ash Twin the only place big enough.",
+    "kind": "conversation",
+    "places": [
+      "high-energy-lab"
+    ],
+    "endeavours": [
+      "ash-twin-project",
+      "warp"
+    ],
+    "mentions": []
+  },
+  {
+    "name": "CT_TLE_TimeLoopEnergyRequirements2",
+    "title": "Planning the Ash Twin warp towers",
+    "summary": "Pye said building the Ash Twin Project needed fast travel between Ash Twin and the places holding its materials. Root proposed warp towers, and Clary offered to start on them at the Black Hole Forge with Poke and Root. Phlox suggested styling each tower after its destination.",
+    "kind": "conversation",
+    "places": [
+      "high-energy-lab"
+    ],
+    "endeavours": [
+      "ash-twin-project",
+      "warp"
+    ],
+    "mentions": [
+      "Poke"
+    ]
+  },
+  {
+    "name": "CT_TLE_TimeTravelConfirmed1",
+    "title": "Setting up the warp timing experiment",
+    "summary": "Pye noted that records showed Nomai reaching Brittle Hollow a tiny bit before leaving the White Hole Station. She and Ramie planned an experiment with a small paired black hole and white hole core to check whether the effect was real or an equipment fault.",
+    "kind": "conversation",
+    "places": [
+      "high-energy-lab"
+    ],
+    "endeavours": [
+      "warp"
+    ],
+    "mentions": []
+  },
+  {
+    "name": "CT_TLE_TimeTravelConfirmed2",
+    "title": "The warp timing experiment succeeds",
+    "summary": "Ramie reported that the experiment reproduced the timing gap, but Pye still suspected faulty equipment. To make the effect visible, they diverted all of the Sunless City's power into the experiment, after a reminder to warn Yarrow first. Both then saw it happen and celebrated.",
+    "kind": "conversation",
+    "places": [
+      "high-energy-lab"
+    ],
+    "endeavours": [
+      "warp"
+    ],
+    "mentions": [
+      "Yarrow"
+    ]
+  },
+  {
+    "name": "CT_Trail_CannonToCity",
+    "title": "Sign from the cannon to the city",
+    "summary": "Trail sign pointing to the Sunless City, 110 metres away.",
+    "kind": "sign",
+    "places": [
+      "et-trails"
+    ],
+    "endeavours": [],
+    "mentions": []
+  },
+  {
+    "name": "CT_Trail_CityToCannon",
+    "title": "Trail sign to the Gravity Cannon",
+    "summary": "Trail sign pointing to the Gravity Cannon, 120 metres away.",
+    "kind": "sign",
+    "places": [
+      "et-trails"
+    ],
+    "endeavours": [],
+    "mentions": []
+  },
+  {
+    "name": "CT_Trail_CityToExperiment",
+    "title": "Trail sign to the High Energy Lab",
+    "summary": "Trail sign pointing to the High Energy Lab, 400 metres away.",
+    "kind": "sign",
+    "places": [
+      "et-trails"
+    ],
+    "endeavours": [],
+    "mentions": []
+  },
+  {
+    "name": "CT_Trail_CityToFossilOverlook",
+    "title": "Trail sign to the Anglerfish Fossil Overlook",
+    "summary": "Trail sign pointing to the Anglerfish Fossil Overlook, 40 metres away.",
+    "kind": "sign",
+    "places": [
+      "et-trails"
+    ],
+    "endeavours": [],
+    "mentions": []
+  },
+  {
+    "name": "CT_Trail_CityToFossilSite",
+    "title": "Trail sign to Stepping Stone Cave",
+    "summary": "Trail sign pointing to Stepping Stone Cave, 20 metres away.",
+    "kind": "sign",
+    "places": [
+      "et-trails"
+    ],
+    "endeavours": [],
+    "mentions": []
+  },
+  {
+    "name": "CT_Trail_ExperimentToCity",
+    "title": "Sign from the lab to the city",
+    "summary": "Trail sign pointing to the Sunless City, 120 metres away.",
+    "kind": "sign",
+    "places": [
+      "et-trails"
+    ],
+    "endeavours": [],
+    "mentions": []
+  },
+  {
+    "name": "CT_Trail_ExperimentToPod",
+    "title": "Trail sign to the Crash Site Caves",
+    "summary": "Trail sign pointing to the Crash Site Caves, 60 metres away.",
+    "kind": "sign",
+    "places": [
+      "et-trails"
+    ],
+    "endeavours": [],
+    "mentions": []
+  },
+  {
+    "name": "CT_Trail_UpperExperimentToCity",
+    "title": "Upper lab sign to the city",
+    "summary": "Trail sign pointing to the Sunless City, 300 metres away.",
+    "kind": "sign",
+    "places": [
+      "et-trails"
+    ],
+    "endeavours": [],
+    "mentions": []
+  }
+]

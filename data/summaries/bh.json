@@ -1,0 +1,797 @@
+[
+  {
+    "name": "BHM_Computer",
+    "title": "Hollow's Lantern evacuation warning",
+    "summary": "The computer flagged a more active sun and volcanoes and advised leaving.",
+    "kind": "log",
+    "places": [
+      "hollows-lantern"
+    ],
+    "endeavours": [],
+    "mentions": []
+  },
+  {
+    "name": "BH_Cannon_LaunchLog",
+    "title": "Gravity cannon shuttle log",
+    "summary": "The log reported the shuttle was parked at the Quantum Moon.",
+    "kind": "log",
+    "places": [
+      "bh-gravity-cannon"
+    ],
+    "endeavours": [
+      "quantum-moon-pilgrimage"
+    ],
+    "mentions": []
+  },
+  {
+    "name": "BH_City_BlackholeForgeControls",
+    "title": "Label for the Black Hole Forge controls",
+    "summary": "A label marking the controls for the Black Hole Forge.",
+    "kind": "sign",
+    "places": [
+      "hanging-city"
+    ],
+    "endeavours": [],
+    "mentions": []
+  },
+  {
+    "name": "BH_City_EyeShrine_1",
+    "title": "Shrine question: what is the Eye",
+    "summary": "Unnamed writers answered a prompt asking what the Eye is. Answers ranged from the origin of the signal the clan followed to a higher being or a store of ancient knowledge.",
+    "kind": "conversation",
+    "places": [
+      "hanging-city"
+    ],
+    "endeavours": [
+      "the-eye"
+    ],
+    "mentions": []
+  },
+  {
+    "name": "BH_City_EyeShrine_2",
+    "title": "Shrine question: what is the signal",
+    "summary": "Unnamed writers wondered what the Eye's signal was. Most guessed the Eye was trying to communicate, and one asked whether the Nomai were even who it was meant for. A side note said the signal had let them estimate the Eye's age.",
+    "kind": "conversation",
+    "places": [
+      "hanging-city"
+    ],
+    "endeavours": [
+      "the-eye"
+    ],
+    "mentions": []
+  },
+  {
+    "name": "BH_City_EyeShrine_3",
+    "title": "Shrine question: older than the universe",
+    "summary": "Writers debated how the Eye could predate the universe. Ideas were a leftover from an earlier universe, which a reply said the early heat ruled out, or a universe older than assumed.",
+    "kind": "conversation",
+    "places": [
+      "hanging-city"
+    ],
+    "endeavours": [
+      "the-eye"
+    ],
+    "mentions": []
+  },
+  {
+    "name": "BH_City_EyeShrine_Entrance",
+    "title": "Welcome text at the Eye Shrine",
+    "summary": "The entrance text welcomed visitors to a shrine for thinking about the signal the clan had followed here. It said all they knew was that its source, which they named the Eye of the universe, predated the universe.",
+    "kind": "sign",
+    "places": [
+      "hanging-city"
+    ],
+    "endeavours": [
+      "the-eye"
+    ],
+    "mentions": []
+  },
+  {
+    "name": "BH_City_Forum_1",
+    "title": "Forum question about the warp core",
+    "summary": "A prompt asking how to get the Ash Twin Project's warp core.",
+    "kind": "conversation",
+    "places": [
+      "hanging-city"
+    ],
+    "endeavours": [
+      "ash-twin-project",
+      "warp"
+    ],
+    "mentions": []
+  },
+  {
+    "name": "BH_City_Forum_2",
+    "title": "Debate over salvaging the Vessel's warp core",
+    "summary": "The clan debated fetching the old warp core out of the wrecked Vessel. Ramie doubted it still worked, while Conoy and Cassava thought it could be fixed or at least copied. Phlox warned about returning to Dark Bramble, and Cycad said Coleus's fossil research could help them dodge anglerfish, though Coleus admitted it was untested.",
+    "kind": "conversation",
+    "places": [
+      "hanging-city"
+    ],
+    "endeavours": [
+      "ash-twin-project",
+      "warp"
+    ],
+    "mentions": [
+      "Plume",
+      "Melorae"
+    ]
+  },
+  {
+    "name": "BH_City_Forum_3",
+    "title": "Debate over building a new warp core",
+    "summary": "The clan debated making a fresh warp core at the Black Hole Forge. Oeno noted nobody had the original design, but Poke had trained under its designer Annona and volunteered. Idaea and Cassava liked it as the safer option, while Avens and Spire were reluctant to give up on the Vessel's core.",
+    "kind": "conversation",
+    "places": [
+      "hanging-city"
+    ],
+    "endeavours": [
+      "ash-twin-project",
+      "warp"
+    ],
+    "mentions": [
+      "Annona"
+    ]
+  },
+  {
+    "name": "BH_City_Journal_Cassava",
+    "title": "Cassava's note about arguing with Poke",
+    "summary": "Cassava admitted to being hard on Poke again, which put Poke's sister Clary in the middle. Cassava suspected the argument really came from worrying the Eye would never be found, and decided to apologize, at least through Clary.",
+    "kind": "journal",
+    "places": [
+      "hanging-city"
+    ],
+    "endeavours": [],
+    "mentions": [
+      "Poke",
+      "Clary"
+    ]
+  },
+  {
+    "name": "BH_City_Journal_OlderIlex",
+    "title": "Solanum's later thoughts on the Eye",
+    "summary": "Solanum wrote that she no longer thought the Eye meant the Nomai harm, as she had when she was little. She put the crash down to bad luck and doubted the signal was meant for the Nomai in particular. She added that the Eye might not want anything at all.",
+    "kind": "journal",
+    "places": [
+      "hanging-city"
+    ],
+    "endeavours": [
+      "the-eye"
+    ],
+    "mentions": []
+  },
+  {
+    "name": "BH_City_Journal_Poke",
+    "title": "Poke's worries about rebuilding the warp core",
+    "summary": "Poke wrote that it felt odd to rebuild the warp core Annona designed without her mentor, and to be running the Black Hole Forge herself. She worried she had overestimated herself by volunteering, since she had never seen the original. She decided to do her best and lean on the forge crew and the clan.",
+    "kind": "journal",
+    "places": [
+      "hanging-city"
+    ],
+    "endeavours": [
+      "warp",
+      "ash-twin-project"
+    ],
+    "mentions": [
+      "Annona",
+      "Clary",
+      "Root"
+    ]
+  },
+  {
+    "name": "BH_City_School_BigBangLesson",
+    "title": "Solanum's school lesson on the universe",
+    "summary": "As a child, Solanum wrote up how the universe began hot and tightly packed, then cooled as it spread out until galaxies and stars could form. She noted it would keep growing and cooling until the stars died, which frightened her even though Conoy said it was a very long way off.",
+    "kind": "lesson",
+    "places": [
+      "hanging-city"
+    ],
+    "endeavours": [],
+    "mentions": [
+      "Conoy"
+    ]
+  },
+  {
+    "name": "BH_City_School_FestivalLesson",
+    "title": "Lami's school lesson on Nomai festivals",
+    "summary": "Lami explained that every Nomai clan gathered at a festival to share science and art, and Filix added that it happened once a decade. Lami noted their clan was stranded and couldn't attend, and that Thatch had been their envoy. Annona's warp core was the example of a festival discovery that helped all the clans.",
+    "kind": "lesson",
+    "places": [
+      "hanging-city"
+    ],
+    "endeavours": [],
+    "mentions": [
+      "Annona",
+      "Thatch"
+    ]
+  },
+  {
+    "name": "BH_City_School_VesselLesson",
+    "title": "Ilex's case for building a new Vessel",
+    "summary": "Ilex made the case for a replacement Vessel so the clan could leave the system and wander again. The plan was to free up parts by scaling back the Eye search and stripping things like the Ash Twin towers. Ilex wanted to start small and have Poke fit her new warp core.",
+    "kind": "lesson",
+    "places": [
+      "hanging-city"
+    ],
+    "endeavours": [],
+    "mentions": [
+      "Coleus",
+      "Yarrow",
+      "Poke"
+    ]
+  },
+  {
+    "name": "BH_EscapePod_BlackHoleWarning",
+    "title": "Plume's warning about the black hole",
+    "summary": "Plume warned people to watch their footing above the black hole.",
+    "kind": "sign",
+    "places": [
+      "pod1"
+    ],
+    "endeavours": [],
+    "mentions": []
+  },
+  {
+    "name": "BH_EscapePod_CrashSiteRecording",
+    "title": "Recording from the Escape Pod 1 landing",
+    "summary": "Right after landing, Plume reported nobody was badly hurt, and Filix could hear the other two pods' distress beacons but couldn't reach them. Hollow's Lantern then passed over and rained debris on the group. Thatch called for shelter fast, and Plume suggested building platforms down the cliff to spots under the surface.",
+    "kind": "recording",
+    "places": [
+      "pod1"
+    ],
+    "endeavours": [
+      "the-crash",
+      "settling"
+    ],
+    "mentions": []
+  },
+  {
+    "name": "BH_EscapePod_EmergencyExit",
+    "title": "Escape pod emergency hatch label",
+    "summary": "A label marking the escape pod's emergency hatch.",
+    "kind": "sign",
+    "places": [
+      "pod1"
+    ],
+    "endeavours": [],
+    "mentions": []
+  },
+  {
+    "name": "BH_EscapePod_FlightLog",
+    "title": "Escape Pod 1 flight log",
+    "summary": "The pod's log recorded the Vessel taking fatal damage and Pod 1 launching after the other two. After a rough landing it scanned the area, found air and sunlight, and rated the place livable.",
+    "kind": "log",
+    "places": [
+      "pod1"
+    ],
+    "endeavours": [
+      "the-crash"
+    ],
+    "mentions": []
+  },
+  {
+    "name": "BH_Forge_AlignmentWindow",
+    "title": "Clary and Poke on tower alignment",
+    "summary": "Clary asked whether each Ash Twin warp tower had to line up exactly with the middle of its target body. Poke answered that anything within five degrees was enough. That meant the warp would stay open for a few seconds, and anyone standing on the platform during that time would get sent.",
+    "kind": "conversation",
+    "places": [
+      "black-hole-forge"
+    ],
+    "endeavours": [
+      "warp"
+    ],
+    "mentions": []
+  },
+  {
+    "name": "BH_Forge_BlackHoleCoreShipment",
+    "title": "Where to deliver the warp cores",
+    "summary": "Root asked where to take the finished cores. Clary said the black hole cores went to the warp towers on Ash Twin, and Poke said the white hole cores went to six receivers in different places that Yarrow could point out. Clary then left to help Root with the first delivery.",
+    "kind": "conversation",
+    "places": [
+      "black-hole-forge"
+    ],
+    "endeavours": [
+      "warp"
+    ],
+    "mentions": [
+      "Yarrow"
+    ]
+  },
+  {
+    "name": "BH_Forge_EntryClue",
+    "title": "Warning sign at the forge boarding area",
+    "summary": "A warning to be careful boarding while the forge was running.",
+    "kind": "sign",
+    "places": [
+      "black-hole-forge"
+    ],
+    "endeavours": [],
+    "mentions": []
+  },
+  {
+    "name": "BH_Forge_HourglassAlignment",
+    "title": "Yarrow's worry about the Hourglass tower",
+    "summary": "Poke passed on Yarrow's worry that one Ash Twin tower would never fire because its receiver never passed overhead, and mocked him for it. Clary explained that towers lined up with the middle of a body. The Hourglass Twins were close enough to count as one body, with the alignment point between them.",
+    "kind": "conversation",
+    "places": [
+      "black-hole-forge"
+    ],
+    "endeavours": [
+      "warp"
+    ],
+    "mentions": [
+      "Yarrow"
+    ]
+  },
+  {
+    "name": "BH_Observatory_Computer",
+    "title": "Southern Observatory locator error",
+    "summary": "The computer found no Eye signal, so it couldn't calculate an orbit.",
+    "kind": "log",
+    "places": [
+      "southern-observatory"
+    ],
+    "endeavours": [
+      "eye-locators",
+      "the-eye"
+    ],
+    "mentions": []
+  },
+  {
+    "name": "BH_Observatory_EyeSearch_1",
+    "title": "Review of the Eye search so far",
+    "summary": "Conoy asked what the Eye search had turned up. Plume and Privet recapped that the Vessel couldn't warp to it and that both locators, on the Attlerock and here, picked up nothing. Avens guessed the signal had stopped and Cassava wondered if the Eye was hiding, while Mallow reasoned that it orbited the sun.",
+    "kind": "conversation",
+    "places": [
+      "southern-observatory"
+    ],
+    "endeavours": [
+      "the-eye",
+      "eye-locators"
+    ],
+    "mentions": []
+  },
+  {
+    "name": "BH_Observatory_EyeSearch_2",
+    "title": "Planning the Orbital Probe Cannon",
+    "summary": "Conoy asked how the search should change. Privet wanted to stop listening for the signal, and Mallow proposed sending a probe to spot the Eye by sight. Cassava doubted they could aim it, Conoy hinted that Ramie and Pye's work would help, and Avens and Cassava settled on a cannon orbiting Giant's Deep.",
+    "kind": "conversation",
+    "places": [
+      "southern-observatory"
+    ],
+    "endeavours": [
+      "the-eye",
+      "eye-locators",
+      "probe-cannon"
+    ],
+    "mentions": [
+      "Ramie",
+      "Pye"
+    ]
+  },
+  {
+    "name": "BH_Observatory_TornadoResearch",
+    "title": "Study of the Giant's Deep cyclones",
+    "summary": "Conoy noted that a probe cannon part, meant to ride a cyclone up to orbit, had been pushed under the current on Giant's Deep instead. Spire's model showed a rarer kind of cyclone that turned the other way and forced things down. Cassava doubted a model was needed, and Spire admitted to just wanting one.",
+    "kind": "conversation",
+    "places": [
+      "southern-observatory"
+    ],
+    "endeavours": [
+      "probe-cannon"
+    ],
+    "mentions": []
+  },
+  {
+    "name": "BH_OldSettlement_ChildrensRhyme",
+    "title": "Ilex's rhyme about the black hole",
+    "summary": "Ilex's rhyme warned that slipping near the hole meant falling out into space.",
+    "kind": "lesson",
+    "places": [
+      "old-settlement"
+    ],
+    "endeavours": [],
+    "mentions": []
+  },
+  {
+    "name": "BH_OldSettlement_EyeCarving",
+    "title": "What the survivors remembered about the signal",
+    "summary": "Thatch had the survivors write down everything they remembered about the signal picked up on the Vessel. Filix recalled it was shaped like an eye and predated the universe, which Plume could hardly believe. Thatch insisted they had to find it.",
+    "kind": "conversation",
+    "places": [
+      "old-settlement"
+    ],
+    "endeavours": [
+      "the-eye"
+    ],
+    "mentions": []
+  },
+  {
+    "name": "BH_OldSettlement_Flavor_1",
+    "title": "Plume's note to Keek",
+    "summary": "Plume wrote to the missing Keek that the loss hurt but beat never having known Keek, and hoped Keek was safe.",
+    "kind": "journal",
+    "places": [
+      "old-settlement"
+    ],
+    "endeavours": [
+      "the-crash"
+    ],
+    "mentions": [
+      "Keek"
+    ]
+  },
+  {
+    "name": "BH_OldSettlement_Flavor_2",
+    "title": "Kousa's note to Foli",
+    "summary": "Kousa took hope from the other pods' distress beacons and asked whether Foli was still alive. Kousa didn't know how to manage without Foli.",
+    "kind": "journal",
+    "places": [
+      "old-settlement"
+    ],
+    "endeavours": [
+      "the-crash"
+    ],
+    "mentions": [
+      "Foli"
+    ]
+  },
+  {
+    "name": "BH_OldSettlement_Flavor_3",
+    "title": "Plume's note about his missing brother",
+    "summary": "Plume wrote that his brother hadn't been in Escape Pod 1 and might not have reached a pod at all. He swore the clan's losses would count for something.",
+    "kind": "journal",
+    "places": [
+      "old-settlement"
+    ],
+    "endeavours": [
+      "the-crash"
+    ],
+    "mentions": []
+  },
+  {
+    "name": "BH_OldSettlement_Flavor_4",
+    "title": "Thatch's note about Aunt Melorae",
+    "summary": "Thatch wondered if not knowing who had died was worse than finding out, and wished Aunt Melorae well.",
+    "kind": "journal",
+    "places": [
+      "old-settlement"
+    ],
+    "endeavours": [
+      "the-crash"
+    ],
+    "mentions": [
+      "Melorae"
+    ]
+  },
+  {
+    "name": "BH_OldSettlement_MigrationPlan",
+    "title": "Plan to move to the northern glacier",
+    "summary": "Plume asked where to build a sturdier home, since the first settlement was unstable. Thatch wanted to stay near the pod in case of rescue, but Filix said nobody was coming, and Plume argued they had to do well here to find the Eye. Thatch agreed to Plume's idea of relocating to the northern glacier.",
+    "kind": "conversation",
+    "places": [
+      "old-settlement"
+    ],
+    "endeavours": [
+      "settling"
+    ],
+    "mentions": []
+  },
+  {
+    "name": "BH_OldSettlement_NoteAboutConstruction",
+    "title": "Plume's safety note for the settlement",
+    "summary": "Plume told everyone to stay near the finished temporary settlement, the safest spot found so far, and to watch for rocks and dust from meteor strikes.",
+    "kind": "sign",
+    "places": [
+      "old-settlement"
+    ],
+    "endeavours": [
+      "settling"
+    ],
+    "mentions": []
+  },
+  {
+    "name": "BH_OldSettlement_QuantumMoonSighting",
+    "title": "First sightings of the Quantum Moon",
+    "summary": "Filix asked if anyone else had seen a moon that showed up some nights and then vanished. Thatch guessed at a trick of the light, and Plume asked if it was volcanic like Hollow's Lantern, which set off some jokes. Filix said it didn't look volcanic, and Plume noted its visits followed no pattern.",
+    "kind": "conversation",
+    "places": [
+      "old-settlement"
+    ],
+    "endeavours": [
+      "quantum-moon-pilgrimage"
+    ],
+    "mentions": []
+  },
+  {
+    "name": "BH_OldSettlement_WhyDidWeCrash",
+    "title": "Why the Vessel crashed",
+    "summary": "Thatch asked why the Vessel had crashed where it did. Filix said she and Annona had checked navigation and the warp core beforehand and found nothing wrong, yet the warp toward the Eye's signal dropped them somewhere else. Thatch suspected the destination was the problem, and Filix feared for Escape Pod 3.",
+    "kind": "conversation",
+    "places": [
+      "old-settlement"
+    ],
+    "endeavours": [
+      "the-crash"
+    ],
+    "mentions": [
+      "Annona"
+    ]
+  },
+  {
+    "name": "BH_Quantum_PilgrimageHistory",
+    "title": "Bells on the history of the pilgrimage",
+    "summary": "Bells reminded first-time pilgrims why the clan visited the Quantum Moon. After the crash, the survivors on Brittle Hollow and Ember Twin were cut off from each other, and both groups watched the same moon come and go. Reaching it became a shared goal once they reunited, and many died before anyone worked out how.",
+    "kind": "lesson",
+    "places": [
+      "tower-knowledge"
+    ],
+    "endeavours": [
+      "quantum-moon-pilgrimage"
+    ],
+    "mentions": []
+  },
+  {
+    "name": "BH_Quantum_ShardDiscovery",
+    "title": "Discovery of the moving trees and shard",
+    "summary": "Plume noticed the trees in the grove changed position whenever he wasn't watching and asked others to confirm it. Thatch agreed and pointed out an odd rock shard that shifted the same way. Filix said the rock looked like nothing else on the planet and suspected it was the cause.",
+    "kind": "conversation",
+    "places": [
+      "tower-knowledge"
+    ],
+    "endeavours": [],
+    "mentions": []
+  },
+  {
+    "name": "BH_Quantum_ShardDiscovery_2",
+    "title": "Linking the shard to the Quantum Moon",
+    "summary": "Thatch recorded that the shard was what made things in the grove act in a quantum way, like the moon that came and went. Plume guessed the shard was a piece of that moon. Filix found it gave off the same signal as the moon, and had picked that signal up from other planets too.",
+    "kind": "conversation",
+    "places": [
+      "tower-knowledge"
+    ],
+    "endeavours": [
+      "quantum-moon-pilgrimage"
+    ],
+    "mentions": []
+  },
+  {
+    "name": "BH_Quantum_ShrineNorthHint",
+    "title": "Bells's last rule for Solanum's pilgrimage",
+    "summary": "Bells greeted Solanum, who had finished preparing on Giant's Deep and was ready to leave for the Quantum Moon. Bells gave her the final rule: the shrine had to be at the moon's north pole for her to reach the sixth location.",
+    "kind": "lesson",
+    "places": [
+      "tower-knowledge"
+    ],
+    "endeavours": [
+      "quantum-moon-pilgrimage"
+    ],
+    "mentions": [
+      "Solanum"
+    ]
+  },
+  {
+    "name": "BH_Quantum_TowerEntrance",
+    "title": "Welcome sign at the tower entrance",
+    "summary": "Bells welcomed visitors to the Tower of Quantum Knowledge and told first-time pilgrims to climb up for the last thing they needed to learn.",
+    "kind": "sign",
+    "places": [
+      "tower-knowledge"
+    ],
+    "endeavours": [
+      "quantum-moon-pilgrimage"
+    ],
+    "mentions": []
+  },
+  {
+    "name": "BH_Quantum_WindowNote",
+    "title": "Sign above the Tower of Quantum Knowledge",
+    "summary": "Bells noted the tower was right below and told first-time pilgrims to take the steps down to its entrance.",
+    "kind": "sign",
+    "places": [
+      "tower-knowledge"
+    ],
+    "endeavours": [
+      "quantum-moon-pilgrimage"
+    ],
+    "mentions": []
+  },
+  {
+    "name": "BH_Trail_BlackHoleForgeToSurface",
+    "title": "Trail sign for the surface exit",
+    "summary": "A sign marking the way out to the surface.",
+    "kind": "sign",
+    "places": [
+      "bh-trails"
+    ],
+    "endeavours": [],
+    "mentions": []
+  },
+  {
+    "name": "BH_Trail_BlackholeForge",
+    "title": "Black Hole Forge District sign",
+    "summary": "A sign marking the Black Hole Forge District.",
+    "kind": "sign",
+    "places": [
+      "bh-trails"
+    ],
+    "endeavours": [],
+    "mentions": []
+  },
+  {
+    "name": "BH_Trail_CannonToCrossroads",
+    "title": "Cannon trail sign to the Crossroads",
+    "summary": "A sign pointing west to the Crossroads, 350 meters away.",
+    "kind": "sign",
+    "places": [
+      "bh-trails"
+    ],
+    "endeavours": [],
+    "mentions": []
+  },
+  {
+    "name": "BH_Trail_CannonToObservatory",
+    "title": "Cannon trail sign to the Southern Observatory",
+    "summary": "A sign pointing south to the Southern Observatory, 550 meters away.",
+    "kind": "sign",
+    "places": [
+      "bh-trails"
+    ],
+    "endeavours": [],
+    "mentions": []
+  },
+  {
+    "name": "BH_Trail_CrossroadsToArbor",
+    "title": "Trail sign to the Gravity Crystal Workshop",
+    "summary": "A sign showing the Gravity Crystal Workshop 140 meters overhead.",
+    "kind": "sign",
+    "places": [
+      "bh-trails"
+    ],
+    "endeavours": [],
+    "mentions": []
+  },
+  {
+    "name": "BH_Trail_CrossroadsToCannon",
+    "title": "Trail sign to the Gravity Cannon",
+    "summary": "A sign pointing east to the Gravity Cannon, 400 meters away.",
+    "kind": "sign",
+    "places": [
+      "bh-trails"
+    ],
+    "endeavours": [],
+    "mentions": []
+  },
+  {
+    "name": "BH_Trail_CrossroadsToCity",
+    "title": "Trail sign to the Hanging City",
+    "summary": "A sign pointing north to the Hanging City, 250 meters away.",
+    "kind": "sign",
+    "places": [
+      "bh-trails"
+    ],
+    "endeavours": [],
+    "mentions": []
+  },
+  {
+    "name": "BH_Trail_CrossroadsToQuantumTower",
+    "title": "Sign to the Tower of Quantum Knowledge",
+    "summary": "A sign for the Tower of Quantum Knowledge, 190 meters west.",
+    "kind": "sign",
+    "places": [
+      "bh-trails"
+    ],
+    "endeavours": [],
+    "mentions": []
+  },
+  {
+    "name": "BH_Trail_DownToHangingCity",
+    "title": "Sign down to the Hanging City",
+    "summary": "A sign showing the Hanging City 50 meters further down.",
+    "kind": "sign",
+    "places": [
+      "bh-trails"
+    ],
+    "endeavours": [],
+    "mentions": []
+  },
+  {
+    "name": "BH_Trail_EyeShrineDistrict",
+    "title": "Eye Shrine District sign",
+    "summary": "A sign marking the Eye Shrine District.",
+    "kind": "sign",
+    "places": [
+      "bh-trails"
+    ],
+    "endeavours": [],
+    "mentions": []
+  },
+  {
+    "name": "BH_Trail_ForumDistrict",
+    "title": "Meltwater District sign",
+    "summary": "A sign marking the Meltwater District.",
+    "kind": "sign",
+    "places": [
+      "bh-trails"
+    ],
+    "endeavours": [],
+    "mentions": []
+  },
+  {
+    "name": "BH_Trail_LeftToBlackholeForge",
+    "title": "Sign left to the Black Hole Forge",
+    "summary": "A sign pointing left to the Black Hole Forge, 30 meters away.",
+    "kind": "sign",
+    "places": [
+      "bh-trails"
+    ],
+    "endeavours": [],
+    "mentions": []
+  },
+  {
+    "name": "BH_Trail_QuantumToCrossroads",
+    "title": "Tower trail sign to the Crossroads",
+    "summary": "A sign pointing east to the Crossroads, 190 meters away.",
+    "kind": "sign",
+    "places": [
+      "bh-trails"
+    ],
+    "endeavours": [],
+    "mentions": []
+  },
+  {
+    "name": "BH_Trail_QuantumToObservatory",
+    "title": "Tower trail sign to the Southern Observatory",
+    "summary": "A sign pointing south to the Southern Observatory, 550 meters away.",
+    "kind": "sign",
+    "places": [
+      "bh-trails"
+    ],
+    "endeavours": [],
+    "mentions": []
+  },
+  {
+    "name": "BH_Trail_SchoolDistrict",
+    "title": "School District sign",
+    "summary": "A sign marking the School District.",
+    "kind": "sign",
+    "places": [
+      "bh-trails"
+    ],
+    "endeavours": [],
+    "mentions": []
+  },
+  {
+    "name": "BH_Trail_ToCannonControls",
+    "title": "Trail sign to the Gravity Cannon controls",
+    "summary": "A sign pointing to the Gravity Cannon controls, 90 meters away.",
+    "kind": "sign",
+    "places": [
+      "bh-trails"
+    ],
+    "endeavours": [],
+    "mentions": []
+  },
+  {
+    "name": "BH_Trail_ToLowerQuantumTower",
+    "title": "Sign to the quantum tower entrance",
+    "summary": "A sign showing the quantum tower's entrance 90 meters further down.",
+    "kind": "sign",
+    "places": [
+      "bh-trails"
+    ],
+    "endeavours": [],
+    "mentions": []
+  },
+  {
+    "name": "BH_Trail_TowerToBlackHoleForge",
+    "title": "Sign north to the Black Hole Forge",
+    "summary": "A sign pointing north to the Black Hole Forge, 40 meters away.",
+    "kind": "sign",
+    "places": [
+      "bh-trails"
+    ],
+    "endeavours": [],
+    "mentions": []
+  }
+]

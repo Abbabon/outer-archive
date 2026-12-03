@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Outer Lore</title>
+<meta name="description" content="A fan site about the Nomai from Outer Wilds: who they were, how they're connected, and what they wrote. Full spoilers.">
+<meta name="color-scheme" content="dark">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Karla:wght@400;500;700&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<div id="nova" aria-hidden="true"></div>
+
+<div id="page">
+  <header class="wrap top">
+    <a class="brand" href="#top">Outer Lore<small>a fan site about the Nomai</small></a>
+    <div class="find">
+      <input id="q" type="search" placeholder="Search names, places, walls" autocomplete="off" aria-label="Search the site">
+      <ul id="hits" hidden></ul>
+    </div>
+    <div class="meters">
+      <span id="prog"></span>
+      <button id="loop" type="button" title="End the loop now">Loop 1 · 22:00</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div id="view-main">
+      <section class="intro">
+        <h1>Nomai timeline</h1>
+        <p>This is a fan site for people who've finished Outer Wilds and still think about it. Every Nomai who left writing in the solar system is on the chart below, roughly in the order they lived. Click a name to see who they were and read what they wrote.</p>
+      </section>
+
+      <section class="chart" aria-label="Timeline of the Nomai">
+        <p class="hint">Scroll sideways to see the rest of the timeline →</p>
+        <div class="scroll"><svg id="tl" role="group" aria-label="Nomai timeline"></svg></div>
+        <p class="legend"><span><i class="dot-full"></i>left writing</span><span><i class="dot-hollow"></i>only mentioned by others</span><span><i class="arc-key"></i>family, partner or mentor</span></p>
+      </section>
+
+      <section class="entry" id="entry">
+        <article class="dossier" id="dossier"></article>
+        <div class="wall" id="wall"></div>
+      </section>
+
+      <section class="atlas">
+        <div>
+          <h2>Projects</h2>
+          <div class="cards" id="projects"></div>
+        </div>
+        <div>
+          <h2>Worlds and places</h2>
+          <div class="worlds" id="places"></div>
+        </div>
+      </section>
+    </div>
+
+    <div id="view-admin" hidden></div>
+  </main>
+
+  <footer class="wrap">
+    <p>Outer Lore is a fan project. It isn't affiliated with Mobius Digital or Annapurna Interactive, who made and own Outer Wilds.</p>
+    <p>The summaries were written for this site. The original lines are shown as screenshots taken in the game.</p>
+    <p>Thanks to the people who wrote these Steam guides, which this site leaned on:
+      <a class="lk" href="https://steamcommunity.com/sharedfiles/filedetails/?id=2904939346" rel="noopener">A Comprehensive Guide to the Nomai (Like, Interpersonally)</a> by jerryduck211,
+      <a class="lk" href="https://steamcommunity.com/sharedfiles/filedetails/?id=2765268978" rel="noopener">Summary of the lore</a> by tuz, and
+      <a class="lk" href="https://steamcommunity.com/sharedfiles/filedetails/?id=2143085586" rel="noopener">Ship Log Entries</a> by Artix Fox.</p>
+    <p><a class="lk" href="#admin">Logbook progress</a> · <button id="regate" type="button">Show the spoiler warning again</button></p>
+  </footer>
+</div>
+
+<div id="lightbox" hidden role="dialog" aria-label="Screenshot"><img alt=""><button type="button" aria-label="Close">Close</button></div>
+
+<div id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-h">
+  <div class="gate-card">
+    <svg class="gate-eye" viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="33"/><circle cx="36" cy="36" r="20"/><circle cx="36" cy="36" r="5"/></svg>
+    <div id="gate-ask">
+      <p class="eyebrow">Spoiler warning</p>
+      <h2 id="gate-h">This site spoils all of Outer Wilds</h2>
+      <p>It covers the whole story, including the ending. If you haven't finished the game yet, please don't read any further.</p>
+      <p>Go play it first, and try not to look anything up. Working things out yourself is most of the fun, and you only get one first playthrough.</p>
+      <div class="gate-btns"><button class="go" id="gate-yes" type="button">I've finished the game</button><button id="gate-no" type="button">I haven't finished it</button></div>
+    </div>
+    <div id="gate-wait" hidden>
+      <p class="eyebrow">OK</p>
+      <h2>Come back when you're done</h2>
+      <p>Nothing was shown. Enjoy the game.</p>
+      <div class="gate-btns"><button id="gate-back" type="button">Actually, I have finished it</button></div>
+    </div>
+  </div>
+</div>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

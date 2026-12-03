@@ -1,0 +1,570 @@
+[
+  {
+    "name": "SS_ApproximateTime",
+    "title": "Sun Station countdown readout",
+    "summary": "A computer warned that the sun was dying and counted down to the station's destruction and the star's death.",
+    "kind": "log",
+    "places": [
+      "sun-station"
+    ],
+    "endeavours": [],
+    "mentions": []
+  },
+  {
+    "name": "SS_ClosingEmergencyDoor",
+    "title": "Sun Station system log",
+    "summary": "The station's log showed it went dormant 281,042 years ago, then recently shut its emergency doors as the sun grew more active.",
+    "kind": "log",
+    "places": [
+      "sun-station"
+    ],
+    "endeavours": [],
+    "mentions": []
+  },
+  {
+    "name": "SS_EmergencyDoorLabel",
+    "title": "Emergency door warning label",
+    "summary": "A warning label on the emergency door switch.",
+    "kind": "sign",
+    "places": [
+      "sun-station"
+    ],
+    "endeavours": [],
+    "mentions": []
+  },
+  {
+    "name": "SS_MissionStatement",
+    "title": "Pye and Idaea's mission statement argument",
+    "summary": "Pye wrote a jokey mission statement about blowing up the sun for science. Idaea found it morbid and rewrote it to say they were only checking whether it could be done. Pye teased Idaea for being unable to take a joke, and Idaea shot back that Pye was the one missing a conscience.",
+    "kind": "conversation",
+    "places": [
+      "sun-station"
+    ],
+    "endeavours": [
+      "sun-station-plan"
+    ],
+    "mentions": []
+  },
+  {
+    "name": "Shared_BH_Cannon_BH_Quantum",
+    "title": "Solanum gets directions from Bells",
+    "summary": "Solanum wrote from the shuttle that she was about to make her first trip to the Quantum Moon. Bells told her there was one more rule to learn first and gave her directions to the Tower of Quantum Knowledge on the far side of Brittle Hollow.",
+    "kind": "conversation",
+    "places": [
+      "bh-gravity-cannon",
+      "tower-knowledge"
+    ],
+    "endeavours": [
+      "quantum-moon-pilgrimage"
+    ],
+    "mentions": []
+  },
+  {
+    "name": "Shared_BH_Forge_TT_TimeLoopInterior",
+    "title": "The advanced warp core is finished",
+    "summary": "Clary told Yarrow the advanced warp core was ready to install at the center of Ash Twin. Her sister Poke, who designed it, protested that it needed to be tougher and she wanted more time. Clary told Yarrow to ignore her and said the core was done.",
+    "kind": "conversation",
+    "places": [
+      "black-hole-forge",
+      "ash-twin"
+    ],
+    "endeavours": [
+      "ash-twin-project",
+      "warp"
+    ],
+    "mentions": [
+      "Pye"
+    ]
+  },
+  {
+    "name": "Shared_GD_ConstructionYard_BH_Observatory",
+    "title": "The cannon part that sank",
+    "summary": "Cassava and Daz told Conoy that a probe cannon part they were lifting into orbit had dropped through Giant's Deep's current all the way to the core, which they'd thought couldn't happen. Conoy said Spire's model at the Southern Observatory showed how, and invited Cassava to come hear it explained.",
+    "kind": "conversation",
+    "places": [
+      "construction-yard",
+      "southern-observatory"
+    ],
+    "endeavours": [
+      "probe-cannon"
+    ],
+    "mentions": [
+      "Spire"
+    ]
+  },
+  {
+    "name": "Shared_GD_ConstructionYard_OPC_Intact",
+    "title": "The probe cannon is put on hold",
+    "summary": "Cassava told Avens that Yarrow had reported a problem with the planned power source, so the cannon wouldn't be fired for now. He asked the orbital crew to come back down. Avens replied that he and Mallow would join them, while Privet had gone to see her brother Idaea.",
+    "kind": "conversation",
+    "places": [
+      "construction-yard",
+      "probe-cannon-orbit"
+    ],
+    "endeavours": [
+      "probe-cannon",
+      "sun-station-plan"
+    ],
+    "mentions": [
+      "Yarrow",
+      "Privet",
+      "Mallow",
+      "Daz",
+      "Idaea"
+    ]
+  },
+  {
+    "name": "Shared_GD_StatueIsland_TT_TimeLoopInterior",
+    "title": "Why the statues activate on failure",
+    "summary": "Ramie told Phlox she had installed the masks inside the Ash Twin Project. Phlox explained that the statues would pair with people when the project succeeded, and also if the equipment failed. That way someone would always find out about a fault and be able to fix it.",
+    "kind": "conversation",
+    "places": [
+      "statue-workshop",
+      "ash-twin"
+    ],
+    "endeavours": [
+      "memory-statues",
+      "ash-twin-project"
+    ],
+    "mentions": []
+  },
+  {
+    "name": "Shared_OPC_Damaged_OPC_Sunken",
+    "title": "Privet worries about the cannon's power",
+    "summary": "Mallow told Privet that her Probe Tracking Module would be the first place to learn the Eye's coordinates. Privet asked whether the cannon would be pushed hard enough to break. Mallow shrugged it off since the probe only had to fire once, and Privet pointed out that a wrecked module couldn't receive any data.",
+    "kind": "conversation",
+    "places": [
+      "probe-cannon-orbit"
+    ],
+    "endeavours": [
+      "probe-cannon",
+      "the-eye"
+    ],
+    "mentions": []
+  },
+  {
+    "name": "Shared_OPC_Intact_OPC_Damaged",
+    "title": "Avens and Mallow ignore the power limit",
+    "summary": "Avens told Mallow the last cannon parts were on their way, and that Cassava's crew had set a power level they must never exceed. The two agreed to ignore it. They reasoned that more power gave the probe a better chance of finding the Eye.",
+    "kind": "conversation",
+    "places": [
+      "probe-cannon-orbit"
+    ],
+    "endeavours": [
+      "probe-cannon",
+      "the-eye"
+    ],
+    "mentions": [
+      "Cassava"
+    ]
+  },
+  {
+    "name": "Shared_OPC_Sunken_TT_TimeLoopInterior",
+    "title": "Getting ready to receive probe data",
+    "summary": "Yarrow told Privet the Ash Twin Project was almost ready to take in data from the probe cannon. Privet said the statue in the Probe Tracking Module was set to record every launch and pass the results along. She added that she was worried about the cannon holding together and about its crew's judgment.",
+    "kind": "conversation",
+    "places": [
+      "probe-cannon-orbit",
+      "ash-twin"
+    ],
+    "endeavours": [
+      "probe-cannon",
+      "ash-twin-project"
+    ],
+    "mentions": [
+      "Ramie"
+    ]
+  },
+  {
+    "name": "Shared_SS_SunStation_TT_TimeLoopInterior",
+    "title": "The Sun Station fails",
+    "summary": "Pye reported to Yarrow that the Sun Station had fired and the sun barely reacted, so the station could never cause a supernova. Yarrow offered sympathy and suggested they come back to Ash Twin and look into an approaching comet. Idaea said he had opposed the plan but still hadn't wanted it to fail.",
+    "kind": "conversation",
+    "places": [
+      "sun-station",
+      "ash-twin"
+    ],
+    "endeavours": [
+      "sun-station-plan",
+      "interloper-trip"
+    ],
+    "mentions": [
+      "Spire"
+    ]
+  },
+  {
+    "name": "Shared_TH_Mine_BHM_Volcano",
+    "title": "Ore testing for the protective shell",
+    "summary": "Root wrote from Hollow's Lantern that the latest ore from the Timber Hearth mines held up best under heat, and asked for more to test. Oeno agreed to send it. Root warned that sealing the Ash Twin Project would take far more ore than planned, because any gap in the shell would ruin it.",
+    "kind": "conversation",
+    "places": [
+      "th-mines",
+      "hollows-lantern"
+    ],
+    "endeavours": [
+      "ash-twin-project"
+    ],
+    "mentions": []
+  },
+  {
+    "name": "Shared_TH_Mine_TT_TimeLoopInterior",
+    "title": "The last ore shipment",
+    "summary": "Yarrow thanked Oeno for what should be the final ore delivery for the Ash Twin Project. Once the shell around the central chamber was sealed, Yarrow and Ramie planned to inspect it inside and out for cracks. Oeno offered to help look, and Yarrow accepted.",
+    "kind": "conversation",
+    "places": [
+      "th-mines",
+      "ash-twin"
+    ],
+    "endeavours": [
+      "ash-twin-project"
+    ],
+    "mentions": [
+      "Ramie"
+    ]
+  },
+  {
+    "name": "THM_SignalDish_1",
+    "title": "The Eye signal locator fails",
+    "summary": "Coleus tested the Eye signal locator and found it could track signals from nearby bodies, but its needle spun without settling when aimed at the Eye. Filix rechecked the calibration and found nothing wrong. Cassava concluded they'd need a more sensitive device, and Thatch said they would build one.",
+    "kind": "conversation",
+    "places": [
+      "attlerock"
+    ],
+    "endeavours": [
+      "eye-locators",
+      "the-eye"
+    ],
+    "mentions": [
+      "Privet"
+    ]
+  },
+  {
+    "name": "THM_SignalDish_2",
+    "title": "Choosing a site for the new locator",
+    "summary": "Thatch asked where a bigger, better locator should go. Plume offered to build it on Brittle Hollow's southern glacier, and Filix agreed, saying young Conoy would love having it there. Coleus advised against Ember Twin because the sun's heat had made building the Quantum Moon locator there hard.",
+    "kind": "conversation",
+    "places": [
+      "attlerock"
+    ],
+    "endeavours": [
+      "eye-locators"
+    ],
+    "mentions": [
+      "Conoy",
+      "Annona"
+    ]
+  },
+  {
+    "name": "TH_Mine_FindingHearthianLife",
+    "title": "Moving the mine to protect cave life",
+    "summary": "Coleus found that mining at site 2a would endanger a tough semi-aquatic species living in the cave pools, so the miners looked elsewhere. Cycad found site 2b was safe, and Oeno moved the work there. Coleus added that the creatures resembled a species once described by Melorae, an old mentor.",
+    "kind": "conversation",
+    "places": [
+      "th-mines"
+    ],
+    "endeavours": [],
+    "mentions": [
+      "Melorae"
+    ]
+  },
+  {
+    "name": "TH_Mine_SizeOfProject",
+    "title": "What the Timber Hearth ore is for",
+    "summary": "Oeno explained to Cycad that the ore mined here was for the thick shell sealing the chamber at Ash Twin's core, while the towers used Ash Twin's own material. Coleus was glad the planet's ore was only going toward the shell, leaving enough for any life that might someday work metal.",
+    "kind": "conversation",
+    "places": [
+      "th-mines"
+    ],
+    "endeavours": [
+      "ash-twin-project"
+    ],
+    "mentions": []
+  },
+  {
+    "name": "TH_Museum_EyeSymbol",
+    "title": "The Attlerock locator is nearly ready",
+    "summary": "Cassava said the device was built. Filix expected calibration to go quickly on the airless Attlerock and was glad the search could resume.",
+    "kind": "conversation",
+    "places": [
+      "th-museum"
+    ],
+    "endeavours": [
+      "eye-locators",
+      "the-eye"
+    ],
+    "mentions": []
+  },
+  {
+    "name": "TH_Trail_MiningSite",
+    "title": "Mining site 2b sign",
+    "summary": "Trail marker for mining site 2b.",
+    "kind": "sign",
+    "places": [
+      "th-mines"
+    ],
+    "endeavours": [],
+    "mentions": []
+  },
+  {
+    "name": "TT_TimeLoop_CoreRemovalWarning",
+    "title": "Core removal warning",
+    "summary": "Warned that taking out the core would stop the Ash Twin Project.",
+    "kind": "sign",
+    "places": [
+      "ash-twin"
+    ],
+    "endeavours": [
+      "ash-twin-project"
+    ],
+    "mentions": []
+  },
+  {
+    "name": "TT_TimeLoop_MaskActivationStatus",
+    "title": "Mask activation status readout",
+    "summary": "The readout timed data transfers between loops and listed the three sources feeding the masks.",
+    "kind": "log",
+    "places": [
+      "ash-twin"
+    ],
+    "endeavours": [
+      "ash-twin-project",
+      "memory-statues"
+    ],
+    "mentions": []
+  },
+  {
+    "name": "TT_TimeLoop_RingShutdownLabel",
+    "title": "Gravity control label",
+    "summary": "Label for the chamber's gravity switch.",
+    "kind": "sign",
+    "places": [
+      "ash-twin"
+    ],
+    "endeavours": [],
+    "mentions": []
+  },
+  {
+    "name": "TT_TimeLoop_Timeline_1",
+    "title": "Excavating Ash Twin",
+    "summary": "Yarrow recorded that the digging inside Ash Twin was done and the Ash Twin Project, meant to send information back in time, would be built there. Coleus noted the underground plants had been moved, and Pye marveled that Ramie's hypothesis from the High Energy Lab had held up.",
+    "kind": "journal",
+    "places": [
+      "ash-twin"
+    ],
+    "endeavours": [
+      "ash-twin-project"
+    ],
+    "mentions": []
+  },
+  {
+    "name": "TT_TimeLoop_Timeline_2",
+    "title": "The last warp core arrives",
+    "summary": "Yarrow noted that Poke had sent the core for the final tower, linking Ash Twin to Giant's Deep where the probe cannon and memory statues were being made. Cassava hinted that Poke had left his tower for last on purpose. Poke blamed the delay on Cassava's constant requests for updates.",
+    "kind": "journal",
+    "places": [
+      "ash-twin"
+    ],
+    "endeavours": [
+      "warp",
+      "ash-twin-project"
+    ],
+    "mentions": [
+      "Avens",
+      "Phlox"
+    ]
+  },
+  {
+    "name": "TT_TimeLoop_Timeline_3a",
+    "title": "Yarrow's worries about the cannon test",
+    "summary": "Yarrow wrote that the probe cannon had been tested and Avens wanted more launch power. Yarrow trusted Avens to get the most out of a machine but also feared he might blow it up, and wondered whether Mallow would be any restraint on him.",
+    "kind": "journal",
+    "places": [
+      "ash-twin"
+    ],
+    "endeavours": [
+      "probe-cannon"
+    ],
+    "mentions": [
+      "Mallow",
+      "Avens"
+    ]
+  },
+  {
+    "name": "TT_TimeLoop_Timeline_3b",
+    "title": "The memory statues are finished",
+    "summary": "Yarrow recorded that Phlox and Daz had finished the memory statues. They would switch on whether the project succeeded or failed, giving the Nomai more data before shutdown.",
+    "kind": "journal",
+    "places": [
+      "ash-twin"
+    ],
+    "endeavours": [
+      "memory-statues",
+      "ash-twin-project"
+    ],
+    "mentions": [
+      "Phlox",
+      "Daz"
+    ]
+  },
+  {
+    "name": "TT_TimeLoop_Timeline_3c",
+    "title": "The Sun Station is finished",
+    "summary": "Yarrow wrote that Pye and Idaea had completed the Sun Station, which was meant to blow up the sun and power the Ash Twin Project. Ramie admired how they'd coped with the project's hardest job.",
+    "kind": "journal",
+    "places": [
+      "ash-twin"
+    ],
+    "endeavours": [
+      "sun-station-plan",
+      "ash-twin-project"
+    ],
+    "mentions": [
+      "Pye",
+      "Idaea"
+    ]
+  },
+  {
+    "name": "TT_TimeLoop_Timeline_4",
+    "title": "How the 22-minute loop works",
+    "summary": "Yarrow laid out the plan. The Sun Station would set off a supernova, and the Ash Twin Project would use that energy to send the cannon's firing order back 22 minutes. Each later supernova would send the probe's results back the same way, in loops the Nomai could stop whenever they chose.",
+    "kind": "journal",
+    "places": [
+      "ash-twin"
+    ],
+    "endeavours": [
+      "ash-twin-project",
+      "sun-station-plan",
+      "probe-cannon"
+    ],
+    "mentions": []
+  },
+  {
+    "name": "TT_TimeLoop_Timeline_5",
+    "title": "After the Sun Station failed",
+    "summary": "Yarrow wrote that the Sun Station hadn't worked, though the Ash Twin Project itself was sound and only lacked power. Pye proposed redesigning the station because only a supernova could supply enough energy. Idaea doubted it would be easy, and Ramie encouraged Pye to keep trying.",
+    "kind": "journal",
+    "places": [
+      "ash-twin"
+    ],
+    "endeavours": [
+      "sun-station-plan",
+      "ash-twin-project"
+    ],
+    "mentions": []
+  },
+  {
+    "name": "TT_TimeLoop_Timeline_7",
+    "title": "Pausing work to explore the comet",
+    "summary": "Yarrow wrote that supernova research was on hold because a comet had entered the solar system. The Nomai were eager to explore somewhere new after so long.",
+    "kind": "journal",
+    "places": [
+      "ash-twin"
+    ],
+    "endeavours": [
+      "interloper-trip"
+    ],
+    "mentions": []
+  },
+  {
+    "name": "TT_Tower_BH_1",
+    "title": "The first warp core delivery",
+    "summary": "Clary left the first warp core from the Black Hole Forge for Yarrow, who said the Ash Twin Project could now begin. Yarrow asked to visit the White Hole Station with Clary, who missed the hint. Poke told Yarrow to stop flirting on the wall and just go meet Clary there.",
+    "kind": "conversation",
+    "places": [
+      "ash-twin-towers"
+    ],
+    "endeavours": [
+      "warp",
+      "ash-twin-project"
+    ],
+    "mentions": [
+      "Root"
+    ]
+  },
+  {
+    "name": "TT_Tower_CT",
+    "title": "Directions to the High Energy Lab",
+    "summary": "Pye told visitors from the Hanging City that the Ash Twin Project was being planned at the High Energy Lab on Ember Twin. Conoy admitted he'd gotten lost there until Ramie found him, and Ramie teased him for it.",
+    "kind": "conversation",
+    "places": [
+      "ash-twin-towers"
+    ],
+    "endeavours": [
+      "ash-twin-project"
+    ],
+    "mentions": []
+  },
+  {
+    "name": "TT_Tower_SS_1",
+    "title": "Yarrow checks on the Sun Station team",
+    "summary": "Yarrow asked Pye how the Sun Station plans were going, and Pye joked that it would end in an explosion either way. Idaea didn't find it funny and reminded Pye he had never backed building the station. Yarrow suggested they both take a break from it, and they agreed.",
+    "kind": "conversation",
+    "places": [
+      "ash-twin-towers"
+    ],
+    "endeavours": [
+      "sun-station-plan"
+    ],
+    "mentions": [
+      "Ramie"
+    ]
+  },
+  {
+    "name": "TowerStatusComputer",
+    "title": "Ash Twin warp network status",
+    "summary": "The computer reported that all Ash Twin warp towers were online, or that the Sun tower had gone offline and when.",
+    "kind": "log",
+    "places": [
+      "ash-twin-towers"
+    ],
+    "endeavours": [
+      "warp"
+    ],
+    "mentions": []
+  },
+  {
+    "name": "WH_TimeDelay_1",
+    "title": "The first successful warp",
+    "summary": "Clary announced that she had warped across from the White Hole Station, proving the rebuilt warp technology worked. Filix and Poke were delighted. Then Poke spotted readings that seemed to break causality and went back to the station to check the equipment for a fault.",
+    "kind": "conversation",
+    "places": [
+      "white-hole-station"
+    ],
+    "endeavours": [
+      "warp"
+    ],
+    "mentions": [
+      "Annona",
+      "Cassava",
+      "Root"
+    ]
+  },
+  {
+    "name": "WH_TimeDelay_2",
+    "title": "The warp arrival time readings",
+    "summary": "Pye and Ramie reviewed Poke's records, which showed travelers arriving on Brittle Hollow a fraction of a second before leaving the White Hole Station. Poke said every retest gave the same result, and Pye called it a measurement error. After trying to reproduce it at the High Energy Lab, Pye urgently summoned Poke.",
+    "kind": "conversation",
+    "places": [
+      "white-hole-station"
+    ],
+    "endeavours": [
+      "warp"
+    ],
+    "mentions": [
+      "Clary"
+    ]
+  },
+  {
+    "name": "WH_WarpTowerInstructions",
+    "title": "Warp tower instructions",
+    "summary": "Poke explained that this tower could send anyone who fell through the black hole back to Brittle Hollow. Each tower worked with one body, and only during the short time the two lined up, which here meant Brittle Hollow sitting straight overhead. The traveler had to be standing on the platform at that moment.",
+    "kind": "lesson",
+    "places": [
+      "white-hole-station"
+    ],
+    "endeavours": [
+      "warp"
+    ],
+    "mentions": []
+  }
+]

@@ -1,0 +1,12 @@
+# raw OCR text of the game's lines stays local
+tools/.cache/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+
+# full-size generated art; the site uses the .jpg copies
+img/art/*.png
+
+# screenshots the site does not show
+img/unused/

@@ -1,0 +1,267 @@
+[
+  {
+    "a": "annona",
+    "b": "poke",
+    "aLabel": "mentor of",
+    "bLabel": "apprentice of",
+    "short": "mentor",
+    "source": "text",
+    "walls": [
+      "BH_City_Forum_3",
+      "BH_City_Journal_Poke"
+    ]
+  },
+  {
+    "a": "melorae",
+    "b": "coleus",
+    "aLabel": "mentor of",
+    "bLabel": "apprentice of",
+    "short": "mentor",
+    "source": "text",
+    "walls": [
+      "CT_Quantum_ColeusTrapped",
+      "TH_Mine_FindingHearthianLife",
+      "BH_City_Forum_2"
+    ]
+  },
+  {
+    "a": "melorae",
+    "b": "thatch",
+    "aLabel": "aunt of",
+    "bLabel": "nephew or niece of",
+    "short": "aunt",
+    "source": "text",
+    "walls": [
+      "BH_OldSettlement_Flavor_4"
+    ]
+  },
+  {
+    "a": "coleus",
+    "b": "cycad",
+    "aLabel": "mentor of",
+    "bLabel": "apprentice of",
+    "short": "mentor",
+    "source": "text",
+    "walls": [
+      "BH_City_Forum_2",
+      "TH_Mine_FindingHearthianLife",
+      "TH_Mine_SizeOfProject"
+    ]
+  },
+  {
+    "a": "filix",
+    "b": "privet",
+    "aLabel": "mentor of",
+    "bLabel": "apprentice of",
+    "short": "mentor",
+    "source": "text",
+    "walls": [
+      "THM_SignalDish_1"
+    ]
+  },
+  {
+    "a": "plume",
+    "b": "phlox",
+    "aLabel": "father of",
+    "bLabel": "son of",
+    "short": "father",
+    "source": "text",
+    "walls": [
+      "BH_City_Forum_2"
+    ]
+  },
+  {
+    "a": "poke",
+    "b": "clary",
+    "aLabel": "sister of",
+    "bLabel": "sister of",
+    "short": "sisters",
+    "source": "text",
+    "walls": [
+      "BH_City_Journal_Cassava",
+      "C_Shuttle_InsideRecording",
+      "TT_Tower_BH_1",
+      "Shared_BH_Forge_TT_TimeLoopInterior"
+    ]
+  },
+  {
+    "a": "clary",
+    "b": "yarrow",
+    "aLabel": "partner of",
+    "bLabel": "partner of",
+    "short": "partners",
+    "source": "text",
+    "walls": [
+      "BH_Forge_HourglassAlignment",
+      "TT_Tower_BH_1",
+      "Shared_BH_Forge_TT_TimeLoopInterior"
+    ]
+  },
+  {
+    "a": "ramie",
+    "b": "pye",
+    "aLabel": "friend and research partner of",
+    "bLabel": "friend and research partner of",
+    "short": "friends",
+    "source": "text",
+    "walls": [
+      "CT_TLE_CityToExperimentHint",
+      "CT_TLE_TimeLoopEnergyRequirements1",
+      "CT_TLE_TimeTravelConfirmed2",
+      "TT_TimeLoop_Timeline_5"
+    ]
+  },
+  {
+    "a": "pye",
+    "b": "lami",
+    "aLabel": "aunt of",
+    "bLabel": "niece or nephew of",
+    "short": "aunt",
+    "source": "text",
+    "walls": [
+      "CT_Fossil_GameRules",
+      "CT_City_KidDirectionToFossil_2"
+    ]
+  },
+  {
+    "a": "pye",
+    "b": "laevi",
+    "aLabel": "aunt of",
+    "bLabel": "niece or nephew of",
+    "short": "aunt",
+    "source": "text",
+    "walls": [
+      "CT_Fossil_GameRules"
+    ]
+  },
+  {
+    "a": "idaea",
+    "b": "privet",
+    "aLabel": "brother of",
+    "bLabel": "sister of",
+    "short": "siblings",
+    "source": "text",
+    "walls": [
+      "Shared_GD_ConstructionYard_OPC_Intact"
+    ]
+  },
+  {
+    "a": "cassava",
+    "b": "daz",
+    "aLabel": "married to",
+    "bLabel": "married to",
+    "short": "married",
+    "source": "text",
+    "walls": [
+      "Shared_GD_ConstructionYard_OPC_Intact",
+      "GD_ConstructionYard_CannonMerge"
+    ]
+  },
+  {
+    "a": "daz",
+    "b": "avens",
+    "aLabel": "brother of",
+    "bLabel": "brother of",
+    "short": "brothers",
+    "source": "text",
+    "walls": [
+      "GD_ConstructionYard_CannonMerge"
+    ]
+  },
+  {
+    "a": "avens",
+    "b": "mallow",
+    "aLabel": "married to",
+    "bLabel": "married to",
+    "short": "married",
+    "source": "text",
+    "walls": [
+      "GD_ConstructionYard_CannonMerge",
+      "Shared_OPC_Intact_OPC_Damaged",
+      "TT_TimeLoop_Timeline_3a"
+    ]
+  },
+  {
+    "a": "laevi",
+    "b": "lami",
+    "aLabel": "sibling of",
+    "bLabel": "sibling of",
+    "short": "siblings",
+    "source": "text",
+    "walls": [
+      "CT_City_KidDirectionToFossil_2"
+    ]
+  },
+  {
+    "a": "conoy",
+    "b": "solanum",
+    "aLabel": "taught",
+    "bLabel": "learned from",
+    "short": "taught",
+    "source": "text",
+    "walls": [
+      "BH_City_School_BigBangLesson"
+    ]
+  },
+  {
+    "a": "bells",
+    "b": "solanum",
+    "aLabel": "pilgrimage guide of",
+    "bLabel": "guided on the pilgrimage by",
+    "short": "guide",
+    "source": "text",
+    "walls": [
+      "Shared_BH_Cannon_BH_Quantum",
+      "BH_Quantum_ShrineNorthHint"
+    ]
+  },
+  {
+    "a": "plume",
+    "b": "keek",
+    "aLabel": "partner (probably) of",
+    "bLabel": "partner (probably) of",
+    "short": "loved one",
+    "source": "text",
+    "walls": [
+      "BH_OldSettlement_Flavor_1"
+    ]
+  },
+  {
+    "a": "kousa",
+    "b": "foli",
+    "aLabel": "partner (probably) of",
+    "bLabel": "partner (probably) of",
+    "short": "loved one",
+    "source": "text",
+    "walls": [
+      "BH_OldSettlement_Flavor_2"
+    ]
+  },
+  {
+    "a": "cassava",
+    "b": "poke",
+    "aLabel": "often argued with",
+    "bLabel": "often argued with",
+    "short": "rivals",
+    "source": "text",
+    "walls": [
+      "BH_City_Journal_Cassava",
+      "TT_TimeLoop_Timeline_2",
+      "WH_TimeDelay_1"
+    ]
+  },
+  {
+    "a": "pye",
+    "b": "idaea",
+    "aLabel": "Sun Station partner of",
+    "bLabel": "Sun Station partner of",
+    "short": "coworkers",
+    "source": "text",
+    "walls": [
+      "CT_SunStationDebate",
+      "SS_MissionStatement",
+      "TT_Tower_SS_1",
+      "TT_TimeLoop_Timeline_3c"
+    ]
+  }
+]

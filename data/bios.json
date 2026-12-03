@@ -1,0 +1,389 @@
+[
+  {
+    "id": "escall",
+    "name": "Escall",
+    "role": "Clan leader, Escape Pod 3",
+    "blurb": "Led the clan and ordered the Vessel to warp toward the Eye's signal before a message could go out to any other clan. Escall ended up in Escape Pod 3 and chose to follow the nearer of two Vessel beacons. Other clans later told the disappearance as a myth.",
+    "pronoun": "they",
+    "speaks": true,
+    "confidence": "text"
+  },
+  {
+    "id": "secca",
+    "name": "Secca",
+    "role": "Escape Pod 3 survivor",
+    "blurb": "Recorded the messages left at Escape Pod 3 and at the bramble seed where the group got stuck. Secca explained that the pod was wrecked and low on air, so the survivors were trying to get back to the Vessel.",
+    "pronoun": "they",
+    "speaks": true,
+    "confidence": "text"
+  },
+  {
+    "id": "din",
+    "name": "Din",
+    "role": "Escape Pod 3 survivor",
+    "blurb": "Noticed their equipment was picking up two identical beacons from the Vessel and worried the nearer one was false. Escall overruled Din because the group was too low on air to make it to the farther one.",
+    "pronoun": "they",
+    "speaks": true,
+    "confidence": "text"
+  },
+  {
+    "id": "plume",
+    "name": "Plume",
+    "role": "Escape Pod 1 survivor, builder",
+    "blurb": "Scouted shelter below the Pod 1 crash site and later proposed the move to the northern glacier. He was first to notice the trees moving around the quantum shard, and he built the Southern Observatory. He was Phlox's father and badly missed someone named Keek.",
+    "pronoun": "he",
+    "speaks": true,
+    "confidence": "text"
+  },
+  {
+    "id": "kousa",
+    "name": "Kousa",
+    "role": "Escape Pod 1 survivor",
+    "blurb": "Known from one note in the Old Settlement. Kousa could hear the other pods' distress signals and hoped that Foli had survived somewhere.",
+    "pronoun": "they",
+    "speaks": true,
+    "confidence": "text"
+  },
+  {
+    "id": "thatch",
+    "name": "Thatch",
+    "role": "Festival envoy, Pod 1 survivor",
+    "blurb": "Was the clan's envoy to the Nomai festivals before the crash. On Brittle Hollow, Thatch pushed the Pod 1 survivors to find shelter and started the record of what they remembered about the Eye's signal. Melorae was Thatch's aunt.",
+    "pronoun": "they",
+    "speaks": true,
+    "confidence": "text"
+  },
+  {
+    "id": "filix",
+    "name": "Filix",
+    "role": "Signals specialist, Pod 1 survivor",
+    "blurb": "Recorded the Eye's signal on the Vessel and sent the distress call when it crashed. On Brittle Hollow she kept listening for the other pods, and later built and calibrated the first Eye signal locator with Cassava. Privet was her apprentice, and she probably taught at the school too.",
+    "pronoun": "she",
+    "speaks": true,
+    "confidence": "inferred"
+  },
+  {
+    "id": "rhus",
+    "name": "Rhus",
+    "role": "Escape Pod 2 survivor",
+    "blurb": "Reported that everyone in Escape Pod 2 had survived the crash on Ember Twin. Rhus also warned the others that the sand in the caves was slowly rising.",
+    "pronoun": "they",
+    "speaks": true,
+    "confidence": "text"
+  },
+  {
+    "id": "bur",
+    "name": "Bur",
+    "role": "Escape Pod 2 survivor",
+    "blurb": "Picked up the other pods' distress signals after the crash and worked out that they'd landed on other planets. Bur later joined the search for Coleus and helped Annona and Melorae build the Quantum Moon locator.",
+    "pronoun": "they",
+    "speaks": true,
+    "confidence": "text"
+  },
+  {
+    "id": "annona",
+    "name": "Annona",
+    "role": "Designer of the Vessel's warp core",
+    "blurb": "Designed the warp core that let Nomai Vessels jump long distances. After the crash he took charge of the Pod 2 survivors on Ember Twin and helped build the Quantum Moon locator. He trained a very young Poke, who took over the Black Hole Forge after him.",
+    "pronoun": "he",
+    "speaks": true,
+    "confidence": "text"
+  },
+  {
+    "id": "melorae",
+    "name": "Melorae",
+    "role": "Biologist",
+    "blurb": "Found the cavern that became the Sunless City and was first on Ember Twin to write about the Quantum Moon. She studied the anglerfish fossil with her apprentice Coleus and raised the alarm when he vanished on the wandering rock. Thatch called her aunt.",
+    "pronoun": "she",
+    "speaks": true,
+    "confidence": "text"
+  },
+  {
+    "id": "coleus",
+    "name": "Coleus",
+    "role": "Biologist",
+    "blurb": "Melorae's apprentice, and later Cycad's mentor. When he was young a quantum rock carried him into a sealed cave for days, which is how the entanglement rule was found. He later argued against the Sun Station because a failure would kill everything in the system.",
+    "pronoun": "he",
+    "speaks": true,
+    "confidence": "text"
+  },
+  {
+    "id": "poke",
+    "name": "Poke",
+    "role": "Black Hole Forge master",
+    "blurb": "Clary's sister, apprenticed to Annona when she was very young. She rebuilt warp travel with the White Hole Station and forged the advanced warp core for the Ash Twin Project. She went into the Interloper with Pye, who sent her running back to warn the others.",
+    "pronoun": "she",
+    "speaks": true,
+    "confidence": "text"
+  },
+  {
+    "id": "clary",
+    "name": "Clary",
+    "role": "Black Hole Forge engineer",
+    "blurb": "Poke's sister, who worked beside her at the Black Hole Forge and smoothed things over between Poke and Cassava. She and Yarrow were a couple. On the Interloper she stayed with the shuttle and lost contact with Poke and Pye.",
+    "pronoun": "she",
+    "speaks": true,
+    "confidence": "text"
+  },
+  {
+    "id": "root",
+    "name": "Root",
+    "role": "Black Hole Forge crew",
+    "blurb": "Worked the forge with Poke and Clary and delivered the finished warp cores. He suggested linking Ash Twin to the other worlds with warp towers, and he tested Timber Hearth ore for the project's protective shell.",
+    "pronoun": "he",
+    "speaks": true,
+    "confidence": "text"
+  },
+  {
+    "id": "spire",
+    "name": "Spire",
+    "role": "Model builder, Southern Observatory",
+    "blurb": "Built a working model of Giant's Deep at the Southern Observatory with Conoy. It showed that a rarer kind of cyclone spins the other way and pushes things under the current. Spire was also the one who spotted the comet coming in.",
+    "pronoun": "they",
+    "speaks": true,
+    "confidence": "text"
+  },
+  {
+    "id": "conoy",
+    "name": "Conoy",
+    "role": "Southern Observatory astronomer",
+    "blurb": "Born long after the crash, and interested in the Eye since he was a child. He ran the Southern Observatory discussions on how to keep searching and pointed the others to Ramie and Pye's research. His grandmother had lived through the Vessel crash.",
+    "pronoun": "he",
+    "speaks": true,
+    "confidence": "text"
+  },
+  {
+    "id": "mitis",
+    "name": "Mitis",
+    "role": "Voice in the warp core debate",
+    "blurb": "Spoke once, in the Hanging City debate about where to get an advanced warp core. Mitis thought the knowledge in the Vessel's old core couldn't be recovered and that it was better to learn it again.",
+    "pronoun": "they",
+    "speaks": true,
+    "confidence": "text"
+  },
+  {
+    "id": "cassava",
+    "name": "Cassava",
+    "role": "Construction Yard lead",
+    "blurb": "Ran the Construction Yard on Giant's Deep that built the Orbital Probe Cannon, and earlier built the first Eye signal locator with Filix. He often doubted the Eye could be found and kept clashing with Poke. He was married to Daz.",
+    "pronoun": "he",
+    "speaks": true,
+    "confidence": "text"
+  },
+  {
+    "id": "daz",
+    "name": "Daz",
+    "role": "Memory storage inventor",
+    "blurb": "Designed the memory storage that works with Phlox's statues, and was the first Nomai paired with one. He worked at the Construction Yard with his spouse Cassava. Knowing his brother Avens, he suggested telling the cannon crew a power limit lower than the real maximum.",
+    "pronoun": "he",
+    "speaks": true,
+    "confidence": "text"
+  },
+  {
+    "id": "avens",
+    "name": "Avens",
+    "role": "Orbital Probe Cannon crew",
+    "blurb": "Came up with putting a probe cannon in orbit and worked aboard it with his spouse Mallow. He wanted to launch at the highest power the cannon could take and planned to ignore the limit Cassava gave him. Daz was his brother.",
+    "pronoun": "he",
+    "speaks": true,
+    "confidence": "text"
+  },
+  {
+    "id": "mallow",
+    "name": "Mallow",
+    "role": "Orbital Probe Cannon crew",
+    "blurb": "Suggested looking for the Eye by sight with a probe. Mallow was married to Avens, worked aboard the cannon with him, and was just as keen to push its power past the limit they'd been given.",
+    "pronoun": "they",
+    "speaks": true,
+    "confidence": "text"
+  },
+  {
+    "id": "ramie",
+    "name": "Ramie",
+    "role": "High Energy Lab researcher",
+    "blurb": "Grew up on Ember Twin playing in the fossil cave. She guessed the tiny negative time gap in the warp records was real and proved it with Pye at the High Energy Lab. Later she fitted the memory masks in the Ash Twin Project chamber.",
+    "pronoun": "she",
+    "speaks": true,
+    "confidence": "text"
+  },
+  {
+    "id": "pye",
+    "name": "Pye",
+    "role": "Sun Station lead",
+    "blurb": "Ramie's research partner, who doubted the time readings until their own experiment proved them. She built the Sun Station with Idaea and was aunt to Laevi and Lami. On the Interloper she stayed at the core to study the deadly matter and sent Poke back to warn the others.",
+    "pronoun": "she",
+    "speaks": true,
+    "confidence": "text"
+  },
+  {
+    "id": "yarrow",
+    "name": "Yarrow",
+    "role": "Ash Twin Project coordinator",
+    "blurb": "Coordinated the Ash Twin Project from inside Ash Twin and wrote its progress log. He and Clary were a couple. His colleagues teased him for calling the sun a planet.",
+    "pronoun": "he",
+    "speaks": true,
+    "confidence": "text"
+  },
+  {
+    "id": "idaea",
+    "name": "Idaea",
+    "role": "Sun Station engineer",
+    "blurb": "Privet's brother. He argued that the Sun Station was too dangerous to build, then worked on it with Pye anyway and bickered with her the whole time.",
+    "pronoun": "he",
+    "speaks": true,
+    "confidence": "text"
+  },
+  {
+    "id": "oeno",
+    "name": "Oeno",
+    "role": "Timber Hearth miner",
+    "blurb": "Mined the ore on Timber Hearth that became the shell around the Ash Twin Project. Oeno moved the dig to another site to protect the pond life Coleus found, and offered to help check the finished shell for cracks.",
+    "pronoun": "they",
+    "speaks": true,
+    "confidence": "text"
+  },
+  {
+    "id": "cycad",
+    "name": "Cycad",
+    "role": "Apprentice biologist",
+    "blurb": "Coleus's apprentice. He helped pick a mining site on Timber Hearth that wouldn't harm the native pond life, and he liked making puns.",
+    "pronoun": "he",
+    "speaks": true,
+    "confidence": "text"
+  },
+  {
+    "id": "privet",
+    "name": "Privet",
+    "role": "Probe Tracking Module operator",
+    "blurb": "Filix's apprentice and Idaea's sister. She ran the Probe Tracking Module on the Orbital Probe Cannon, so she would've been first to see the Eye's coordinates. She worried the crew would overpower the cannon and wreck her module.",
+    "pronoun": "she",
+    "speaks": true,
+    "confidence": "text"
+  },
+  {
+    "id": "phlox",
+    "name": "Phlox",
+    "role": "Sculptor",
+    "blurb": "Plume's son. He sculpted the memory statues on Giant's Deep and suggested making each Ash Twin tower look like the place it warps to.",
+    "pronoun": "he",
+    "speaks": true,
+    "confidence": "text"
+  },
+  {
+    "id": "solanum",
+    "name": "Solanum",
+    "role": "Quantum Moon pilgrim",
+    "blurb": "Grew up on Ember Twin playing the fossil fish game and, as a child, thought the Eye might be evil. Solanum later made the coming-of-age pilgrimage to the Quantum Moon. At its sixth location Solanum is the one Nomai the player can talk to.",
+    "pronoun": "they",
+    "speaks": true,
+    "confidence": "text"
+  },
+  {
+    "id": "bells",
+    "name": "Bells",
+    "role": "Pilgrimage guide",
+    "blurb": "Wrote the welcome messages for the Tower of Quantum Knowledge, along with its history of the pilgrimage. Bells had already made the trip, and called Solanum to the tower to learn the last rule before leaving for the Quantum Moon.",
+    "pronoun": "they",
+    "speaks": true,
+    "confidence": "text"
+  },
+  {
+    "id": "ilex",
+    "name": "Ilex",
+    "role": "Schoolchild",
+    "blurb": "The tallest of the kids who played the fossil fish game, and the one who let younger players skip the blindfold. Ilex wrote a school report arguing the clan should build a new Vessel. A rhyme in the Old Settlement about falling into the black hole is Ilex's too.",
+    "pronoun": "they",
+    "speaks": true,
+    "confidence": "text"
+  },
+  {
+    "id": "lami",
+    "name": "Lami",
+    "role": "Schoolchild",
+    "blurb": "Laevi's sibling. Lami wrote a school report on Nomai festivals and complained that the blindfold rule made the fossil fish game too hard. Lami also wanted to sneak in to watch the first memory statue test.",
+    "pronoun": "they",
+    "speaks": true,
+    "confidence": "text"
+  },
+  {
+    "id": "laevi",
+    "name": "Laevi",
+    "role": "Schoolchild",
+    "blurb": "Lami's sibling, who organised the fossil fish game and wrote down its rules. Laevi added the blindfold rule after Aunt Pye said real anglerfish are blind, and argued against sneaking into the statue test.",
+    "pronoun": "they",
+    "speaks": true,
+    "confidence": "text"
+  },
+  {
+    "id": "taget",
+    "name": "Taget",
+    "role": "Schoolchild",
+    "blurb": "One of the fossil fish game players. He'd grown too big for the small hole at the overlook and had to take the long way in. He reminded Lami that Phlox had told them not to sneak into the statue test.",
+    "pronoun": "he",
+    "speaks": true,
+    "confidence": "text"
+  },
+  {
+    "id": "canna",
+    "name": "Canna",
+    "role": "Voice from another clan",
+    "blurb": "Sent the message that reached the Vessel long after the crash. Canna said the universe was dying and invited every clan to gather in a star system that was still stable, where Canna's clan was living.",
+    "pronoun": "they",
+    "speaks": true,
+    "confidence": "text"
+  },
+  {
+    "id": "bromi",
+    "name": "Bromi",
+    "role": "Voice from another clan",
+    "blurb": "Answered Canna's call and said their Vessel was on its way. Bromi knew the disappearance of Escall as an old myth told by a grandfather.",
+    "pronoun": "they",
+    "speaks": true,
+    "confidence": "text"
+  },
+  {
+    "id": "neem",
+    "name": "Neem",
+    "role": "Voice from another clan",
+    "blurb": "Went silent on the way to join Canna, which worried the others. He turned up to say his clan had barely escaped a star system whose three suns exploded during their warp.",
+    "pronoun": "he",
+    "speaks": true,
+    "confidence": "text"
+  },
+  {
+    "id": "clem",
+    "name": "Clem",
+    "role": "Voice from another clan",
+    "blurb": "Remembered hearing the story of Escall's vanished Vessel as a child. Clem was relieved when Neem finally answered.",
+    "pronoun": "they",
+    "speaks": true,
+    "confidence": "text"
+  },
+  {
+    "id": "hyssop",
+    "name": "Hyssop",
+    "role": "Voice from another clan",
+    "blurb": "Told the others that Escall's clan was real. Hyssop's ancestors had searched for them for a long time and never found anyone.",
+    "pronoun": "they",
+    "speaks": true,
+    "confidence": "text"
+  },
+  {
+    "id": "keek",
+    "name": "Keek",
+    "role": "Plume's missing loved one",
+    "blurb": "Only named in a note Plume left in the Old Settlement, about missing Keek and hoping Keek was safe after the crash. Keek was probably Plume's partner.",
+    "pronoun": "they",
+    "speaks": false,
+    "confidence": "inferred"
+  },
+  {
+    "id": "foli",
+    "name": "Foli",
+    "role": "Kousa's missing loved one",
+    "blurb": "Only named in Kousa's note in the Old Settlement, which asked if Foli was still alive and said Kousa didn't know how to cope alone. Foli was probably Kousa's partner.",
+    "pronoun": "they",
+    "speaks": false,
+    "confidence": "inferred"
+  }
+]

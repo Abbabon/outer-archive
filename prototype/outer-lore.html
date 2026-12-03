@@ -1,0 +1,618 @@
+<title>Outer Lore</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Karla:wght@400;500;700&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap">
+<style>
+/* Layout: one horizontal chart of three threads leaving the Vessel. Under it, the selected
+   entry opens as a spiral of Nomai writing with a translator readout, beside its dossier. */
+:root{
+  --void:#06050e; --deep:#0c0a1c; --panel:#131129; --line:#2b2752;
+  --neb1:#2a1f6a59; --neb2:#0d3a4a47;
+  --ink:#ebe8ff; --mute:#a39dcc; --dim:#6a659c;
+  --nomai:#8f7dff; --beam:#62d6f2; --ember:#ffa348; --read:#b4b1c9; --lit:#ffffff;
+  --bezel1:#d3d6f4; --bezel2:#8a90c6; --screen1:#11485a; --screen2:#06202a; --glyph:#c9f6ff;
+  --c-db:#c7cfa8; --c-bh:#8fb8ff; --c-et:#ff8a4a; --c-at:#e6c98f; --c-ss:#ffd24d;
+  --c-th:#7ecb74; --c-gd:#2fd0a5; --c-wh:#f2f2ff; --c-in:#8fe9ff; --c-qm:#b9b6d6;
+  --f-display:'Fraunces',Georgia,'Times New Roman',serif;
+  --f-body:'Karla',system-ui,'Segoe UI',sans-serif;
+  --f-mono:'Space Mono',ui-monospace,Consolas,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html.gated{overflow:hidden}
+body{background:radial-gradient(1200px 620px at 82% -8%,var(--neb1),transparent 62%),radial-gradient(900px 560px at -5% 45%,var(--neb2),transparent 62%),var(--void);background-attachment:fixed;color:var(--ink);font:400 16px/1.55 var(--f-body)}
+#sky{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+#nova{position:fixed;inset:0;z-index:40;pointer-events:none;opacity:0;background:radial-gradient(circle at 50% 45%,var(--lit) 0,var(--c-in) 22%,var(--nomai) 48%,transparent 72%)}
+#nova.go{animation:nova 3.2s ease-in forwards}
+@keyframes nova{0%{opacity:0;transform:scale(.05)}70%{opacity:.95;transform:scale(2.4)}100%{opacity:0;transform:scale(3)}}
+.wrap{position:relative;z-index:1;max-width:1320px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+a{color:inherit}
+a.lk{color:var(--ember);text-decoration:none;border-bottom:1px dotted currentColor}
+a.lk:hover{border-bottom-style:solid}
+:focus-visible{outline:2px solid var(--beam);outline-offset:3px;border-radius:4px}
+button{font:inherit;color:inherit;cursor:pointer}
+
+/* header */
+.top{padding-block:18px;display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px}
+.brand{font:italic 500 26px/1 var(--f-display);letter-spacing:-.01em}
+.brand small{font:400 13px var(--f-body);color:var(--mute);margin-left:10px;letter-spacing:.02em}
+.find{position:relative;flex:1 1 220px;max-width:340px;margin-left:auto}
+.find input{width:100%;background:var(--deep);border:1px solid var(--line);border-radius:999px;color:var(--ink);font:400 14px var(--f-body);padding:9px 16px}
+.find input::placeholder{color:var(--dim)}
+#hits{position:absolute;z-index:5;left:0;right:0;top:calc(100% + 6px);margin:0;padding:6px;list-style:none;background:var(--panel);border:1px solid var(--line);border-radius:12px}
+#hits a{display:flex;justify-content:space-between;gap:12px;padding:7px 10px;border-radius:8px;text-decoration:none}
+#hits a:hover,#hits a:focus{background:var(--line)}
+#hits small{color:var(--mute)}
+.meters{display:flex;align-items:center;gap:16px;font:400 12px var(--f-mono);color:var(--mute)}
+#loop{background:none;border:1px solid var(--line);border-radius:999px;padding:6px 12px;color:var(--c-ss);font:400 12px var(--f-mono)}
+#loop:hover{border-color:var(--c-ss)}
+
+/* intro */
+.intro{padding-block:26px 8px;max-width:760px}
+.intro h1{font:300 clamp(34px,5.2vw,62px)/1.02 var(--f-display);letter-spacing:-.025em;margin:0 0 14px;text-wrap:balance}
+.intro h1 em{font-style:italic;color:var(--nomai)}
+.intro p{margin:0;color:var(--mute);max-width:60ch}
+
+/* timeline */
+.chart{padding-block:8px 0}
+.scroll{overflow-x:auto;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+#tl{display:block;width:100%;min-width:1080px;height:auto}
+.hint{display:none;font:400 12px var(--f-mono);color:var(--dim);margin:0 0 4px}
+@media(max-width:1110px){.hint{display:block}}
+.div{stroke:var(--line);stroke-dasharray:2 6}
+.era{font:700 11px var(--f-body);letter-spacing:.16em;text-transform:uppercase;fill:var(--mute);text-anchor:middle}
+.cap{font:italic 400 11.5px var(--f-mono);fill:var(--dim)}
+.strand{fill:none;stroke-width:1.6;opacity:.75;stroke-dasharray:1;stroke-dashoffset:1;animation:draw 2.6s .15s ease-out forwards}
+.fade{fill:none;stroke:var(--c-db);stroke-dasharray:2 5;opacity:.55}
+.thread{fill:none;stroke:var(--c-qm);stroke-width:1.2;stroke-dasharray:3 6;opacity:.8;animation:flow 2.4s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-18}}
+@keyframes draw{to{stroke-dashoffset:0}}
+.node,.mark{cursor:pointer;outline:none;transition:opacity .35s}
+.node{animation:pop .7s var(--d,0s) backwards}
+@keyframes pop{from{opacity:0}}
+.node .hit,.mark .hit{fill:transparent}
+.node .dot{transition:r .2s;stroke:var(--void);stroke-width:2}
+.node:hover .dot,.node:focus-visible .dot{r:7}
+.node text{font:500 13px var(--f-body);fill:var(--ink);text-anchor:middle;paint-order:stroke;stroke:var(--void);stroke-width:4px;stroke-linejoin:round}
+.ring{fill:none;stroke:var(--beam);stroke-width:1.3;stroke-dasharray:3 4;opacity:0;transform-box:fill-box;transform-origin:center}
+.node:focus-visible .ring,.mark:focus-visible .ring{opacity:.7}
+.node.on .ring,.mark.on .ring{opacity:1;animation:spin 9s linear infinite}
+.node.on text{fill:var(--beam)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.mark text{font:italic 400 12px var(--f-mono);fill:var(--mute);text-anchor:middle}
+.mark .ray{stroke:var(--c-in);stroke-width:1.4;stroke-linecap:round}
+#tl.has-sel .node{opacity:.5}
+#tl.has-sel .node.co{opacity:.82}
+#tl.has-sel .node.on,#tl.has-sel .node.rel{opacity:1}
+.arc{fill:none;stroke:var(--ember);stroke-width:1.2;opacity:.9;stroke-dasharray:1;stroke-dashoffset:1;animation:draw .8s ease-out forwards}
+.arc-l{font:italic 400 11px var(--f-mono);fill:var(--ember);text-anchor:middle;paint-order:stroke;stroke:var(--void);stroke-width:5px}
+
+/* entry */
+.entry{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);gap:clamp(20px,4vw,60px);align-items:start;padding-block:28px 48px;border-top:1px solid var(--line);margin-top:10px}
+@media(max-width:900px){.entry{grid-template-columns:minmax(0,1fr)}}
+.wall{min-width:0}
+#sp{display:block;width:100%;max-width:500px;margin:0 auto;filter:drop-shadow(0 0 7px color-mix(in srgb,var(--nomai) 60%,transparent))}
+.ink{fill:none;stroke:var(--nomai);stroke-width:1.25;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.2s var(--d,0s) cubic-bezier(.3,.6,.3,1) forwards;transition:stroke .3s}
+.trunk{stroke-width:1.5;animation-duration:1.6s}
+.th{cursor:pointer;outline:none}
+.th .hit{fill:transparent}
+.th.read .ink{stroke:var(--read)}
+.th:hover .ink,.th:focus-visible .ink{stroke:var(--beam)}
+.th.sel .ink{stroke:var(--lit);filter:drop-shadow(0 0 4px var(--beam))}
+#spcap{text-align:center;font:italic 400 13px var(--f-mono);color:var(--mute);min-height:1.6em;margin:2px 0 14px}
+
+.translator{border-radius:20px 20px 12px 12px;padding:10px 10px 0;background:linear-gradient(var(--bezel1),var(--bezel2));box-shadow:0 26px 60px -26px #000}
+.screen{border-radius:12px;background:radial-gradient(120% 150% at 50% 0%,var(--screen1),var(--screen2) 72%);color:var(--glyph);font:italic 400 15px/1.62 var(--f-mono);padding:20px 22px 22px;min-height:210px;text-shadow:0 0 14px color-mix(in srgb,var(--beam) 40%,transparent)}
+.screen>*{animation:type .55s var(--d,0s) steps(26) backwards}
+@keyframes type{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+.screen .where{font-style:normal;font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:.75;margin:0 0 6px}
+.screen h3{font:italic 700 17px/1.35 var(--f-mono);margin:0 0 12px;text-wrap:balance}
+.screen p{margin:0 0 10px}
+.screen .by{font-size:12px;letter-spacing:.08em;margin:-6px 0 12px}
+.screen .say{text-align:center}
+.screen .re{padding-left:18px;border-left:1px solid color-mix(in srgb,var(--beam) 45%,transparent);font-size:14px}
+.screen .who{font-style:normal;font-weight:700;text-decoration:none;text-transform:uppercase}
+.screen .who:hover{text-decoration:underline}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:14px 0 0}
+.shots figure{margin:0}
+.shots img{display:block;width:100%;border-radius:6px;border:1px solid color-mix(in srgb,var(--beam) 35%,transparent)}
+.shots figcaption{font-size:11.5px;opacity:.8;margin-top:4px}
+.keys{display:flex;justify-content:center;align-items:center;gap:12px;padding:9px 0 10px}
+.keys button{background:var(--deep);border:0;border-radius:6px;color:var(--bezel1);width:44px;height:26px;font-size:12px;line-height:1}
+.keys button:hover{color:var(--beam)}
+.keys i{display:block;width:74px;height:18px;border-radius:4px;background:var(--beam);box-shadow:0 0 12px var(--beam);opacity:.85}
+
+.eyebrow{display:flex;align-items:center;gap:8px;font:700 11px var(--f-body);letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin:6px 0 10px}
+.pip{display:inline-block;width:9px;height:9px;border-radius:50%;flex:none}
+.dossier h2{font:300 clamp(44px,6vw,78px)/.95 var(--f-display);letter-spacing:-.03em;margin:0 0 10px;text-wrap:balance}
+.role{font:italic 400 20px/1.3 var(--f-display);color:var(--nomai);margin:0 0 14px}
+.blurb{margin:0 0 22px;max-width:56ch}
+.dossier dl{margin:0 0 24px;display:grid;grid-template-columns:max-content minmax(0,1fr);gap:9px 20px}
+.dossier dt{font:700 11px/1.9 var(--f-body);letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.dossier dd{margin:0;min-width:0}
+.dossier h3{font:700 11px var(--f-body);letter-spacing:.16em;text-transform:uppercase;color:var(--dim);margin:0 0 8px}
+.tlist{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.tlist button{display:flex;align-items:baseline;gap:12px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:10px 2px;font:400 16px var(--f-body)}
+.tlist button::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--nomai);flex:none;transform:translateY(-1px)}
+.tlist button.read::before{background:var(--read)}
+.tlist button.sel{color:var(--beam)}
+.tlist button.sel::before{background:var(--beam);box-shadow:0 0 8px var(--beam)}
+.tlist button:hover{color:var(--beam)}
+.tlist small{margin-left:auto;color:var(--dim);font:400 12px var(--f-mono);white-space:nowrap}
+
+/* atlas */
+.atlas{padding-block:34px 30px;border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:28px clamp(24px,5vw,72px)}
+@media(max-width:900px){.atlas{grid-template-columns:minmax(0,1fr)}}
+.atlas h2{font:300 30px/1.1 var(--f-display);letter-spacing:-.02em;margin:0 0 6px}
+.atlas .sub{color:var(--mute);margin:0 0 16px;font-size:14px}
+.rows{display:grid;gap:14px}
+.row{display:grid;grid-template-columns:118px minmax(0,1fr);gap:12px;align-items:baseline}
+@media(max-width:520px){.row{grid-template-columns:minmax(0,1fr);gap:4px}}
+.row>span{display:flex;align-items:center;gap:8px;font:700 11px var(--f-body);letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:6px 13px;border:1px solid var(--line);border-radius:999px;text-decoration:none;font-size:14.5px;transition:border-color .2s,color .2s}
+.chip:hover{border-color:var(--ember);color:var(--ember)}
+.chip.on{border-color:var(--beam);color:var(--beam)}
+.plain{display:flex;flex-direction:column;gap:2px}
+.plain a{text-decoration:none;padding:8px 0;border-bottom:1px solid var(--line);font:400 19px var(--f-display)}
+.plain a:hover{color:var(--ember)}
+.plain a.on{color:var(--beam)}
+
+footer{border-top:1px solid var(--line);padding-block:22px 40px;color:var(--mute);font-size:13.5px;display:grid;gap:8px;max-width:1320px}
+footer p{margin:0;max-width:78ch}
+footer button{background:none;border:0;padding:0;color:var(--ember);border-bottom:1px dotted currentColor}
+
+/* spoiler gate */
+#gate{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:24px max(20px,env(safe-area-inset-right,0px)) 24px max(20px,env(safe-area-inset-left,0px));background:color-mix(in srgb,var(--void) 86%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);overflow:auto}
+.gate-card{max-width:540px}
+.gate-eye{width:72px;height:72px;margin-bottom:22px}
+.gate-eye circle{fill:none;stroke:var(--nomai);stroke-width:1.2;transform-origin:center;animation:breathe 4s ease-in-out infinite}
+.gate-eye circle:nth-child(2){animation-delay:.4s;stroke:var(--beam)}
+.gate-eye circle:nth-child(3){animation-delay:.8s;fill:var(--lit);stroke:none}
+@keyframes breathe{50%{transform:scale(.82);opacity:.55}}
+.gate-card .eyebrow{color:var(--ember)}
+.gate-card h2{font:300 clamp(36px,7vw,58px)/1 var(--f-display);letter-spacing:-.025em;margin:0 0 16px;text-wrap:balance}
+.gate-card p{margin:0 0 14px;color:var(--mute);max-width:52ch}
+.gate-card p strong{color:var(--ink);font-weight:500}
+.gate-btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.gate-btns button{border-radius:999px;padding:12px 22px;font:500 15px var(--f-body);border:1px solid var(--line);background:none}
+.gate-btns .go{background:var(--ink);color:var(--void);border-color:var(--ink)}
+.gate-btns button:hover{border-color:var(--beam)}
+
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .ink,.strand,.arc{stroke-dashoffset:0!important}
+}
+</style>
+
+<canvas id="sky" aria-hidden="true"></canvas>
+<div id="nova" aria-hidden="true"></div>
+
+<div id="page">
+<header class="wrap top">
+  <span class="brand">Outer Lore<small>a fan atlas of the Nomai</small></span>
+  <div class="find">
+    <input id="q" type="search" placeholder="Find a Nomai, place or project" autocomplete="off" aria-label="Search the atlas">
+    <ul id="hits" hidden></ul>
+  </div>
+  <div class="meters">
+    <span id="prog"></span>
+    <button id="loop" type="button" title="End this loop">Loop 1 · 22:00</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="intro">
+    <h1>Everyone who wrote on the walls, <em>in the order they lived.</em></h1>
+    <p>Three escape pods left the Vessel. Follow the threads forward, pick a name, and read what they wrote. Orange words lead somewhere else.</p>
+  </section>
+
+  <section class="chart" aria-label="Timeline of the Nomai">
+    <p class="hint">Scroll sideways to travel forward in time →</p>
+    <div class="scroll"><svg id="tl" role="group" aria-label="Nomai timeline"></svg></div>
+  </section>
+
+  <section class="entry" id="entry">
+    <div class="wall">
+      <svg id="sp" viewBox="0 0 520 520" role="group" aria-label="Writing"></svg>
+      <p id="spcap">Aim at a spiral to translate it.</p>
+      <div class="translator">
+        <div class="screen" id="screen" aria-live="polite"></div>
+        <div class="keys"><button id="prev" type="button" aria-label="Previous writing">◀◀</button><i></i><button id="next" type="button" aria-label="Next writing">▶▶</button></div>
+      </div>
+    </div>
+    <article class="dossier" id="dossier"></article>
+  </section>
+
+  <section class="atlas">
+    <div>
+      <h2>Endeavours</h2>
+      <p class="sub">What they were all working toward.</p>
+      <nav class="plain" id="projects"></nav>
+    </div>
+    <div>
+      <h2>Places</h2>
+      <p class="sub">Where the writing was found, by world.</p>
+      <div class="rows" id="places"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <p>Outer Lore is an unofficial fan project, not affiliated with Mobius Digital or Annapurna Interactive. Outer Wilds and everything in it belong to them.</p>
+  <p>Prototype. The summaries are paraphrased drafts still to be checked against the logbook; original lines appear only in players’ own screenshots (2 of 486 wired in so far).</p>
+  <p><button id="regate" type="button">Show the spoiler warning again</button></p>
+</footer>
+</div>
+
+<div id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-h">
+  <div class="gate-card">
+    <svg class="gate-eye" viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="33"/><circle cx="36" cy="36" r="20"/><circle cx="36" cy="36" r="5"/></svg>
+    <div id="gate-ask">
+      <p class="eyebrow">Spoilers for all of Outer Wilds</p>
+      <h2 id="gate-h">Have you reached the end?</h2>
+      <p>Everything past this point gives the game away. <strong>Outer Wilds is about finding things out for yourself, and you only get to do that once.</strong></p>
+      <p>If you haven’t finished it, close this tab and go play. Don’t look anything up. This atlas will still be here afterwards.</p>
+      <div class="gate-btns"><button class="go" id="gate-yes" type="button">I’ve seen the ending</button><button id="gate-no" type="button">Not yet</button></div>
+    </div>
+    <div id="gate-wait" hidden>
+      <p class="eyebrow">Good call</p>
+      <h2>Go fly.</h2>
+      <p>Nothing has been shown to you. Come back when the credits have rolled.</p>
+      <div class="gate-btns"><button id="gate-back" type="button">I pressed the wrong button</button></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+/* ---------- lore data (paraphrased drafts) ---------- */
+const BODY={DB:'Dark Bramble',BH:'Brittle Hollow',ET:'Ember Twin',AT:'Ash Twin',SS:'Sun Station',TH:'Timber Hearth',GD:'Giant’s Deep',WH:'White Hole',IN:'The Interloper',QM:'Quantum Moon'};
+const GEN=['aboard the Vessel','crash survivor','builder','child of the settlements','still out there'];
+// id, name, generation, world, x, y, label side, role, blurb
+const N=[
+['escall','Escall',0,'DB',70,320,'b','Leader of the Vessel','Led the clan whose Vessel answered the Eye’s signal. The decision to warp at once, before telling anyone where they were going, is the first event in everything that follows.'],
+['secca','Secca',1,'DB',190,575,'b','Escape Pod 3 survivor','The voice on most of the recordings left around Escape Pod 3 and the grave site in Dark Bramble.'],
+['din','Din',1,'DB',250,575,'b','Escape Pod 3 survivor','Noticed that the Vessel seemed to be calling from two places at once.'],
+['plume','Plume',1,'BH',200,165,'a','Escape Pod 1 survivor','Wrote the directions and warnings that lead from Escape Pod 1 down to the first settlement, and later on to the Hanging City. Father of Phlox.'],
+['kousa','Kousa',1,'BH',262,165,'b','Escape Pod 1 survivor','Known from a single note in the old settlement, hoping that someone named Foli made it out.'],
+['thatch','Thatch',1,'BH',324,165,'a','Escape Pod 1 survivor','One of the first on Brittle Hollow to puzzle over the moon that comes and goes. Thought to be Melorae’s nephew.'],
+['filix','Filix',1,'BH',386,165,'b','Engineer and sometime schoolteacher','Her writing runs from the first shrine to the Eye through to early warp experiments. She taught in the Hanging City and trained Privet.'],
+['rhus','Rhus',1,'ET',200,475,'a','Escape Pod 2 survivor','Left the notes at Escape Pod 2 that send survivors underground, toward what became the Sunless City.'],
+['bur','Bur',1,'ET',252,475,'b','Escape Pod 2 survivor','Part of the trek to the Sunless City, the search party for Coleus, and the team that built the Quantum Moon locator.'],
+['annona','Annona',1,'ET',304,475,'a','Warp core designer','Designed the advanced warp core that the Ash Twin Project depends on, and taught Poke. His clan’s name carries on after him.'],
+['melorae','Melorae',1,'ET',356,475,'b','Biologist','Studied the anglerfish fossil and the first quantum oddities on Ember Twin. Mentor to Coleus.'],
+['coleus','Coleus',1,'ET',408,475,'a','Biologist','Melorae’s apprentice and Cycad’s teacher. He turns up everywhere: lost in a cave on a wandering rock, testing the Eye locator on the Attlerock, moving plants off Ash Twin, doubting the Sun Station.'],
+['poke','Poke',2,'BH',530,150,'b','Forge master','Annona’s apprentice and Clary’s sister, the more exact of the two. Forged the advanced warp core, then flew to the Interloper.'],
+['clary','Clary',2,'BH',530,222,'b','Warp engineer','Poke’s sister. Worked the Black Hole Forge and White Hole Station, and is the one Yarrow writes to with affection.'],
+['root','Root',2,'BH',610,150,'b','Forge crew','Kept the Black Hole Forge supplied, asked the Timber Hearth mine for more ore, and went to Ash Twin to help fit the cores.'],
+['spire','Spire',2,'BH',610,222,'b','Observatory modeller','Built the working model of Giant’s Deep at the Southern Observatory, and was among the first to notice a comet arriving.'],
+['conoy','Conoy',2,'BH',690,150,'b','Astronomer','Worked at the Southern Observatory. His grandmother was aboard the Vessel. Knew Solanum when she was small.'],
+['mitis','Mitis',2,'BH',690,222,'b','Hanging City resident','Known from one line in the Meltwater District about how the Ash Twin Project could be powered.'],
+['cassava','Cassava',2,'GD',770,150,'b','Builder','Level-headed. Helped Filix finish the first Eye signal locator, then worked on the Orbital Probe Cannon. Married to Daz.'],
+['daz','Daz',2,'GD',770,222,'b','Inventor of the memory statues','Created the system that carries memories from one loop to the next. Cassava’s spouse and Avens’s brother.'],
+['avens','Avens',2,'GD',850,150,'b','Cannon builder','Built much of the Orbital Probe Cannon in orbit and wanted every bit of power it could give.'],
+['mallow','Mallow',2,'GD',850,222,'b','Cannon builder','Avens’s spouse, and the careful one of the pair.'],
+['ramie','Ramie',2,'ET',530,418,'b','Theorist','Grew up in the Sunless City. First to suggest that the odd timing in warp tests was real, and that warping could reach backward in time.'],
+['pye','Pye',2,'SS',530,490,'b','Lead builder of the Sun Station','Ramie’s friend, aunt to Lami and Laevi. Doubted the time readings until the tests left no room. Built the Sun Station and went to the Interloper.'],
+['yarrow','Yarrow',2,'AT',610,418,'b','Ash Twin Project lead','Ran construction on Ash Twin and wrote its progress reports. Teased for his science, devoted to Clary.'],
+['idaea','Idaea',2,'SS',610,490,'b','Sun Station engineer, and its critic','Privet’s brother. Worked on the Sun Station while arguing it should never be built or fired.'],
+['oeno','Oeno',2,'TH',690,418,'b','Miner','Worked the Timber Hearth mine and volunteered to check that the Ash Twin chamber was sealed.'],
+['cycad','Cycad',2,'TH',690,490,'b','Apprentice biologist','Coleus’s apprentice. Fond of bad puns.'],
+['privet','Privet',2,'GD',770,418,'b','Cannon operator','Filix’s apprentice and Idaea’s sister. She was to receive the Eye’s coordinates, and refused to push the cannon past its limits.'],
+['phlox','Phlox',2,'GD',770,490,'b','Sculptor','Plume’s son. Carved the memory statues and designed the Ash Twin towers so each one resembles the world it leads to.'],
+['solanum','Solanum',3,'QM',940,150,'b','Pilgrim','Schooled in the Hanging City, played the anglerfish game, climbed the Tower of Quantum Knowledge and flew to the Quantum Moon. She is still there.'],
+['bells','Bells',3,'BH',940,222,'b','Tower keeper','Announced the Tower of Quantum Knowledge and its rite of passage, and welcomed Solanum to it.'],
+['ilex','Ilex',3,'BH',1015,222,'b','Schoolchild and poet','Wrote about talking with Poke, Yarrow and Coleus, softened the anglerfish game for younger players, and left a poem in the old settlement.'],
+['lami','Lami',3,'ET',940,418,'b','Schoolchild','Gave a school presentation on festivals, thought the blindfold rule was too hard, and wanted most of all to sneak into the statue workshop.'],
+['laevi','Laevi',3,'ET',940,490,'b','Schoolchild','Lami’s sibling and ringleader of the anglerfish game. Added the blindfold rule, and argued against the workshop break-in.'],
+['taget','Taget',3,'ET',1015,418,'b','Schoolchild','One of the anglerfish players, already too big for the small cave entrance.'],
+['clans','Other clans',4,'DB',1212,490,'b','Voices on the Vessel','Canna, Bromi, Neem, Clem and Hyssop. Their messages still reach the wrecked Vessel.']
+];
+// id, name, world, blurb
+const P=[
+['vessel','The Vessel','DB','The clan’s ship, caught in Dark Bramble with a dead warp core. Its message board still receives.'],
+['pod3','Escape Pod 3','DB','The third pod never left Dark Bramble. Its recordings end at a grave site.'],
+['pod1','Escape Pod 1','BH','Came down on Brittle Hollow’s surface, above what became the Old Settlement.'],
+['old-settlement','Old Settlement','BH','The first shelter on Brittle Hollow, with a shrine to the Eye. Abandoned when the ground proved unstable.'],
+['north-pole','Northern Glacier','BH','Brittle Hollow’s north pole. The Quantum Moon was first watched from here.'],
+['hanging-city','The Hanging City','BH','Four districts hung under the northern glacier, with a school and the switch that raises the Forge.'],
+['black-hole-forge','Black Hole Forge','BH','The workshop where warp cores were made, including the one at the heart of Ash Twin.'],
+['southern-observatory','Southern Observatory','BH','Home of the second Eye locator and a working model of Giant’s Deep.'],
+['tower-knowledge','Tower of Quantum Knowledge','BH','Where pilgrims learned the rule of the sixth location before leaving for the Quantum Moon.'],
+['pod2','Escape Pod 2','ET','Landed on Ember Twin. Its notes point the way underground.'],
+['sunless-city','The Sunless City','ET','A cavern city in four districts, built out of reach of the sun and the sand.'],
+['anglerfish-fossil','Anglerfish Fossil','ET','A complete anglerfish skeleton in the caves. A research site first, then a playground.'],
+['lakebed-cave','Lakebed Cave','ET','A dry lakebed cave where a quantum shard wanders in the dark.'],
+['qm-locator','Quantum Moon Locator','ET','A device on Ember Twin that tracks where the Quantum Moon currently is.'],
+['high-energy-lab','High Energy Lab','ET','Where the negative time interval was reproduced and measured.'],
+['ash-twin','Ash Twin Project chamber','AT','The sealed core of Ash Twin: the advanced warp core, and eight masks waiting for memories.'],
+['sun-station','Sun Station','SS','Built to make the sun go supernova on command. It could not.'],
+['attlerock','The Attlerock','TH','Timber Hearth’s moon, site of the first Eye signal locator.'],
+['th-mines','Timber Hearth mines','TH','Source of the ore that shields the Ash Twin chamber.'],
+['construction-yard','Construction Yard','GD','Where the Orbital Probe Cannon was built before cyclones lifted it to orbit.'],
+['statue-workshop','Statue Workshop','GD','Where the memory statues were carved and paired with their users.'],
+['white-hole-station','White Hole Station','WH','The first rebuilt warp towers, and the first hint that warping bends time.'],
+['interloper','The Interloper','IN','A comet that arrived late in the story, carrying something lethal under its ice.'],
+['quantum-moon','Quantum Moon','QM','The Eye’s own moon. Its sixth location is in orbit around the Eye itself.']
+];
+// id, name, blurb
+const J=[
+['the-eye','The Eye of the Universe','A signal older than the universe. Finding its source is the reason for everything the Nomai built here.'],
+['eye-locators','The Eye signal locators','Two attempts to hear the Eye from inside the system. Both failed, which pushed the search toward probes.'],
+['quantum-moon-pilgrimage','The Quantum Moon pilgrimage','After the two groups reunited, reaching the Eye’s moon became a shared rite.'],
+['warp','Warp technology','Rebuilt from nothing after the crash, then pushed until it showed something impossible.'],
+['ash-twin-project','The Ash Twin Project','Use a supernova to send probe data 22 minutes into the past, and repeat until the Eye is found.'],
+['probe-cannon','The Orbital Probe Cannon','Fires a probe in a random direction and records its path. Built to find the Eye by sight.'],
+['memory-statues','The memory statues','Daz’s system for carrying a mind’s memories between loops, housed in Phlox’s statues.'],
+['anglerfish-game','The anglerfish game','A sneaking game played around the fossil by the children of the Sunless City.']
+];
+const T=[
+{id:'the-signal',t:'A signal older than the universe',by:['escall'],at:'vessel',about:['the-eye'],x:'The [[vessel|Vessel]] picks up a signal that seems older than the universe itself. Escall has the clan warp toward it straight away, before any other clan is told where they are going.'},
+{id:'two-beacons',t:'Two beacons in the fog',by:['secca','din'],at:'pod3',about:[],x:'The survivors of the third pod hear the Vessel’s beacon from two directions at once. They leave the pod to follow the nearer one, and reach a bramble seed with an opening far too small to pass through.',re:[['din','Din is the one who spots that there are two signals, not one.'],['secca','Secca keeps recording. The trail stops at the grave site.']]},
+{id:'pod1-directions',t:'The way down from Pod 1',by:['plume'],at:'pod1',about:[],x:'Plume marks the route for anyone still coming: down from [[pod1]] to the shelter below, with warnings about the ground. Between the directions is a private line hoping that Keek is safe.',re:[['kousa','Kousa leaves a similar note, hoping Foli is all right.']]},
+{id:'naming-the-eye',t:'A shrine to what called them',by:['filix','thatch'],at:'old-settlement',about:['the-eye'],x:'In the [[old-settlement]] the survivors keep a shrine to the signal they followed. Its pattern looked like an eye, so they call the source [[the-eye|the Eye of the Universe]].'},
+{id:'vanishing-moon',t:'The moon that comes and goes',by:['filix','thatch','plume'],at:'north-pole',about:['quantum-moon-pilgrimage'],x:'From Brittle Hollow’s north pole they watch a moon that is sometimes there and sometimes not. A shard of rock nearby wanders the same way, and they guess it is a piece of [[quantum-moon|that moon]].'},
+{id:'to-sunless-city',t:'Down, out of the sun',by:['rhus','bur'],at:'pod2',about:[],x:'Notes at [[pod2]] point survivors underground, away from the heat and the rising sand, toward the caverns that become [[sunless-city|the Sunless City]].'},
+{id:'fossil',t:'What the fossil says about anglerfish',by:['melorae','coleus'],at:'anglerfish-fossil',about:['anglerfish-game'],x:'Melorae and her apprentice Coleus study the huge skeleton in the caves. Their conclusion: anglerfish cannot see. The finding later becomes a rule in [[anglerfish-game|a children’s game]].'},
+{id:'wandering-rock',t:'Coleus and the wandering rock',by:['coleus','melorae'],at:'lakebed-cave',about:['quantum-moon-pilgrimage'],x:'Coleus is standing on a strange shard in the [[lakebed-cave]] when his lantern goes out. In the dark the rock moves, and he moves with it. Once he is found, he and Melorae work out why: whatever stands on a quantum object travels with it while nobody is looking.',re:[['bur','Bur is one of those Melorae sends into the caves to look for him.']]},
+{id:'moon-locator',t:'A locator for the moon',by:['annona','bur','melorae'],at:'qm-locator',about:['quantum-moon-pilgrimage'],x:'Three of the Ember Twin survivors build a device that always points at the [[quantum-moon]]. It shows the moon visiting five places in the system.'},
+{id:'first-eye-locator',t:'Listening for the Eye from the Attlerock',by:['cassava','filix'],at:'attlerock',about:['eye-locators','the-eye'],x:'The first [[eye-locators|Eye signal locator]] goes up on [[attlerock|the Attlerock]]. Cassava reports that he and Filix have finished building it, and that calibration should not take long.',re:[['coleus','Coleus tests it. Asked to follow the Eye, the indicator spins and never settles on one direction.'],['thatch','Thatch is part of the test as well.']],shots:[['shots/cassava.jpg','Cassava, on finishing construction'],['shots/coleus.jpg','Coleus, on the spinning indicator']]},
+{id:'second-locator',t:'A second, better locator',by:['conoy'],at:'southern-observatory',about:['eye-locators','probe-cannon'],x:'A more sensitive locator at the [[southern-observatory]] hears nothing either. The astronomers decide the Eye must sit in a distant orbit beyond its range, and that they will have to find it by sight. That idea becomes [[probe-cannon|the Orbital Probe Cannon]].',re:[['cassava','Cassava mentions growing up on stories of the search, which suggests he was a child when the Vessel came down.']]},
+{id:'cyclone-model',t:'Cyclones in miniature',by:['spire'],at:'southern-observatory',about:['probe-cannon'],x:'Spire builds a working model of Giant’s Deep. Its clockwise cyclones can carry cannon parts from the [[construction-yard]] up to orbit. A rare few spin the other way.'},
+{id:'tower',t:'A tower for the journey',by:['bells'],at:'tower-knowledge',about:['quantum-moon-pilgrimage'],x:'Bells announces the [[tower-knowledge]] and the rite of passage that goes with it: learn the last rule here, then travel to the [[quantum-moon]].',re:[['solanum','Solanum is among those Bells welcomes.']]},
+{id:'three-views',t:'What kind of thing is the Eye?',by:['solanum'],at:'sunless-city',about:['the-eye'],x:'In the Eye Shrine District of [[sunless-city|the Sunless City]], a young Solanum writes about the nature of [[the-eye|the Eye]]. She ends up taking neither side: it is not kind, and it is not cruel.'},
+{id:'sixth-location',t:'The sixth location',by:['solanum'],at:'quantum-moon',about:['quantum-moon-pilgrimage','the-eye'],x:'Solanum lands at the moon’s south pole and reaches the place the others could only aim for. She wonders what a conscious observer would find inside the Eye, and suspects that she herself may not be entirely alive.'},
+{id:'warp-rebuilt',t:'Warp, rebuilt from nothing',by:['filix','poke','clary','root'],at:'white-hole-station',about:['warp'],x:'With the Vessel lost, warp travel has to be invented again. At [[white-hole-station]] the engineers tune each tower to one world, and learn that a tower only works while its target is directly overhead.'},
+{id:'before-it-left',t:'It arrived before it left',by:['ramie','pye'],at:'high-energy-lab',about:['warp','ash-twin-project'],x:'Warp tests show objects arriving a sliver of time before they depart. At the [[high-energy-lab]] the effect is reproduced, and more energy stretches the gap.',re:[['pye','Pye blames the equipment at first, and comes round when the lab results cannot be explained away.'],['ramie','Ramie takes it further: with enough energy, something could be sent back by whole minutes.']]},
+{id:'teasing-yarrow',t:'The sun is not a planet, Yarrow',by:['yarrow'],at:'high-energy-lab',about:[],x:'Yarrow runs the biggest project the clan has ever tried and still gets teased by his colleagues: once at the Forge for not following how warp towers work, and once at the lab for calling the sun a planet.'},
+{id:'forging-core',t:'Forging the advanced warp core',by:['poke'],at:'black-hole-forge',about:['warp','ash-twin-project'],x:'At the [[black-hole-forge]], Poke builds the advanced warp core from the design of her teacher [[annona]]. The Forge notes also set the rule for every tower: it must line up within five degrees of its target, a window of a few seconds.',re:[['root','Root asks the [[th-mines|Timber Hearth mine]] for more ore, and later goes to Ash Twin to help fit the cores.'],['clary','Clary works beside her sister.']]},
+{id:'yarrow-clary',t:'Yarrow and Clary',by:['yarrow','clary'],at:'white-hole-station',about:[],x:'A technical discussion about [[white-hole-station]] turns into flirting. By the time Yarrow is writing from Ash Twin, he addresses Clary with an endearment.'},
+{id:'the-plan',t:'The plan, in Yarrow’s reports',by:['yarrow'],at:'ash-twin',about:['ash-twin-project','probe-cannon'],x:'Yarrow’s updates inside [[ash-twin|the chamber]] lay it out. Fire [[probe-cannon|the cannon]] in a random direction, send what the probe sees 22 minutes into the past, and try again. Each try needs the energy of a supernova.'},
+{id:'sealing',t:'A shell with no cracks',by:['oeno'],at:'th-mines',about:['ash-twin-project'],x:'Ore from the [[th-mines|Timber Hearth mine]] becomes the shell around the chamber. It was tested against lava first, because a single crack would let the supernova in. Oeno offers to check the seal personally.',re:[['cycad','Cycad is down in the mine too, with Coleus, making puns.'],['coleus','Coleus is there to study what once lived nearby.']]},
+{id:'sun-station-debate',t:'Should we blow up the sun?',by:['pye','idaea'],at:'sunless-city',about:['ash-twin-project'],x:'The project needs a supernova on demand, so a station is proposed to trigger one. The argument in [[sunless-city|the Sunless City]] is about risk: a mistake would end every living thing in the system.',re:[['idaea','Idaea opposes building it and opposes testing it, and works on it anyway.'],['coleus','Coleus is uneasy too.'],['pye','Pye leads the build.']]},
+{id:'sun-station-fails',t:'The Sun Station does nothing',by:['pye','idaea'],at:'sun-station',about:['ash-twin-project'],x:'They fire [[sun-station|the Sun Station]]. The sun does not react. With no supernova there is no power, and [[ash-twin-project|the Ash Twin Project]] stops. The clan turns its attention to a comet that has just arrived.'},
+{id:'statues',t:'Statues that remember',by:['daz'],at:'statue-workshop',about:['memory-statues','ash-twin-project'],x:'Daz devises a way to record a mind’s memories and send them back along with the probe data. Each statue bonds to one person, and only wakes if the project succeeds or fails.',re:[['phlox','Phlox carves them, and explains how each Ash Twin tower echoes the world it leads to.']]},
+{id:'workshop-sneak',t:'Breaking into the workshop',by:['lami','laevi','taget'],at:'statue-workshop',about:['memory-statues'],x:'Three of the children plan to sneak into the [[statue-workshop]] on Giant’s Deep.',re:[['lami','Lami wants in more than anyone.'],['laevi','Laevi argues against it.']]},
+{id:'cannon-power',t:'How hard should the cannon fire?',by:['avens','privet'],at:'construction-yard',about:['probe-cannon'],x:'Avens wants [[probe-cannon|the cannon]] at full power so the probe travels as far as it can. Privet, who will receive the coordinates if the plan works, refuses to overdrive it.',re:[['mallow','Mallow quietly builds in a margin: the limit everyone is told is lower than the real one.']]},
+{id:'game-rules',t:'Rules of the anglerfish game',by:['laevi','solanum'],at:'anglerfish-fossil',about:['anglerfish-game'],x:'The children of [[sunless-city|the Sunless City]] play at sneaking past the fossil. Laevi adds a blindfold rule, since real anglerfish cannot see. The adults are charmed by it.',re:[['lami','Lami says the blindfold makes it too hard.'],['ilex','Ilex amends it: the youngest players can go without.'],['taget','Taget no longer fits through the small entrance.']]},
+{id:'festivals',t:'Lami’s presentation',by:['lami'],at:'hanging-city',about:[],x:'At the school in [[hanging-city|the Hanging City]], Lami gives a presentation on Nomai festivals.'},
+{id:'plants',t:'Moving the plants first',by:['coleus'],at:'ash-twin',about:['ash-twin-project'],x:'Before construction starts on Ash Twin, Coleus relocates the native plants, and writes down his worry about what the project will do to the place.'},
+{id:'mitis-power',t:'One line about power',by:['mitis'],at:'hanging-city',about:['ash-twin-project'],x:'A single line in the Meltwater District of [[hanging-city|the Hanging City]] records Mitis’s thoughts on how to power [[ash-twin-project|the Ash Twin Project]].'},
+{id:'ilex-poem',t:'A poem behind a wall',by:['ilex'],at:'old-settlement',about:[],x:'Behind a building in the [[old-settlement]] there is a poem signed by Ilex.'},
+{id:'comet',t:'A visitor from the cold',by:['spire'],at:'southern-observatory',about:[],x:'Spire notes a comet entering the system. Its name comes later: [[interloper|the Interloper]].'},
+{id:'shuttle',t:'Three in a shuttle',by:['pye','poke','clary'],at:'interloper',about:[],x:'Pye, Poke and Clary fly out to the comet. Clary stays with the shuttle while the other two go under the ice. At the core they find a ruptured stone, and exotic matter under enormous pressure.',re:[['pye','Pye stays to take readings and sends Poke back to warn everyone.'],['clary','Clary loses contact with them both.']]},
+{id:'other-clans',t:'The Vessel still hears them',by:['clans'],at:'vessel',about:['the-eye'],x:'The message board on [[vessel|the Vessel]] still receives. Canna, Bromi, Neem, Clem and Hyssop, speaking for other clans, talk about the stars going out.'}
+];
+// a, b, a is "... of" b, b is "... of" a, arc label
+const REL=[
+['annona','poke','mentor of','apprentice of','mentor'],['melorae','coleus','mentor of','apprentice of','mentor'],
+['melorae','thatch','aunt (probably) of','nephew (probably) of','kin'],['coleus','cycad','mentor of','apprentice of','mentor'],
+['filix','privet','mentor of','apprentice of','mentor'],['plume','phlox','father of','son of','father'],
+['poke','clary','sister of','sister of','sisters'],['clary','yarrow','partner of','partner of','partners'],
+['ramie','pye','friend of','friend of','friends'],['pye','lami','aunt of','niece or nephew of','aunt'],['pye','laevi','aunt of','niece or nephew of','aunt'],
+['idaea','privet','brother of','sister of','siblings'],['cassava','daz','married to','married to','married'],
+['daz','avens','brother of','brother of','brothers'],['avens','mallow','married to','married to','married'],
+['laevi','lami','sibling of','sibling of','siblings'],['conoy','solanum','knew as a child','known as a child by','old friends'],
+['bells','solanum','welcomed to the tower','welcomed to the tower by','welcome']
+];
+
+/* ---------- registry ---------- */
+const E={};
+N.forEach(([id,name,gen,body,x,y,lab,role,blurb])=>E[id]={id,type:'nomai',name,gen,body,x,y,lab,role,blurb});
+P.forEach(([id,name,body,blurb])=>E[id]={id,type:'place',name,body,blurb});
+J.forEach(([id,name,blurb])=>E[id]={id,type:'project',name,blurb});
+const TH=Object.fromEntries(T.map(t=>[t.id,t]));
+const voices=t=>[...new Set([...t.by,...(t.re||[]).map(r=>r[0])])];
+const uniq=a=>[...new Set(a)];
+function threadsOf(e){
+  if(e.type==='nomai')return T.filter(t=>voices(t).includes(e.id));
+  if(e.type==='place')return T.filter(t=>t.at===e.id);
+  return T.filter(t=>t.about.includes(e.id));
+}
+const peopleOf=ths=>uniq(ths.flatMap(voices));
+const link=(id,label)=>`<a class="lk" href="#${id}">${esc(label||E[id].name)}</a>`;
+const fmt=s=>esc(s).replace(/\[\[([a-z0-9-]+)(?:\|([^\]]+))?\]\]/g,(m,id,l)=>`<a class="lk" href="#${id}">${l||esc(E[id].name)}</a>`);
+const pip=b=>`<i class="pip" style="background:var(--c-${b.toLowerCase()})"></i>`;
+
+/* ---------- state ---------- */
+let cur=null, curThreads=[], curT=null;
+const read=new Set(store.get('ol-read',[]));
+function progress(){$('#prog').textContent=`${read.size} / ${T.length} translated`}
+
+/* ---------- timeline ---------- */
+function buildTimeline(){
+  const W=1290,H=630,s=$('#tl');s.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  let h='';
+  [135,440,900,1140].forEach(x=>h+=`<line class="div" x1="${x}" y1="56" x2="${x}" y2="${H-14}"/>`);
+  [[70,'The Vessel'],[290,'The crash survivors'],[690,'The builders'],[1010,'Their children'],[1213,'≈280,000 years on']].forEach(([x,l])=>h+=`<text class="era" x="${x}" y="36">${l}</text>`);
+  let a='',b='';
+  for(let x=470;x<=1094;x+=6){const d=22*Math.sin(Math.PI*(x-470)/78);a+=` L${x},${(320-d).toFixed(1)}`;b+=` L${x},${(320+d).toFixed(1)}`}
+  h+=`<path class="strand" pathLength="1" style="stroke:var(--c-bh)" d="M70,320 C125,320 120,165 190,165 L395,165 C440,165 435,320 470,320${a}"/>`;
+  h+=`<path class="strand" pathLength="1" style="stroke:var(--c-et)" d="M70,320 C125,320 120,475 190,475 L415,475 C450,475 440,320 470,320${b}"/>`;
+  h+=`<path class="strand" pathLength="1" style="stroke:var(--c-db)" d="M70,320 C105,320 100,575 170,575 L275,575"/><path class="fade" d="M275,575 L322,575"/>`;
+  h+=`<path class="fade" d="M327,570 l10,10 m0,-10 l-10,10" style="stroke-dasharray:none"/>`;
+  h+=`<path class="thread" d="M940,150 C990,92 1135,92 1213,150"/>`;
+  h+=`<text class="cap" x="190" y="122">Escape Pod 1 · Brittle Hollow</text><text class="cap" x="190" y="524">Escape Pod 2 · Ember Twin</text><text class="cap" x="346" y="579">Escape Pod 3 · lost in Dark Bramble</text>`;
+  h+=`<path d="M470,313 l7,7 -7,7 -7,-7z" fill="var(--ink)"/><text class="cap" x="470" y="368" text-anchor="middle">the two groups meet</text>`;
+  h+='<g id="arcs"></g>';
+  // landmarks
+  let rays='';for(let i=0;i<10;i++){const q=i*Math.PI/5,r1=7,r2=i%2?13:19;rays+=`<line class="ray" x1="${(r1*Math.cos(q)).toFixed(1)}" y1="${(r1*Math.sin(q)).toFixed(1)}" x2="${(r2*Math.cos(q)).toFixed(1)}" y2="${(r2*Math.sin(q)).toFixed(1)}"/>`}
+  h+=`<g class="mark" data-id="interloper" tabindex="0" role="link" aria-label="The Interloper" transform="translate(1095,320)"><circle class="hit" r="26"/><circle class="ring" r="25"/><circle r="3.5" fill="var(--c-in)"/>${rays}<text y="48">The Interloper</text></g>`;
+  h+=`<g class="mark" data-id="quantum-moon" tabindex="0" role="link" aria-label="Quantum Moon, sixth location" transform="translate(1213,150)"><circle class="hit" r="22"/><circle class="ring" r="16"/><circle r="8" fill="none" stroke="var(--c-qm)" stroke-width="1.4"/><circle r="2.5" fill="var(--c-qm)"/><text y="34">Sixth location</text></g>`;
+  for(const e of Object.values(E)){ if(e.type!=='nomai')continue;
+    h+=`<g class="node" data-id="${e.id}" tabindex="0" role="link" aria-label="${esc(e.name)}, ${esc(e.role)}" transform="translate(${e.x},${e.y})" style="--d:${(e.x/620).toFixed(2)}s"><circle class="hit" r="17"/><circle class="ring" r="11"/><circle class="dot" r="5.2" fill="var(--c-${e.body.toLowerCase()})"/><text y="${e.lab==='a'?-15:24}">${esc(e.name)}</text></g>`;
+  }
+  s.innerHTML=h;
+  s.addEventListener('click',ev=>{const g=ev.target.closest('[data-id]');if(g)go(g.dataset.id)});
+  s.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){const g=ev.target.closest('[data-id]');if(g){ev.preventDefault();go(g.dataset.id)}}});
+}
+function markTimeline(e,ths){
+  const s=$('#tl');s.classList.add('has-sel');
+  $$('.node,.mark',s).forEach(n=>n.classList.remove('on','rel','co'));
+  let arcs='';
+  if(e.type==='nomai'){
+    $(`.node[data-id="${e.id}"]`,s).classList.add('on');
+    peopleOf(ths).forEach(id=>{if(id!==e.id)$(`.node[data-id="${id}"]`,s)?.classList.add('co')});
+    REL.forEach(([a,b,,,lab])=>{ if(a!==e.id&&b!==e.id)return;
+      const o=E[a===e.id?b:a];$(`.node[data-id="${o.id}"]`,s).classList.add('rel');
+      const dx=o.x-e.x,dy=o.y-e.y,len=Math.hypot(dx,dy)||1,k=Math.min(70,len*.28),sgn=dx*dy>0?-1:1;
+      const mx=(e.x+o.x)/2-dy/len*k*sgn,my=(e.y+o.y)/2+dx/len*k*sgn;
+      arcs+=`<path class="arc" pathLength="1" d="M${e.x},${e.y} Q${mx.toFixed(1)},${my.toFixed(1)} ${o.x},${o.y}"/><text class="arc-l" x="${((e.x+o.x)/4+mx/2).toFixed(1)}" y="${((e.y+o.y)/4+my/2+4).toFixed(1)}">${lab}</text>`;
+    });
+  } else {
+    peopleOf(ths).forEach(id=>$(`.node[data-id="${id}"]`,s)?.classList.add('rel'));
+    $(`.mark[data-id="${e.id}"]`,s)?.classList.add('on');
+  }
+  $('#arcs').innerHTML=arcs;
+}
+
+/* ---------- spiral writing ---------- */
+function mul(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function hash(s){let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0}
+function curl(cx,cy,R,a0,turns,dir,rnd,amp){
+  const n=Math.max(30,Math.round(turns*Math.PI*R/2.4));let f='';
+  for(let i=0;i<=n;i++){const t=i/n,r=R*Math.pow(.09,t)+(rnd()-.5)*amp*(1-.6*t),a=a0+dir*t*turns*2*Math.PI;
+    f+=(i?'L':'M')+(cx+r*Math.cos(a)).toFixed(1)+','+(cy+r*Math.sin(a)).toFixed(1)}
+  return f;
+}
+function renderSpiral(e,ths){
+  const cx=260,cy=260,rnd=mul(hash(e.id)),n=Math.min(ths.length,9);
+  const R=n<=5?34:n<=7?28:23, rr=n<=5?17:13;
+  const th0=rnd()*6.283,TURN=1.3*6.283,rAt=t=>8+124*t,aAt=t=>th0+TURN*t;
+  let d='';
+  for(let i=0;i<=170;i++){const t=i/170,r=rAt(t)+(rnd()-.5)*2.6*Math.min(1,t*4),a=aAt(t);d+=(i?'L':'M')+(cx+r*Math.cos(a)).toFixed(1)+','+(cy+r*Math.sin(a)).toFixed(1)}
+  let h=`<path class="ink trunk" pathLength="1" d="${d}"/>`;
+  const t0=n<=4?.42:.27,t1=.985,S=240,cum=[0];
+  for(let i=1;i<=S;i++)cum.push(cum[i-1]+rAt(t0+(t1-t0)*i/S)+R+7);
+  ths.slice(0,n).forEach((t,i)=>{
+    const k=cum.findIndex(c=>c>=cum[S]*(i+.5)/n),tt=t0+(t1-t0)*k/S;
+    const a=aAt(tt),r=rAt(tt),ux=Math.cos(a),uy=Math.sin(a),px=cx+r*ux,py=cy+r*uy,Cx=px+ux*(R+7),Cy=py+uy*(R+7),dir=i%2?1:-1;
+    const f=curl(Cx,Cy,R,a+Math.PI,1.55+rnd()*.4,dir,rnd,2.6);
+    let g=`<path class="ink" pathLength="1" style="--d:${(.5+tt*.9).toFixed(2)}s" d="M${px.toFixed(1)},${py.toFixed(1)}L${f.slice(1)}"/>`;
+    const re=(t.re||[]).slice(0,3);
+    re.forEach((_,j)=>{const bq=a+[-.9,.9,0][j],qx=Cx+Math.cos(bq)*(R+rr+5),qy=Cy+Math.sin(bq)*(R+rr+5);
+      g+=`<path class="ink" pathLength="1" style="--d:${(1.15+tt*.9+j*.14).toFixed(2)}s" d="${curl(qx,qy,rr,bq+Math.PI,1.4+rnd()*.3,-dir,rnd,2)}"/>`});
+    const off=re.length?rr*.9:0;
+    h+=`<g class="th${read.has(t.id)?' read':''}" data-t="${t.id}" tabindex="0" role="button" aria-label="${esc(t.t)}">${g}<circle class="hit" cx="${(Cx+ux*off).toFixed(1)}" cy="${(Cy+uy*off).toFixed(1)}" r="${R+(re.length?rr+6:5)}"/></g>`;
+  });
+  $('#sp').innerHTML=h;
+}
+
+/* ---------- translator ---------- */
+function showThread(id){
+  const t=TH[id];if(!t)return;curT=id;read.add(id);store.set('ol-read',[...read]);progress();
+  $$('#sp .th').forEach(g=>{g.classList.toggle('sel',g.dataset.t===id);if(read.has(g.dataset.t))g.classList.add('read')});
+  $$('.tlist button').forEach(b=>{b.classList.toggle('sel',b.dataset.t===id);if(read.has(b.dataset.t))b.classList.add('read')});
+  const who=ids=>ids.map(i=>`<a class="who" href="#${i}">${esc(E[i].name)}</a>`).join(' · ');
+  const pl=E[t.at];
+  let h=`<p class="where">${esc(pl.name)} · ${BODY[pl.body]}</p><h3 style="--d:.08s">${esc(t.t)}</h3><p class="by" style="--d:.14s">${who(t.by)}</p><p class="say" style="--d:.24s">${fmt(t.x)}</p>`;
+  (t.re||[]).forEach(([w,x],i)=>h+=`<p class="re" style="--d:${(.5+i*.22).toFixed(2)}s">${fmt(x.replace(E[w].name,`[[${w}|${E[w].name}]]`))}</p>`);
+  if(t.shots)h+=`<div class="shots" style="--d:.9s">${t.shots.map(([src,c])=>`<figure><img src="${src}" alt="Game screenshot: ${esc(c)}" loading="lazy"><figcaption>From the logbook · ${esc(c)}</figcaption></figure>`).join('')}</div>`;
+  $('#screen').innerHTML=h;
+  $('#spcap').textContent=t.t;
+}
+function step(d){if(!curThreads.length)return;const i=curThreads.findIndex(t=>t.id===curT);showThread(curThreads[(i+d+curThreads.length)%curThreads.length].id)}
+
+/* ---------- dossier ---------- */
+function renderDossier(e,ths){
+  const ppl=peopleOf(ths).filter(i=>i!==e.id), list=a=>a.length?a.map(i=>link(i)).join(' · '):'—';
+  let eyebrow,rows='';
+  if(e.type==='nomai'){
+    eyebrow=`${pip(e.body)}Nomai · ${GEN[e.gen]} · ${BODY[e.body]}`;
+    const bonds=REL.filter(r=>r[0]===e.id||r[1]===e.id).map(r=>r[0]===e.id?`${r[2]} ${link(r[1])}`:`${r[3]} ${link(r[0])}`);
+    if(bonds.length)rows+=`<dt>Bonds</dt><dd>${bonds.join(' · ')}</dd>`;
+    rows+=`<dt>Found at</dt><dd>${list(uniq(ths.map(t=>t.at)))}</dd>`;
+    const pj=uniq(ths.flatMap(t=>t.about));if(pj.length)rows+=`<dt>Endeavours</dt><dd>${list(pj)}</dd>`;
+    if(ppl.length)rows+=`<dt>Writes with</dt><dd>${list(ppl)}</dd>`;
+  } else if(e.type==='place'){
+    eyebrow=`${pip(e.body)}Place · ${BODY[e.body]}`;
+    rows+=`<dt>Who wrote here</dt><dd>${list(ppl)}</dd>`;
+    const pj=uniq(ths.flatMap(t=>t.about));if(pj.length)rows+=`<dt>Endeavours</dt><dd>${list(pj)}</dd>`;
+  } else {
+    eyebrow='Endeavour';
+    rows+=`<dt>Who was involved</dt><dd>${list(ppl)}</dd><dt>Where</dt><dd>${list(uniq(ths.map(t=>t.at)))}</dd>`;
+  }
+  $('#dossier').innerHTML=`<p class="eyebrow">${eyebrow}</p><h2>${esc(e.name)}</h2>${e.role?`<p class="role">${esc(e.role)}</p>`:''}<p class="blurb">${esc(e.blurb)}</p><dl>${rows}</dl>
+    <h3>Writing · ${ths.length}</h3><ul class="tlist">${ths.map(t=>`<li><button type="button" data-t="${t.id}" class="${read.has(t.id)?'read':''}">${esc(t.t)}<small>${esc(E[t.at].name)}</small></button></li>`).join('')}</ul>`;
+}
+
+/* ---------- selection + routing ---------- */
+function select(id,first,scroll){
+  const e=E[id];if(!e)return;cur=e;curThreads=threadsOf(e);
+  markTimeline(e,curThreads);renderDossier(e,curThreads);renderSpiral(e,curThreads);
+  $$('.atlas a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+id));
+  const t=TH[first]||curThreads.find(t=>!read.has(t.id))||curThreads[0];
+  if(t)showThread(t.id);else{$('#screen').innerHTML='<p class="say">Nothing translated here yet.</p>';curT=null}
+  if(scroll)$('#sp').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'nearest'});
+}
+function go(id){if(location.hash==='#'+id)select(id,null,true);else location.hash=id}
+addEventListener('hashchange',()=>{const id=location.hash.slice(1);if(E[id])select(id,null,true)});
+$('#sp').addEventListener('click',ev=>{const g=ev.target.closest('.th');if(g)showThread(g.dataset.t)});
+$('#sp').addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){const g=ev.target.closest('.th');if(g){ev.preventDefault();showThread(g.dataset.t)}}});
+$('#sp').addEventListener('pointerover',ev=>{const g=ev.target.closest('.th');if(g)$('#spcap').textContent=TH[g.dataset.t].t});
+$('#sp').addEventListener('pointerout',()=>{$('#spcap').textContent=curT?TH[curT].t:'Aim at a spiral to translate it.'});
+$('#dossier').addEventListener('click',ev=>{const b=ev.target.closest('button[data-t]');if(b)showThread(b.dataset.t)});
+$('#prev').onclick=()=>step(-1);$('#next').onclick=()=>step(1);
+
+/* ---------- atlas ---------- */
+function buildAtlas(){
+  $('#projects').innerHTML=J.map(([id,name])=>`<a href="#${id}">${esc(name)}</a>`).join('');
+  $('#places').innerHTML=Object.keys(BODY).map(b=>{const ps=P.filter(p=>p[2]===b);return ps.length?`<div class="row"><span>${pip(b)}${BODY[b]}</span><div class="chips">${ps.map(p=>`<a class="chip" href="#${p[0]}">${esc(p[1])}</a>`).join('')}</div></div>`:''}).join('');
+}
+
+/* ---------- search ---------- */
+const q=$('#q'),hits=$('#hits');
+q.addEventListener('input',()=>{
+  const v=q.value.trim().toLowerCase();if(!v){hits.hidden=true;return}
+  const m=Object.values(E).filter(e=>e.name.toLowerCase().includes(v)).slice(0,7);
+  hits.innerHTML=m.length?m.map(e=>`<li><a href="#${e.id}">${esc(e.name)}<small>${e.type==='nomai'?'Nomai':e.type==='place'?BODY[e.body]:'Endeavour'}</small></a></li>`).join(''):'<li><a>No match in the atlas</a></li>';
+  hits.hidden=false;
+});
+q.addEventListener('keydown',ev=>{if(ev.key==='Enter'){const a=$('a[href]',hits);if(a){go(a.getAttribute('href').slice(1));hits.hidden=true;q.value=''}}if(ev.key==='Escape')hits.hidden=true});
+hits.addEventListener('click',()=>{hits.hidden=true;q.value=''});
+document.addEventListener('click',ev=>{if(!ev.target.closest('.find'))hits.hidden=true});
+
+/* ---------- sky ---------- */
+(function(){
+  const c=$('#sky'),x=c.getContext('2d'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;let W,H,stars=[],raf;
+  const tint=['#ffffff','#cfd3ff','#ffd9b0','#bfeeff'];
+  function size(){const d=Math.min(devicePixelRatio||1,2);W=c.width=innerWidth*d;H=c.height=innerHeight*d;const n=Math.round(innerWidth*innerHeight/5200);
+    stars=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,r:(Math.random()**3*1.5+.35)*d,p:Math.random()*6.28,s:.4+Math.random()*1.4,v:(.02+Math.random()*.06)*d,c:tint[Math.random()*4|0]}));draw(0)}
+  function draw(t){x.clearRect(0,0,W,H);for(const s of stars){if(!still){s.x-=s.v;if(s.x<-2)s.x=W+2}x.globalAlpha=still?.7:.45+.45*Math.sin(s.p+t*.001*s.s);x.fillStyle=s.c;x.beginPath();x.arc(s.x,s.y,s.r,0,6.28);x.fill()}
+    if(!still)raf=requestAnimationFrame(draw)}
+  addEventListener('resize',()=>{cancelAnimationFrame(raf);size()});
+  document.addEventListener('visibilitychange',()=>{cancelAnimationFrame(raf);if(!document.hidden&&!still)raf=requestAnimationFrame(draw)});
+  size();
+})();
+
+/* ---------- the loop ---------- */
+(function(){
+  const b=$('#loop'),nova=$('#nova');let n=1,left=22*60,busy=false;
+  const show=()=>b.textContent=`Loop ${n} · ${String(left/60|0).padStart(2,'0')}:${String(left%60).padStart(2,'0')}`;
+  function end(){if(busy)return;busy=true;const done=()=>{nova.classList.remove('go');n++;left=22*60;busy=false;show()};
+    if(matchMedia('(prefers-reduced-motion:reduce)').matches){done();return}
+    nova.classList.add('go');nova.addEventListener('animationend',done,{once:true})}
+  setInterval(()=>{if(busy)return;left--;if(left<=0)end();else show()},1000);
+  b.onclick=end;show();
+})();
+
+/* ---------- spoiler gate ---------- */
+(function(){
+  const gate=$('#gate'),page=$('#page');
+  const open=()=>{gate.hidden=false;$('#gate-ask').hidden=false;$('#gate-wait').hidden=true;page.inert=true;document.documentElement.classList.add('gated');$('#gate-yes').focus()};
+  const close=()=>{gate.hidden=true;page.inert=false;document.documentElement.classList.remove('gated')};
+  $('#gate-yes').onclick=()=>{store.set('ol-gate',1);close()};
+  $('#gate-no').onclick=()=>{$('#gate-ask').hidden=true;$('#gate-wait').hidden=false;$('#gate-back').focus()};
+  $('#gate-back').onclick=open;
+  $('#regate').onclick=()=>{store.set('ol-gate',0);open()};
+  if(store.get('ol-gate',0)===1)close();else open();
+})();
+
+/* ---------- boot ---------- */
+buildTimeline();buildAtlas();progress();
+{const id=location.hash.slice(1);if(E[id])select(id);else select('coleus','first-eye-locator')}
+</script>

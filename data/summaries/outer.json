@@ -1,0 +1,725 @@
+[
+  {
+    "name": "Unnamed_1",
+    "title": "First notes on the vanishing moon",
+    "summary": "Melorae noticed a moon that only sometimes orbited Ember Twin and vanished whenever nobody was looking at it. Annona had also seen it around Brittle Hollow and Timber Hearth and guessed it was quantum. Bur wanted a way to track it first, and Melorae wanted to go there.",
+    "kind": "conversation",
+    "places": [
+      "qm-locator"
+    ],
+    "endeavours": [
+      "quantum-moon-pilgrimage"
+    ],
+    "mentions": []
+  },
+  {
+    "name": "Unnamed_2",
+    "title": "The Vessel picks up the Eye's signal",
+    "summary": "Filix reported that the Vessel had picked up a signal that seemed to predate the universe. Escall ordered an immediate warp toward it and told Filix the message to other clans could wait until they arrived. Annona said the core was charged but would need time to recharge after so long a jump.",
+    "kind": "recording",
+    "places": [
+      "vessel"
+    ],
+    "endeavours": [
+      "the-eye",
+      "the-crash"
+    ],
+    "mentions": []
+  },
+  {
+    "name": "Unnamed_3",
+    "title": "Debate over memories sent back in time",
+    "summary": "Phlox asked whether sending someone's memories into the past amounted to sending the person. Daz thought the two were different, since rewriting time isn't like getting memories from the future. Cassava argued the result would be the same either way.",
+    "kind": "conversation",
+    "places": [
+      "statue-workshop"
+    ],
+    "endeavours": [
+      "memory-statues",
+      "ash-twin-project"
+    ],
+    "mentions": []
+  },
+  {
+    "name": "C_Interior_ChooseCarefullyRecording",
+    "title": "Last contact with Clary inside the comet",
+    "summary": "Under the comet's crust, Pye picked up stronger energy readings from nearer the centre and began to think the source was dangerous. Clary warned by radio that she'd lose contact if they went deeper, and Poke promised they'd be back once they found it.",
+    "kind": "recording",
+    "places": [
+      "interloper"
+    ],
+    "endeavours": [
+      "interloper-trip"
+    ],
+    "mentions": []
+  },
+  {
+    "name": "C_Interior_FinalRecording",
+    "title": "Pye and Poke find the comet's core",
+    "summary": "Poke and Pye found a stone shell at the comet's core holding a lethal exotic matter under enormous pressure. Pye worked out that if the shell burst, the matter would cover the whole star system almost at once. Pye sent Poke running to warn the others and stayed behind to keep studying it.",
+    "kind": "recording",
+    "places": [
+      "interloper"
+    ],
+    "endeavours": [
+      "interloper-trip"
+    ],
+    "mentions": []
+  },
+  {
+    "name": "C_Shuttle_InsideRecording",
+    "title": "Clary waits alone in the shuttle",
+    "summary": "Clary recorded that the three of them had landed on the comet soon after it arrived, chasing odd energy readings from underground. Pye and Poke went down through a crack in the sunward ice and hadn't been heard from since. Clary couldn't decide whether to leave the shuttle and look for them.",
+    "kind": "recording",
+    "places": [
+      "interloper"
+    ],
+    "endeavours": [
+      "interloper-trip"
+    ],
+    "mentions": [
+      "Pye",
+      "Poke"
+    ]
+  },
+  {
+    "name": "C_Shuttle_OutsideRecording",
+    "title": "Deciding who stays with the shuttle",
+    "summary": "Clary worried the comet's ice would freeze the shuttle over if it stayed parked outside for long. Poke pointed out it could be called back to Ember Twin's gravity cannon, but Pye said losing it would slow them down. Clary offered to stay inside and keep it warm while the other two explored.",
+    "kind": "recording",
+    "places": [
+      "interloper"
+    ],
+    "endeavours": [
+      "interloper-trip"
+    ],
+    "mentions": []
+  },
+  {
+    "name": "DB_EscapePod_BrambleSeedRecording",
+    "title": "Secca's message at the bramble seed",
+    "summary": "Secca recorded that the pod's survivors had followed one of the Vessel's two beacons to a bramble seed, where the signal came from an opening too small for anyone to get through. Secca guessed that Dark Bramble could bend space. With the beacon fading, Secca hoped the other pods had landed somewhere safer.",
+    "kind": "recording",
+    "places": [
+      "pod3"
+    ],
+    "endeavours": [
+      "the-crash"
+    ],
+    "mentions": []
+  },
+  {
+    "name": "DB_EscapePod_CrashSiteRecording_1",
+    "title": "Why the pod 3 crew left",
+    "summary": "Secca recorded that Escape Pod 3 had crashed while trying to leave Dark Bramble and could no longer fly or call for help. With air running out and anglerfish attacking more often, the crew decided to go back to the Vessel. Escall urged haste because its beacon was fading.",
+    "kind": "recording",
+    "places": [
+      "pod3"
+    ],
+    "endeavours": [
+      "the-crash"
+    ],
+    "mentions": []
+  },
+  {
+    "name": "DB_EscapePod_CrashSiteRecording_2",
+    "title": "Two beacons from one Vessel",
+    "summary": "Din reported that their equipment was picking up two identical Vessel beacons, which Secca said shouldn't be possible. Din feared one of them was false, but Escall chose the nearer one because they lacked the air to reach the other. Escall said they'd mark their route with lights in case anyone came looking.",
+    "kind": "recording",
+    "places": [
+      "pod3"
+    ],
+    "endeavours": [
+      "the-crash"
+    ],
+    "mentions": []
+  },
+  {
+    "name": "DB_EscapePod_FlightLog",
+    "title": "Escape Pod 3 flight log",
+    "summary": "The pod's computer logged its launch from the dying Vessel and the collisions that then crippled it. A scan found no breathable air and possibly hostile life outside, so it told the crew to stay in.",
+    "kind": "log",
+    "places": [
+      "pod3"
+    ],
+    "endeavours": [
+      "the-crash"
+    ],
+    "mentions": []
+  },
+  {
+    "name": "DB_Vessel_IncomingMessages",
+    "title": "Messages from other Nomai clans",
+    "summary": "Canna told every clan the universe was dying and invited them to join Canna's clan in a fairly safe star system. While they waited to hear from Neem, Bromi, Clem and Hyssop recalled the old story of Escall's Vessel vanishing, which Hyssop insisted was true. Neem then checked in after narrowly escaping a supernova.",
+    "kind": "conversation",
+    "places": [
+      "vessel"
+    ],
+    "endeavours": [],
+    "mentions": [
+      "Escall"
+    ]
+  },
+  {
+    "name": "DB_Vessel_OutgoingMessages",
+    "title": "Filix's distress call from the Vessel",
+    "summary": "Filix called for help, saying the warp had gone wrong and the Vessel was badly damaged, with Dark Bramble's vines grown into it and ripping it apart. Filix announced the crew was abandoning ship and kept asking whether anyone could hear.",
+    "kind": "recording",
+    "places": [
+      "vessel"
+    ],
+    "endeavours": [
+      "the-crash"
+    ],
+    "mentions": [
+      "Escall"
+    ]
+  },
+  {
+    "name": "GD_ConstructionYard_CannonMerge",
+    "title": "Final cannon module ready for orbit",
+    "summary": "Cassava announced that the last Orbital Probe Cannon module was built, thanked the yard crew, and said Privet would go up next to set up probe tracking. Daz teased Cassava for getting sentimental, then proposed capping the cannon's power a little below its real limit so Avens and Mallow couldn't break it.",
+    "kind": "conversation",
+    "places": [
+      "construction-yard"
+    ],
+    "endeavours": [
+      "probe-cannon"
+    ],
+    "mentions": [
+      "Privet",
+      "Avens",
+      "Mallow"
+    ]
+  },
+  {
+    "name": "GD_ConstructionYard_LaunchReport",
+    "title": "Probe launch report at the yard",
+    "summary": "A readout timed how long ago the probe launched.",
+    "kind": "log",
+    "places": [
+      "construction-yard"
+    ],
+    "endeavours": [
+      "probe-cannon"
+    ],
+    "mentions": []
+  },
+  {
+    "name": "GD_Quantum_Entrance_1",
+    "title": "Welcome sign at the tower entrance",
+    "summary": "The sign welcomed visitors and promised lessons for a first quantum trip.",
+    "kind": "sign",
+    "places": [
+      "tower-trials"
+    ],
+    "endeavours": [
+      "quantum-moon-pilgrimage"
+    ],
+    "mentions": []
+  },
+  {
+    "name": "GD_Quantum_Entrance_2",
+    "title": "Sign telling visitors to enter alone",
+    "summary": "The sign asked visitors to go in alone.",
+    "kind": "sign",
+    "places": [
+      "tower-trials"
+    ],
+    "endeavours": [
+      "quantum-moon-pilgrimage"
+    ],
+    "mentions": []
+  },
+  {
+    "name": "GD_Quantum_FinalRoom",
+    "title": "Congratulations at the end of the tower",
+    "summary": "The wall congratulated the visitor on learning the quantum imaging rule and said to carry it through the rest of the pilgrimage. It added that the other quantum shards teach different rules.",
+    "kind": "lesson",
+    "places": [
+      "tower-trials"
+    ],
+    "endeavours": [
+      "quantum-moon-pilgrimage"
+    ],
+    "mentions": []
+  },
+  {
+    "name": "GD_Quantum_PuzzleHint_1",
+    "title": "Hint to find the moving arch",
+    "summary": "A hint pointing to the arch that moves.",
+    "kind": "lesson",
+    "places": [
+      "tower-trials"
+    ],
+    "endeavours": [
+      "quantum-moon-pilgrimage"
+    ],
+    "mentions": []
+  },
+  {
+    "name": "GD_Quantum_PuzzleHint_2",
+    "title": "Hint about pictures of quantum objects",
+    "summary": "The hint said a quantum object's picture counts as the object.",
+    "kind": "lesson",
+    "places": [
+      "tower-trials"
+    ],
+    "endeavours": [
+      "quantum-moon-pilgrimage"
+    ],
+    "mentions": []
+  },
+  {
+    "name": "GD_Quantum_PuzzleHint_3",
+    "title": "Hint about the arch and crystal",
+    "summary": "The hint said the arch won't reach the crystal unaided.",
+    "kind": "lesson",
+    "places": [
+      "tower-trials"
+    ],
+    "endeavours": [
+      "quantum-moon-pilgrimage"
+    ],
+    "mentions": []
+  },
+  {
+    "name": "GD_Quantum_PuzzleHint_4",
+    "title": "Note on the final puzzle",
+    "summary": "A note marked the final, harder puzzle.",
+    "kind": "lesson",
+    "places": [
+      "tower-trials"
+    ],
+    "endeavours": [
+      "quantum-moon-pilgrimage"
+    ],
+    "mentions": []
+  },
+  {
+    "name": "GD_StatueIsland_FirstMemoryStatueTest",
+    "title": "First pairing of a memory statue",
+    "summary": "Phlox had Yarrow step back so the statue would pair with Daz, the nearest person, and its eyes opened to show it had worked. Daz and Phlox explained that each statue would send one Nomai's memories to a storage unit in Ash Twin, where a matching mask could send them back to that person.",
+    "kind": "recording",
+    "places": [
+      "statue-workshop"
+    ],
+    "endeavours": [
+      "memory-statues",
+      "ash-twin-project"
+    ],
+    "mentions": []
+  },
+  {
+    "name": "GD_StatueIsland_WarpReceiverNote",
+    "title": "Phlox's welcome note for visitors",
+    "summary": "Phlox welcomed visitors to Giant's Deep and said he'd likely be in his workshop under the island.",
+    "kind": "sign",
+    "places": [
+      "statue-workshop"
+    ],
+    "endeavours": [],
+    "mentions": []
+  },
+  {
+    "name": "GD_StatueIsland_WindowNote",
+    "title": "Kids talk about sneaking into the test",
+    "summary": "Lami wrote that the memory statues would be tested that night and that Phlox had kept the children away for safety, then suggested sneaking in another way. Taget pointed out Phlox had forbidden exactly that, and Laevi thought it too risky.",
+    "kind": "conversation",
+    "places": [
+      "statue-workshop"
+    ],
+    "endeavours": [
+      "memory-statues"
+    ],
+    "mentions": [
+      "Phlox"
+    ]
+  },
+  {
+    "name": "GD_StatueIsland_WorkshopSign",
+    "title": "Statue Workshop sign",
+    "summary": "A sign marking the Statue Workshop.",
+    "kind": "sign",
+    "places": [
+      "statue-workshop"
+    ],
+    "endeavours": [],
+    "mentions": []
+  },
+  {
+    "name": "OPC_Intact_DamageReport",
+    "title": "Cannon damage report",
+    "summary": "The computer reported the cannon badly damaged, with only the control module intact, the launch module's window cracked and the tracking module gone.",
+    "kind": "log",
+    "places": [
+      "probe-cannon-orbit"
+    ],
+    "endeavours": [
+      "probe-cannon"
+    ],
+    "mentions": []
+  },
+  {
+    "name": "OPC_Intact_HourglassOrdersReceived",
+    "title": "Launch order from the Ash Twin Project",
+    "summary": "The readout logged a launch request from the Ash Twin Project and the cannon aiming somewhere random.",
+    "kind": "log",
+    "places": [
+      "probe-cannon-orbit"
+    ],
+    "endeavours": [
+      "probe-cannon",
+      "ash-twin-project"
+    ],
+    "mentions": []
+  },
+  {
+    "name": "OPC_Intact_LaunchReport",
+    "title": "Probe cannon launch log",
+    "summary": "The log recorded a successful probe launch with tracking data coming in, then warned that the launch had damaged the cannon.",
+    "kind": "log",
+    "places": [
+      "probe-cannon-orbit"
+    ],
+    "endeavours": [
+      "probe-cannon"
+    ],
+    "mentions": []
+  },
+  {
+    "name": "OPC_ModuleSign_1",
+    "title": "Control Module label",
+    "summary": "A label marking the cannon's Control Module.",
+    "kind": "sign",
+    "places": [
+      "probe-cannon-orbit"
+    ],
+    "endeavours": [],
+    "mentions": []
+  },
+  {
+    "name": "OPC_ModuleSign_2",
+    "title": "Launch Module label",
+    "summary": "A label marking the cannon's Launch Module.",
+    "kind": "sign",
+    "places": [
+      "probe-cannon-orbit"
+    ],
+    "endeavours": [],
+    "mentions": []
+  },
+  {
+    "name": "OPC_ModuleSign_3",
+    "title": "Probe Tracking Module label",
+    "summary": "A label marking the cannon's Probe Tracking Module.",
+    "kind": "sign",
+    "places": [
+      "probe-cannon-orbit"
+    ],
+    "endeavours": [],
+    "mentions": []
+  },
+  {
+    "name": "OPC_Sunken_AllLaunchesData",
+    "title": "Probe launch total and the Eye's discovery",
+    "summary": "Using records from Ash Twin, the computer showed how many probes had been fired and which one found an anomaly fitting the Eye.",
+    "kind": "log",
+    "places": [
+      "probe-cannon-orbit"
+    ],
+    "endeavours": [
+      "probe-cannon",
+      "the-eye"
+    ],
+    "mentions": []
+  },
+  {
+    "name": "OPC_Sunken_EyeCoordinates",
+    "title": "Eye coordinates display",
+    "summary": "The computer displayed the Eye's coordinates saved on Ash Twin.",
+    "kind": "log",
+    "places": [
+      "probe-cannon-orbit"
+    ],
+    "endeavours": [
+      "probe-cannon",
+      "the-eye"
+    ],
+    "mentions": []
+  },
+  {
+    "name": "OPC_Sunken_LastLaunchData",
+    "title": "Latest probe trajectory display",
+    "summary": "The computer drew the newest probe's current path.",
+    "kind": "log",
+    "places": [
+      "probe-cannon-orbit"
+    ],
+    "endeavours": [
+      "probe-cannon"
+    ],
+    "mentions": []
+  },
+  {
+    "name": "QM_Shrine_QuantumClues_1",
+    "title": "Shrine note on quantum imaging",
+    "summary": "The shrine confirmed the visitor had used the imaging rule.",
+    "kind": "lesson",
+    "places": [
+      "quantum-moon"
+    ],
+    "endeavours": [
+      "quantum-moon-pilgrimage"
+    ],
+    "mentions": []
+  },
+  {
+    "name": "QM_Shrine_QuantumClues_2",
+    "title": "Shrine reminder about quantum entanglement",
+    "summary": "The shrine reminded visitors to use the entanglement rule.",
+    "kind": "lesson",
+    "places": [
+      "quantum-moon"
+    ],
+    "endeavours": [
+      "quantum-moon-pilgrimage"
+    ],
+    "mentions": []
+  },
+  {
+    "name": "QM_Shrine_QuantumClues_3",
+    "title": "Shrine reminder about the sixth location",
+    "summary": "The shrine reminded visitors to use the sixth location rule.",
+    "kind": "lesson",
+    "places": [
+      "quantum-moon"
+    ],
+    "endeavours": [
+      "quantum-moon-pilgrimage"
+    ],
+    "mentions": []
+  },
+  {
+    "name": "QM_Shuttle_IlexRecording",
+    "title": "Solanum's recording after landing",
+    "summary": "Solanum recorded that her shuttle had set down at the Quantum Moon's south pole, as expected, and that she would walk from there. She said nobody knew why the moon always receives visitors at that spot, and that such mysteries had scared her as a child but didn't anymore.",
+    "kind": "recording",
+    "places": [
+      "quantum-moon"
+    ],
+    "endeavours": [
+      "quantum-moon-pilgrimage"
+    ],
+    "mentions": []
+  },
+  {
+    "name": "QM_SolanumConvo_Response_Explain+Eye",
+    "title": "Solanum on why the Eye matters",
+    "summary": "Solanum explained that the universe's uncertainty, normally visible only at tiny scales, becomes huge near the Eye, which is probably why the Quantum Moon and its shards behave as they do. She said her clan's biggest question had become what a conscious observer would do to the Eye by entering it.",
+    "kind": "conversation",
+    "places": [
+      "quantum-moon"
+    ],
+    "endeavours": [
+      "the-eye"
+    ],
+    "mentions": []
+  },
+  {
+    "name": "QM_SolanumConvo_Response_Explain+Me",
+    "title": "Solanum guesses why her visitor came",
+    "summary": "Solanum guessed her visitor was also there to learn about the Eye and find it. She wondered if they had arrived from a different star system like her clan.",
+    "kind": "conversation",
+    "places": [
+      "quantum-moon"
+    ],
+    "endeavours": [
+      "the-eye"
+    ],
+    "mentions": []
+  },
+  {
+    "name": "QM_SolanumConvo_Response_Explain+QuantumMoon",
+    "title": "Solanum on what the moon reveals",
+    "summary": "Solanum pointed out that quantum shards on other planets look like the moon's surface does at the Eye, so that form is probably its natural one and the Eye its main home. She reasoned the Eye must be quantum too, and that being near it is what made the moon quantum.",
+    "kind": "conversation",
+    "places": [
+      "quantum-moon"
+    ],
+    "endeavours": [
+      "the-eye"
+    ],
+    "mentions": []
+  },
+  {
+    "name": "QM_SolanumConvo_Response_Explain+You",
+    "title": "Solanum explains her pilgrimage",
+    "summary": "Solanum said she was making her first Quantum Moon pilgrimage, which everyone in her clan did on coming of age. The moon was the closest they could get to the Eye, and from its surface they could see the Eye reflected overhead.",
+    "kind": "conversation",
+    "places": [
+      "quantum-moon"
+    ],
+    "endeavours": [
+      "quantum-moon-pilgrimage",
+      "the-eye"
+    ],
+    "mentions": []
+  },
+  {
+    "name": "QM_SolanumConvo_Response_Eye+Me",
+    "title": "Solanum asks about entering the Eye",
+    "summary": "Solanum asked if her visitor would enter the Eye given the chance, and what a conscious observer might do to it.",
+    "kind": "conversation",
+    "places": [
+      "quantum-moon"
+    ],
+    "endeavours": [
+      "the-eye"
+    ],
+    "mentions": []
+  },
+  {
+    "name": "QM_SolanumConvo_Response_Eye+QuantumMoon",
+    "title": "Solanum on the Eye's changeable nature",
+    "summary": "Solanum noted that the Quantum Moon looks different at each place it orbits, so the Eye, as its main home, must be just as changeable. She added that the moon settles into one form whenever someone watches it, and wondered what a conscious observer entering the Eye would cause.",
+    "kind": "conversation",
+    "places": [
+      "quantum-moon"
+    ],
+    "endeavours": [
+      "the-eye"
+    ],
+    "mentions": []
+  },
+  {
+    "name": "QM_SolanumConvo_Response_Eye+You",
+    "title": "Solanum on the Eye and herself",
+    "summary": "Solanum said many in her clan believed the Eye had called them for a reason, and that as a child she thought it had cruelly drawn them in and then disappeared. She no longer feared it and hoped to see it, though she suspected she might not be fully alive.",
+    "kind": "conversation",
+    "places": [
+      "quantum-moon"
+    ],
+    "endeavours": [
+      "the-eye"
+    ],
+    "mentions": []
+  },
+  {
+    "name": "QM_SolanumConvo_Response_Identify+Explain",
+    "title": "Solanum on the two Nomai values",
+    "summary": "Solanum said the two stones named the core Nomai values, searching and understanding.",
+    "kind": "conversation",
+    "places": [
+      "quantum-moon"
+    ],
+    "endeavours": [],
+    "mentions": []
+  },
+  {
+    "name": "QM_SolanumConvo_Response_Identify+Eye",
+    "title": "Solanum identifies the Eye",
+    "summary": "Solanum said the moon was orbiting the Eye, which couldn't be seen directly. Her clan believed it predates the universe and circles the star system from very far out.",
+    "kind": "conversation",
+    "places": [
+      "quantum-moon"
+    ],
+    "endeavours": [
+      "the-eye"
+    ],
+    "mentions": []
+  },
+  {
+    "name": "QM_SolanumConvo_Response_Identify+Me",
+    "title": "Solanum greets her visitor",
+    "summary": "Solanum said she'd never met her visitor's species and admired their four eyes. She wished she knew their language so she could ask questions, and thanked them for understanding hers.",
+    "kind": "conversation",
+    "places": [
+      "quantum-moon"
+    ],
+    "endeavours": [],
+    "mentions": []
+  },
+  {
+    "name": "QM_SolanumConvo_Response_Identify+QuantumMoon",
+    "title": "Solanum identifies the Quantum Moon",
+    "summary": "Solanum named the Quantum Moon and said it is really the Eye's moon, even though it orbits other bodies.",
+    "kind": "conversation",
+    "places": [
+      "quantum-moon"
+    ],
+    "endeavours": [
+      "the-eye"
+    ],
+    "mentions": []
+  },
+  {
+    "name": "QM_SolanumConvo_Response_Identify+You",
+    "title": "Solanum introduces herself",
+    "summary": "Solanum gave her name and said her clan settled here before she was born.",
+    "kind": "conversation",
+    "places": [
+      "quantum-moon"
+    ],
+    "endeavours": [],
+    "mentions": []
+  },
+  {
+    "name": "QM_SolanumConvo_Response_QuantumMoon+Me",
+    "title": "Solanum asks about the visit",
+    "summary": "Solanum asked if her visitor was new to the moon, as she was, and wished them luck finding answers.",
+    "kind": "conversation",
+    "places": [
+      "quantum-moon"
+    ],
+    "endeavours": [],
+    "mentions": []
+  },
+  {
+    "name": "QM_SolanumConvo_Response_QuantumMoon+You",
+    "title": "Solanum on why she came",
+    "summary": "Solanum said she came, like many in her clan, to see the Eye reflected in the moon, the closest any of them got to the Eye. She suspected she might not be fully alive and that her trip was over.",
+    "kind": "conversation",
+    "places": [
+      "quantum-moon"
+    ],
+    "endeavours": [
+      "quantum-moon-pilgrimage",
+      "the-eye"
+    ],
+    "mentions": []
+  },
+  {
+    "name": "QM_SolanumConvo_Response_You+Me",
+    "title": "Solanum calls her visitor a friend",
+    "summary": "Solanum said the two shared little, yet the meeting felt special and she'd like to consider her visitor a friend.",
+    "kind": "conversation",
+    "places": [
+      "quantum-moon"
+    ],
+    "endeavours": [],
+    "mentions": []
+  },
+  {
+    "name": "jeffdidwhatnow",
+    "title": "Developer thank-you on a divergence meter",
+    "summary": "A developer easter egg dressed up as a readout of how far this timeline had drifted. It thanked players who streamed the game and shared clips for turning up glitches, and signed off with an anime catchphrase.",
+    "kind": "log",
+    "places": [
+      "unknown"
+    ],
+    "endeavours": [],
+    "mentions": []
+  },
+  {
+    "name": "laradidthis",
+    "title": "Hidden text-art smiley and QR code",
+    "summary": "A developer joke with no Nomai dialogue in it. Two fake loading screens drew smiley faces out of text characters, and a third showed a QR code.",
+    "kind": "log",
+    "places": [
+      "unknown"
+    ],
+    "endeavours": [],
+    "mentions": []
+  }
+]
