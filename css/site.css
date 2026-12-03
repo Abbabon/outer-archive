@@ -214,3 +214,13 @@ footer button{background:none;border:0;padding:0;color:var(--ember);border-botto
 /* art that hasn't been drawn yet takes no space */
 .card .noart{display:none}
 .ink{stroke-width:1.6}
+
+/* key events rail on the timeline */
+.rail{stroke:var(--line);stroke-width:1}
+.ev{cursor:pointer;outline:none}
+.ev .hit{fill:transparent}
+.ev path{fill:var(--mute);transition:fill .2s}
+.ev text{font:400 11px var(--f-mono);fill:var(--mute);text-anchor:middle;transition:fill .2s}
+.ev:hover path,.ev:focus-visible path,.ev.on path{fill:var(--ember)}
+.ev:hover text,.ev:focus-visible text,.ev.on text{fill:var(--ember)}
+.ev-key{width:8px;height:8px;background:var(--mute);transform:rotate(45deg)}

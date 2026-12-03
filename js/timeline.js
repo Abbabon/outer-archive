@@ -6,7 +6,19 @@ const W = 1320, H = 630;
 export function buildTimeline(svg, lore, onPick) {
   svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
   let h = '';
-  [135, 440, 900, 1140].forEach((x) => (h += `<line class="div" x1="${x}" y1="56" x2="${x}" y2="${H - 14}"/>`));
+  [135, 440, 900, 1140].forEach((x) => (h += `<line class="div" x1="${x}" y1="106" x2="${x}" y2="${H - 14}"/>`));
+
+  // Key events, in order, on a thin rail under the headings. Labels alternate above and below.
+  const evs = lore.events || [];
+  if (evs.length) {
+    const x0 = 70, x1 = 1213, y = 76;
+    h += `<line class="rail" x1="${x0 - 22}" y1="${y}" x2="${x1 + 22}" y2="${y}"/>`;
+    evs.forEach((ev, i) => {
+      const x = (x0 + ((x1 - x0) * i) / Math.max(1, evs.length - 1)).toFixed(1);
+      h += `<g class="ev" data-id="${ev.to}" tabindex="0" role="link" aria-label="${esc(ev.label)}. ${esc(ev.note)}" transform="translate(${x},${y})"><title>${esc(ev.note)}</title>` +
+        `<rect class="hit" x="-44" y="-26" width="88" height="52"/><path d="M0,-5 l5,5 -5,5 -5,-5z"/><text y="${i % 2 ? 22 : -13}">${esc(ev.label)}</text></g>`;
+    });
+  }
   [[70, 'The Vessel'], [290, 'The crash survivors'], [690, 'Second generation'], [1010, 'Third generation'], [1213, '280,000 years later']]
     .forEach(([x, l]) => (h += `<text class="era" x="${x}" y="36">${l}</text>`));
 
@@ -22,8 +34,8 @@ export function buildTimeline(svg, lore, onPick) {
   h += `<path class="strand" pathLength="1" style="stroke:var(--c-db)" d="M70,320 C105,320 100,575 170,575 L275,575"/><path class="fade" d="M275,575 L322,575"/>`;
   h += `<path class="fade" d="M327,570 l10,10 m0,-10 l-10,10" style="stroke-dasharray:none"/>`;
   h += `<path class="thread" d="M940,150 C990,92 1135,92 1213,150"/>`;
-  h += `<text class="cap" x="190" y="118">Escape Pod 1 · Brittle Hollow</text><text class="cap" x="190" y="524">Escape Pod 2 · Ember Twin</text><text class="cap" x="346" y="579">Escape Pod 3 · lost in Dark Bramble</text>`;
-  h += `<path d="M470,313 l7,7 -7,7 -7,-7z" fill="var(--ink)"/><text class="cap" x="470" y="368" text-anchor="middle">the two groups meet</text>`;
+  h += `<text class="cap" x="190" y="130">Escape Pod 1 · Brittle Hollow</text><text class="cap" x="190" y="524">Escape Pod 2 · Ember Twin</text><text class="cap" x="346" y="579">Escape Pod 3 · lost in Dark Bramble</text>`;
+  h += `<path d="M470,313 l7,7 -7,7 -7,-7z" fill="var(--ink)"/>`;
   h += `<text class="cap" x="1213" y="340" text-anchor="middle">other clans</text>`;
   h += '<g id="arcs"></g>';
 
@@ -74,4 +86,9 @@ export function markTimeline(svg, lore, entity, people) {
     svg.querySelector(`.mark[data-id="${entity.id}"]`)?.classList.add('on');
   }
   svg.querySelector('#arcs').innerHTML = arcs;
+}
+
+/** Highlight the event whose page or wall is open. */
+export function markEvents(svg, ids) {
+  svg.querySelectorAll('.ev').forEach((g) => g.classList.toggle('on', ids.includes(g.dataset.id)));
 }

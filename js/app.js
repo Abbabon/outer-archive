@@ -1,4 +1,4 @@
-import { buildTimeline, markTimeline } from './timeline.js';
+import { buildTimeline, markTimeline, markEvents } from './timeline.js';
 import { drawWall } from './spiral.js';
 import { renderAdmin } from './admin.js';
 import { startSky, startLoop, startGate, store } from './fx.js';
@@ -92,6 +92,7 @@ function renderWall() {
     `<svg id="sp" role="group" aria-label="The lines on this wall"></svg><p id="spcap"></p>` +
     `<div class="line"><div class="line-head"><button type="button" id="prev">Previous</button><span id="lhead"></span><button type="button" id="next">Next</button></div><div id="lbody"></div><p class="line-foot" id="lfoot"></p></div>`;
   lines = drawWall($('#sp'), wall, (b, i) => esc(`Line ${i + 1}, ${whoName(b)}`));
+  markEvents($('#tl'), [cur.id, wall.id]);
   const firstWith = lines.findIndex((b) => b.shots);
   showLine(firstWith < 0 ? 0 : firstWith);
 }

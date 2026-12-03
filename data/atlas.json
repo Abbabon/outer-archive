@@ -62,5 +62,20 @@
     { "id": "interloper-trip", "name": "The trip to the Interloper", "blurb": "Pye, Poke and Clary flew to the comet to see what it was. What they found there ended up killing the Nomai." },
     { "id": "anglerfish-game", "name": "The anglerfish game", "blurb": "A game the kids in the Sunless City played around the anglerfish fossil." }
   ],
+  "events": [
+    { "label": "Eye signal heard", "to": "w-unnamed-2", "note": "The Vessel picked up a signal older than the universe and warped toward it." },
+    { "label": "The crash", "to": "the-crash", "note": "The Vessel got stuck in Dark Bramble. Three escape pods left it." },
+    { "label": "First shelters", "to": "settling", "note": "The survivors on Brittle Hollow and Ember Twin found places to live." },
+    { "label": "Quantum Moon seen", "to": "w-bh-oldsettlement-quantummoonsighting", "note": "Both groups noticed a moon that kept appearing and vanishing." },
+    { "label": "Groups reunite", "to": "w-bh-quantum-pilgrimagehistory", "note": "The Brittle Hollow and Ember Twin survivors found each other again." },
+    { "label": "Eye locators fail", "to": "eye-locators", "note": "Neither the locator on the Attlerock nor the bigger one at the Southern Observatory could hear the Eye." },
+    { "label": "First warp works", "to": "w-wh-timedelay-1", "note": "Rebuilt warp technology worked, and the readings showed travellers arriving slightly early." },
+    { "label": "Time gap confirmed", "to": "w-ct-tle-timetravelconfirmed2", "note": "Pye and Ramie reproduced the effect at the High Energy Lab." },
+    { "label": "Probe cannon planned", "to": "w-bh-observatory-eyesearch-2", "note": "With listening ruled out, the Nomai decided to look for the Eye with a probe." },
+    { "label": "Ash Twin Project built", "to": "ash-twin-project", "note": "The chamber, the warp towers, the statues and the cannon were all built for it." },
+    { "label": "Sun Station fails", "to": "w-tt-timeloop-timeline-5", "note": "The station couldn't make the sun explode, so the project had no power." },
+    { "label": "Comet arrives", "to": "w-tt-timeloop-timeline-7", "note": "Work stopped while the Nomai went to look at the Interloper." },
+    { "label": "The loop begins", "to": "ash-twin", "note": "When the sun finally died on its own, the Ash Twin Project switched on." }
+  ],
   "generations": ["on the Vessel", "crash survivor", "second generation", "third generation", "another clan"]
 }
